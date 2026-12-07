@@ -1,4 +1,4 @@
-# Hash-Naoui
+# Has-Naoui
 
 Proyecto web privado en fase de concepto y desarrollo. Nombre provisional.
 
