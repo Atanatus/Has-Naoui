@@ -6,11 +6,11 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 10</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <title>HAS-NAOUI — Studio 11</title>
+  <link rel="stylesheet" href="styles.css?v=11">
   <script src="i18n.js?v=08" defer></script>
   <script src="app.js?v=08" defer></script>
-  <script src="showcase.js?v=10" defer></script>
+  <script src="showcase.js?v=11" defer></script>
   <script src="scene.js?v=10" defer></script>
 </head>
 <body>
@@ -32,6 +32,7 @@
     </aside>
     <main id="content" tabindex="-1">
       <section class="hero view" id="home-view" data-view="home" aria-labelledby="hero-title">
+        <div class="hero-photo" aria-hidden="true" id="showcase-media"></div>
         <div class="hero-awning" aria-hidden="true"></div>
         <div class="hero-content">
           <div class="edition"><span class="edition-stars" aria-hidden="true">///</span><span>LOS ANGELES / MOROCCO</span></div>
@@ -39,14 +40,11 @@
           <p class="hero-sub" data-t="hero">Calidad en cada detalle.</p>
           <span class="hero-tag"><span class="small-cross">✳</span><span data-t="concept">PROTOTIPO · NO COMERCIAL</span></span>
         </div>
-        <div class="showcase-frame">
-          <div class="hero-photo" aria-hidden="true" id="showcase-media"><img class="showcase-slide current" src="california-market.webp" alt="" fetchpriority="low"></div>
-          <div class="showcase-controls" role="group" data-t-aria="showcase">
+        <div class="showcase-controls" role="group" data-t-aria="showcase" aria-label="Presentación">
           <button type="button" id="slide-prev" data-t-aria="previous" aria-label="Anterior">←</button>
           <span class="slide-counter" id="slide-counter">01 / 02</span>
           <button type="button" id="slide-next" data-t-aria="next" aria-label="Siguiente">→</button>
           <button type="button" id="slide-toggle" data-t-aria="pause" aria-label="Pausar" aria-pressed="false">Ⅱ</button>
-          </div>
         </div>
         <div class="hero-bottom"><span class="signature-stripes" aria-hidden="true"></span><span>HAS-NAOUI</span><span class="hero-coast">PACIFIC <span aria-hidden="true">✳</span> ATLANTIC</span></div>
       </section>

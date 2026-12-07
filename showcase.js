@@ -3,8 +3,8 @@
   // Only owned or cleared assets belong in this manifest. Video entries use
   // {type:'video',src:'file.mp4',poster:'file.webp',duration:9000}.
   const slides = Object.freeze([
-    {type:'image', src:'california-market.webp', duration:6500},
-    {type:'image', src:'underground-gallery.webp', duration:6500}
+    {type:'scene', duration:6500},
+    {type:'image', src:'california-market.webp', duration:6500}
   ]);
   const media = document.querySelector('#showcase-media');
   const home = document.querySelector('#home-view');
@@ -12,7 +12,7 @@
   const toggle = document.querySelector('#slide-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0, paused = motion.matches, timer, revision = 0;
-  let active = media.querySelector('.current');
+  let active = null;
   const pad = number => String(number).padStart(2, '0');
   function updateToggle() {
     toggle.dataset.tAria = paused ? 'play' : 'pause';
@@ -34,6 +34,19 @@
     index = (index + slides.length) % slides.length;
     if (index === current) { schedule(); return; }
     const item = slides[index];
+    if (item.type === 'scene') {
+      const old = active;
+      if (old instanceof HTMLVideoElement) old.pause();
+      active = null;
+      current = index;
+      if (old) {
+        old.classList.remove('current');
+        setTimeout(() => old.remove(), 850);
+      }
+      counter.textContent = pad(current + 1) + ' / ' + pad(slides.length);
+      schedule();
+      return;
+    }
     const node = document.createElement(item.type === 'video' ? 'video' : 'img');
     node.className = 'showcase-slide';
     if (item.type === 'video') {
@@ -49,8 +62,7 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (node !== active) return;
         node.classList.add('current');
-        old.classList.remove('current');
-        setTimeout(() => old.remove(), 850);
+        if (old) { old.classList.remove('current'); setTimeout(() => old.remove(), 850); }
       }));
       counter.textContent = pad(current + 1) + ' / ' + pad(slides.length);
       schedule();
