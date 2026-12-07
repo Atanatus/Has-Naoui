@@ -1,17 +1,15 @@
 'use strict';
 (() => {
   const slides = Object.freeze([
-    {type:'scene', duration:6500},
     {type:'video', src:'presentation-01.mp4', poster:'presentation-01.webp', duration:10000},
-    {type:'video', src:'presentation-02.mp4', poster:'presentation-02.webp', duration:10000},
-    {type:'image', src:'california-market.webp', duration:6500}
+    {type:'video', src:'presentation-02.mp4', poster:'presentation-02.webp', duration:10000}
   ]);
   const media = document.querySelector('#showcase-media');
   const home = document.querySelector('#home-view');
   const counter = document.querySelector('#slide-counter');
   const toggle = document.querySelector('#slide-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, paused = motion.matches, timer, revision = 0;
+  let current = -1, paused = motion.matches, timer, revision = 0;
   let active = null, loading = false;
   const pad = number => String(number).padStart(2, '0');
   const playing = () => !paused && !home.hidden && !document.hidden;
@@ -119,5 +117,5 @@
   document.addEventListener('showcase:render', () => { updateToggle(); schedule(); });
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', event => { if(event.matches){paused=true;updateToggle();schedule();} });
-  updateToggle(); schedule();
+  updateToggle(); show(0);
 })();
