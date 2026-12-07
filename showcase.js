@@ -3,8 +3,8 @@
   // Only owned or cleared assets belong in this manifest. Video entries use
   // {type:'video',src:'file.mp4',poster:'file.webp',duration:9000}.
   const slides = Object.freeze([
-    {type:'image', src:'underground-gallery.webp', duration:6500},
-    {type:'image', src:'california-market.webp', duration:6500}
+    {type:'image', src:'california-market.webp', duration:6500},
+    {type:'image', src:'underground-gallery.webp', duration:6500}
   ]);
   const media = document.querySelector('#showcase-media');
   const home = document.querySelector('#home-view');
