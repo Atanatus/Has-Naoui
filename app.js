@@ -38,7 +38,7 @@
     state.section = section;
     history.pushState(null, '', '#' + routes[section]);
     render(true);
-    window.scrollTo({top:0,behavior:'instant'});
+    document.querySelector('main').scrollTo({top:0,behavior:'instant'});
   }
   function readRoute() {
     const hash = location.hash.slice(1);
@@ -47,6 +47,7 @@
     if (hash === 'content') return;
     state.section = section || 'home';
     render(true);
+    document.querySelector('main').scrollTo({top:0,behavior:'instant'});
   }
   language.addEventListener('change', () => {
     if (Object.hasOwn(TRANSLATIONS, language.value)) state.language = language.value;
