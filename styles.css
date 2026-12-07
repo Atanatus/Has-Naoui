@@ -1,4 +1,4 @@
-/* HAS-NAOUI — V1.6 / Clean hero */
+/* HAS-NAOUI — V1.7 / Smoked silver glass */
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: #19202c;
@@ -27,12 +27,12 @@ button:focus-visible,select:focus-visible,a:focus-visible,main:focus-visible { o
 .skip { position:absolute; top:0; left:0; transform:translateY(-120%); z-index:9; background:var(--acid); color:#17222a; padding:12px; }
 .skip:focus { transform:none; }
 
-/* Header: brushed alloy, not office-white. */
+/* Smoked silver glass: preserve the architectural scene beneath the shell. */
 .top {
   position:relative; flex:0 0 84px; display:flex; align-items:center; justify-content:space-between;
   padding:0 clamp(16px,3.2vw,46px); gap:12px;
-  background:linear-gradient(165deg,#ebedf0e8,#b7bdc9d9 45%,#dfe3e9e8 70%,#c0c5cee0); backdrop-filter:blur(16px) saturate(130%); -webkit-backdrop-filter:blur(16px) saturate(130%);
-  border-bottom:1px solid #828a9c; box-shadow:0 1px 0 #fff9;
+  background:linear-gradient(155deg,rgba(177,195,213,.24),rgba(31,40,53,.60) 50%,rgba(112,128,148,.32)); backdrop-filter:blur(8px) saturate(140%); -webkit-backdrop-filter:blur(8px) saturate(140%);
+  border-bottom:1px solid #eaf7ff65; box-shadow:inset 0 1px 0 #ffffff55,0 5px 22px #10142146;
 }
 .top::after {
   content:""; position:absolute; inset:auto 0 -2px; height:3px;
@@ -42,35 +42,38 @@ button:focus-visible,select:focus-visible,a:focus-visible,main:focus-visible { o
 .brand { display:flex; align-items:center; min-width:0; flex-shrink:1; }
 .brand-logo { display:block; width:min(265px,100%); height:70px; object-fit:contain; object-position:left center; }
 .header-meta { display:flex; gap:12px; align-items:center; }
-.status { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; white-space:nowrap; color:#303746; background:#e9ebed80; border:1px solid #8f98a6; border-radius:30px; padding:8px 12px; }
+.status { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; white-space:nowrap; color:#f5f8ff; background:#141a26a6; border:1px solid #d8e7ff60; border-radius:30px; padding:8px 12px; }
 .status i { width:8px; height:8px; border-radius:50%; background:#846b16; box-shadow:0 0 0 3px #e4d487; }
 select { color:#242d3d; background:#e8ebef; border:1px solid #9098a6; padding:9px 13px; border-radius:7px; font-weight:800; }
+
+.top select { color:#f5f8ff; background:#202a38b8; border-color:#d9e8ff80; color-scheme:dark; box-shadow:inset 0 1px #ffffff30; }
+.top select option { background:#202a38; color:#f5f8ff; }
 
 /* Fixed shell and independent scrolling region. */
 .workspace { flex:1; min-height:0; width:100%; display:grid; grid-template-columns:238px minmax(0,1fr); overflow:hidden; }
 .sidebar {
   min-height:0; overflow:hidden; display:flex; flex-direction:column;
   padding:30px 18px 20px; gap:22px;
-  background:linear-gradient(150deg,#dce0e8df 0%,#bfc5d1d6 52%,#d7d5e3df 100%); backdrop-filter:blur(16px) saturate(130%); -webkit-backdrop-filter:blur(16px) saturate(130%);
-  border-right:1px solid #919bad; box-shadow:inset -1px 0 #ffffff70;
+  background:linear-gradient(145deg,rgba(175,195,214,.22),rgba(22,28,41,.64) 54%,rgba(54,66,85,.46)); backdrop-filter:blur(8px) saturate(135%); -webkit-backdrop-filter:blur(8px) saturate(135%);
+  border-right:1px solid #e2f2ff65; box-shadow:inset -1px 0 #ffffff30,5px 0 24px #11172236;
 }
 .eyebrow,.edition { margin:0; text-transform:uppercase; font-size:10px; font-weight:900; letter-spacing:.19em; }
-.sidebar>.eyebrow { color:#465269; font-size:10px; }
+.sidebar>.eyebrow { color:#f0f6ff; text-shadow:0 1px 4px #101827; font-size:10px; }
 .nav { display:grid; gap:10px; }
 .nav-button {
   display:grid; grid-template-columns:20px 1fr 10px; gap:8px; align-items:center;
-  text-align:left; padding:15px 11px; min-width:0; border:1px solid #9ca6b6; border-radius:9px;
-  background:linear-gradient(150deg,#f4f6f9,#d3d8e2); color:#253245; font-size:13px; font-weight:800;
-  box-shadow:0 2px 2px #3e485c19,inset 0 1px #fff;
+  text-align:left; padding:15px 11px; min-width:0; border:1px solid #d7e9ff73; border-radius:9px;
+  background:linear-gradient(145deg,#dce9ff35,#1b233b91 55%,#29374b9c); color:#f6f8ff; font-size:13px; font-weight:800;
+  box-shadow:0 5px 12px #0b132d42,inset 0 1px #ffffff53; text-shadow:0 1px 4px #101522a6;
 }
 .nav-button span[data-t] { min-width:0; overflow-wrap:anywhere; }
-.nav-button.selected { color:#1e2423; border-color:#77941b; background:linear-gradient(130deg,#ecff80,#c9ed2f); box-shadow:inset 4px 0 #7f29d9,0 5px 12px #6a7e373b; }
-.nav-button:hover:not(.selected) { background:#eff0f8; border-color:#7c5fac; }
-.nav-id { color:#596377; font-size:10px; }
+.nav-button.selected { color:#1e2423; text-shadow:none; border-color:#77941b; background:linear-gradient(130deg,#ecff80,#c9ed2f); box-shadow:inset 4px 0 #7f29d9,0 5px 12px #6a7e373b; }
+.nav-button:hover:not(.selected) { background:linear-gradient(145deg,#e9f4ff4d,#24364db8); border-color:#d8f7ffb8; }
+.nav-id { color:#dce9ff; font-size:10px; }
 .selected .nav-id { color:#394320; }
 .arrow { width:7px; height:7px; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor; transform:rotate(45deg); justify-self:center; }
-.sidebar-footer { margin-top:auto; border-top:1px solid #8e99ac; box-shadow:0 -1px #fafafa80; padding-top:14px; color:#46536b; display:flex; flex-direction:column; gap:7px; font-size:10px; line-height:1.45; flex-shrink:0; overflow-wrap:anywhere; }
-.sidebar-footer span:first-child { font-weight:900; letter-spacing:.05em; color:#232d42; }
+.sidebar-footer { margin-top:auto; border-top:1px solid #cfdbef65; box-shadow:0 -1px #12182733; padding-top:14px; color:#f3f6fc; text-shadow:0 1px 4px #0b1024; display:flex; flex-direction:column; gap:7px; font-size:10px; line-height:1.45; flex-shrink:0; overflow-wrap:anywhere; }
+.sidebar-footer span:first-child { font-weight:900; letter-spacing:.05em; color:#fff; }
 main {
   min-width:0; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; scrollbar-gutter:stable;
   padding:clamp(15px,2.7vw,36px); display:flex; flex-direction:column;
@@ -134,7 +137,7 @@ main {
 }
 @media(max-width:640px) {
   .top{flex-basis:66px;padding-inline:12px;gap:7px}.brand-logo{height:51px;width:min(184px,100%)}.header-meta{gap:7px}.status{font-size:10px;padding:6px 8px}select{padding:7px 8px}
-  .workspace{display:flex;flex-direction:column}.sidebar{flex:0 0 auto;padding:8px 10px;gap:7px;border-right:0;border-bottom:1px solid #8893a5}.sidebar>.eyebrow{display:none}
+  .workspace{display:flex;flex-direction:column}.sidebar{flex:0 0 auto;padding:8px 10px;gap:7px;border-right:0;border-bottom:1px solid #d2e6ff65}.sidebar>.eyebrow{display:none}
   .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.nav-button{grid-template-columns:1fr;text-align:center;gap:3px;padding:9px 4px;font-size:12px;border-radius:6px}.nav-button.selected{box-shadow:inset 0 -3px #7337b3}.arrow{display:none}
   .sidebar-footer{margin-top:0;padding:5px 0 0;flex-direction:row;flex-wrap:wrap;gap:3px 12px;font-size:9px}
   main{flex:1;padding:12px;scrollbar-gutter:auto}.hero{min-height:520px;border-radius:12px;padding:24px 20px 30px;background:linear-gradient(0deg,#171b2da6,#171b2d46)}.hero-photo .showcase-slide{object-position:62% center}.scene-image{background-position:58% center}
@@ -168,6 +171,15 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 .age-accept { border:1px solid #6c8614; color:#202b15; background:linear-gradient(120deg,#e8ff7e,#cce638); box-shadow:0 5px 16px #6a7e3735; }
 .age-decline { margin-top:10px; background:#e4e7ee; color:#323c4b; border:1px solid #8c96a6; }
 #age-denied { color:#852333; font-weight:800; margin:14px 0 0; }
-.motion-toggle { border:0; background:none; align-self:start; color:#39465a; font-size:10px; text-decoration:underline; padding:2px 0; }
+.motion-toggle { border:0; background:none; align-self:start; color:#f3f6fc; text-shadow:0 1px 4px #0b1024; font-size:10px; text-decoration:underline; padding:2px 0; }
 .motion-toggle[hidden] { display:none; }
 @media(max-width:640px){.age-card{padding:44px 20px 24px}.age-gate{padding:15px}.motion-toggle{font-size:9px}}
+
+/* Keep the glass visible on WebKit and preserve contrast on older browsers. */
+@supports not ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))) {
+  .top,.sidebar { background-color:rgba(19,26,39,.60); }
+}
+@media (max-width:640px) {
+  .top,.sidebar { backdrop-filter:blur(6px) saturate(145%); -webkit-backdrop-filter:blur(6px) saturate(145%); }
+}
+.top :focus-visible,.sidebar :focus-visible { outline-color:#d7fa39; }
