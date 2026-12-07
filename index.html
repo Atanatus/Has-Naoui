@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="HAS-NAOUI — prototipo privado de presentación.">
+  <title>HAS-NAOUI — Studio 01</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content" data-t="skip">Saltar al contenido</a>
+  <header class="top">
+    <a class="brand" href="#content" aria-label="HAS-NAOUI"><span class="monogram" aria-hidden="true">H<span>／</span>N</span><span>HAS<span class="brand-dash">·</span>NAOUI</span></a>
+    <div class="header-meta"><span class="status"><i></i><span data-t="status">Concepto privado</span></span><label class="sr" for="language" data-t="language">Idioma</label><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option></select></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Secciones">
+      <p class="eyebrow" data-t="index">Índice / 01</p>
+      <nav class="nav" aria-label="Secciones">
+        <button class="nav-button selected" data-section="nutrition" aria-pressed="true"><span class="nav-id">01</span><span data-t="nutrition">Nutrición vegetal</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <button class="nav-button" data-section="archive" aria-pressed="false"><span class="nav-id">02</span><span data-t="archive">Archivo botánico</span><span class="arrow" aria-hidden="true">↗</span></button>
+      </nav>
+      <div class="side-foot"><span class="coordinates">34°03′ N / 33°34′ N</span><span class="fine" data-t="sideNote">Dirección visual · California / Marruecos</span></div>
+    </aside>
+    <main id="content" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="orb" aria-hidden="true"><div class="orb-core"></div><div class="orbit one"></div><div class="orbit two"></div><span class="orb-spark">✦</span></div>
+        <div class="hero-content">
+          <div class="edition"><span class="line"></span><span data-t="edition">ESTUDIO VISUAL / 001</span></div>
+          <h1 id="hero-title">HAS<span>—</span><br>NAOUI<span class="dot">.</span></h1>
+          <p class="hero-sub" data-t="hero">Un concepto entre dos culturas.</p>
+          <span class="hero-tag"><span class="small-cross">✳</span><span data-t="concept">PROTOTIPO · NO COMERCIAL</span></span>
+        </div>
+        <div class="hero-bottom"><span>LOS ANGELES / MOROCCO</span><span>01 — 26</span></div>
+      </section>
+      <section class="panel" id="section-panel" aria-labelledby="section-title">
+        <header class="section-heading">
+          <div><p class="eyebrow" id="section-index">01 / STUDIO</p><h2 id="section-title" data-t="nutrition">Nutrición vegetal</h2></div>
+          <p class="section-note" id="section-note" data-t="sectionNote">Exploración de formatos · sin productos a la venta.</p>
+        </header>
+        <div id="filters" class="filters" role="group" aria-label="Formatos">
+          <button data-filter="all" aria-pressed="true" data-t="all">Todos</button>
+          <button data-filter="liquid" aria-pressed="false" data-t="liquid">Líquidos</button>
+          <button data-filter="powder" aria-pressed="false" data-t="powder">Polvos</button>
+        </div>
+        <div id="cards" class="cards">
+          <article class="format-card" data-kind="liquid">
+            <div class="card-art liquid-art" aria-hidden="true"><span class="art-index">01 / L</span><div class="ring"></div><div class="bottle"><span class="bottle-cap"></span><span class="sample-mark">H<span>/</span>N</span><span class="sample-label">STUDIO 01</span></div><span class="art-code">FORM / L</span></div>
+            <div class="card-copy"><div><h3 data-t="liquid">Líquidos</h3><p data-t="liquidDesc">Estudio de formato y material visual.</p></div><span class="mini-badge" data-t="draft">Concepto</span></div>
+          </article>
+          <article class="format-card" data-kind="powder">
+            <div class="card-art powder-art" aria-hidden="true"><span class="art-index">02 / P</span><div class="ring"></div><div class="pouch"><span class="sample-mark">H<span>/</span>N</span><span class="sample-label">STUDIO 02</span></div><span class="art-code">FORM / P</span></div>
+            <div class="card-copy"><div><h3 data-t="powder">Polvos</h3><p data-t="powderDesc">Estudio de formato y acabado visual.</p></div><span class="mini-badge" data-t="draft">Concepto</span></div>
+          </article>
+        </div>
+        <div id="archive-panel" class="archive-panel" hidden><span class="archive-symbol" aria-hidden="true">✦</span><div><h3 data-t="archiveTitle">Archivo reservado</h3><p data-t="archiveDesc">Las referencias todavía no están disponibles en esta presentación.</p></div></div>
+        <p id="announcement" class="sr" aria-live="polite"></p>
+      </section>
+      <footer><span>© HAS-NAOUI · STUDIO 001</span><span data-t="footer">Demostración privada. No se aceptan pedidos ni pagos.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
