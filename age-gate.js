@@ -26,6 +26,7 @@
   decline.addEventListener('click', () => {
     try { sessionStorage.removeItem(key); } catch {}
     denied.hidden = false;
+    document.dispatchEvent(new Event('age:declined'));
   });
   let accepted = false;
   try { accepted = sessionStorage.getItem(key) === 'yes'; } catch {}
