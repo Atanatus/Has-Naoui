@@ -2,15 +2,13 @@
 (() => {
   const language = document.querySelector('#language');
   const nav = [...document.querySelectorAll('[data-section]')];
+  const views = [...document.querySelectorAll('[data-view]')];
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('[data-kind]')];
-  const title = document.querySelector('#section-title');
-  const note = document.querySelector('#section-note');
   const filters = document.querySelector('#filters');
-  const cardGrid = document.querySelector('#cards');
-  const archive = document.querySelector('#archive-panel');
   const announcement = document.querySelector('#announcement');
-  const state = { language: 'es', section: 'nutrition', filter: 'all' };
+  const state = { language: 'es', section: 'home', filter: 'all' };
+  const routes = Object.freeze({home:'inicio', nutrition:'productos', archive:'semillas'});
 
   function render(announce = false) {
     const t = TRANSLATIONS[state.language];
@@ -23,36 +21,47 @@
     document.querySelectorAll('[data-t]').forEach(element => {
       element.textContent = t[element.dataset.t];
     });
-    const isNutrition = state.section === 'nutrition';
-    title.textContent = t[state.section];
-    note.textContent = isNutrition ? t.sectionNote : t.archiveDesc;
-    document.querySelector('#section-index').textContent = isNutrition ? '01 / STUDIO' : '02 / STUDIO';
-    filters.hidden = !isNutrition;
-    cardGrid.hidden = !isNutrition;
-    archive.hidden = isNutrition;
+    views.forEach(view => { view.hidden = view.dataset.view !== state.section; });
     nav.forEach(button => {
       const active = button.dataset.section === state.section;
       button.classList.toggle('selected', active);
       button.setAttribute('aria-pressed', String(active));
     });
     filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === state.filter)));
-    cards.forEach(card => {
-      card.hidden = state.filter !== 'all' && card.dataset.kind !== state.filter;
-    });
-    if (announce) announcement.textContent = isNutrition ? t.nutrition + ' · ' + t[state.filter] : t.archive;
+    cards.forEach(card => { card.hidden = state.filter !== 'all' && card.dataset.kind !== state.filter; });
+    if (announce) announcement.textContent = state.section === 'nutrition'
+      ? t.nutrition + ' · ' + t[state.filter] : t[state.section];
   }
 
+  function navigate(section) {
+    if (!Object.hasOwn(routes, section) || state.section === section) return;
+    state.section = section;
+    history.pushState(null, '', '#' + routes[section]);
+    render(true);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  function readRoute() {
+    const hash = location.hash.slice(1);
+    const section = Object.keys(routes).find(key => routes[key] === hash);
+    // The skip link is an accessibility anchor, not a new view.
+    if (hash === 'content') return;
+    state.section = section || 'home';
+    render(true);
+  }
   language.addEventListener('change', () => {
     if (Object.hasOwn(TRANSLATIONS, language.value)) state.language = language.value;
     render(true);
   });
-  nav.forEach(button => button.addEventListener('click', () => {
-    state.section = button.dataset.section;
-    render(true);
-  }));
+  nav.forEach(button => button.addEventListener('click', () => navigate(button.dataset.section)));
+  document.querySelector('.brand').addEventListener('click', event => {
+    event.preventDefault();
+    navigate('home');
+  });
   filterButtons.forEach(button => button.addEventListener('click', () => {
     state.filter = button.dataset.filter;
     render(true);
   }));
-  render();
+  window.addEventListener('popstate', readRoute);
+  window.addEventListener('hashchange', readRoute);
+  readRoute();
 })();

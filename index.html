@@ -5,29 +5,30 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="HAS-NAOUI — prototipo privado de presentación.">
-  <title>HAS-NAOUI — Studio 01</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="i18n.js" defer></script>
-  <script src="app.js" defer></script>
+  <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
+  <title>HAS-NAOUI — Studio 02</title>
+  <link rel="stylesheet" href="styles.css?v=02">
+  <script src="i18n.js?v=02" defer></script>
+  <script src="app.js?v=02" defer></script>
 </head>
 <body>
   <a class="skip" href="#content" data-t="skip">Saltar al contenido</a>
   <header class="top">
-    <a class="brand" href="#content" aria-label="HAS-NAOUI"><span class="monogram" aria-hidden="true">H<span>／</span>N</span><span>HAS<span class="brand-dash">·</span>NAOUI</span></a>
-    <div class="header-meta"><span class="status"><i></i><span data-t="status">Concepto privado</span></span><label class="sr" for="language" data-t="language">Idioma</label><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option></select></div>
+    <a class="brand" href="#inicio" aria-label="HAS-NAOUI"><span class="monogram" aria-hidden="true">H<span>／</span>N</span><span>HAS<span class="brand-dash">·</span>NAOUI</span></a>
+    <div class="header-meta"><span class="status"><i></i><span data-t="status">En desarrollo</span></span><label class="sr" for="language" data-t="language">Idioma</label><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option></select></div>
   </header>
   <div class="workspace">
     <aside class="sidebar" aria-label="Secciones">
       <p class="eyebrow" data-t="index">Índice / 01</p>
       <nav class="nav" aria-label="Secciones">
-        <button class="nav-button selected" data-section="nutrition" aria-pressed="true"><span class="nav-id">01</span><span data-t="nutrition">Productos</span><span class="arrow" aria-hidden="true">↗</span></button>
-        <button class="nav-button" data-section="archive" aria-pressed="false"><span class="nav-id">02</span><span data-t="archive">Semillas</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <button class="nav-button selected" data-section="home" aria-pressed="true" aria-controls="home-view"><span class="nav-id">01</span><span data-t="home">Inicio</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <button class="nav-button" data-section="nutrition" aria-pressed="false" aria-controls="products-view"><span class="nav-id">02</span><span data-t="nutrition">Productos</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <button class="nav-button" data-section="archive" aria-pressed="false" aria-controls="seeds-view"><span class="nav-id">03</span><span data-t="archive">Semillas</span><span class="arrow" aria-hidden="true">↗</span></button>
       </nav>
       <div class="side-foot"><span class="coordinates">34°03′ N / 33°34′ N</span><span class="fine" data-t="sideNote">Dirección visual · California / Marruecos</span></div>
     </aside>
     <main id="content" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero view" id="home-view" data-view="home" aria-labelledby="hero-title">
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="orb" aria-hidden="true"><div class="orb-core"></div><div class="orbit one"></div><div class="orbit two"></div><span class="orb-spark">✦</span></div>
         <div class="hero-content">
@@ -38,9 +39,9 @@
         </div>
         <div class="hero-bottom"><span>LOS ANGELES / MOROCCO</span><span>01 — 26</span></div>
       </section>
-      <section class="panel" id="section-panel" aria-labelledby="section-title">
+      <section class="panel view" id="products-view" data-view="nutrition" aria-labelledby="section-title" hidden>
         <header class="section-heading">
-          <div><p class="eyebrow" id="section-index">01 / STUDIO</p><h2 id="section-title" data-t="nutrition">Productos</h2></div>
+          <div><p class="eyebrow" id="section-index">02 / STUDIO</p><h2 id="section-title" data-t="nutrition">Productos</h2></div>
           <p class="section-note" id="section-note" data-t="sectionNote">Exploración de formatos · sin productos a la venta.</p>
         </header>
         <div id="filters" class="filters" role="group" aria-label="Formatos">
@@ -58,10 +59,13 @@
             <div class="card-copy"><div><h3 data-t="powder">Polvos</h3><p data-t="powderDesc">Estudio de formato y acabado visual.</p></div><span class="mini-badge" data-t="draft">Concepto</span></div>
           </article>
         </div>
-        <div id="archive-panel" class="archive-panel" hidden><span class="archive-symbol" aria-hidden="true">✦</span><div><h3 data-t="archiveTitle">Archivo reservado</h3><p data-t="archiveDesc">Las referencias todavía no están disponibles en esta presentación.</p></div></div>
-        <p id="announcement" class="sr" aria-live="polite"></p>
+        </section>
+      <section class="panel view" id="seeds-view" data-view="archive" aria-labelledby="seeds-title" hidden>
+        <header class="section-heading"><div><p class="eyebrow">03 / STUDIO</p><h2 id="seeds-title" data-t="archive">Semillas</h2></div><p class="section-note" data-t="archiveDesc">Las referencias todavía no están disponibles en esta presentación.</p></header>
+        <div id="archive-panel" class="archive-panel"><span class="archive-symbol" aria-hidden="true">✦</span><div><h3 data-t="archiveTitle">Archivo reservado</h3><p data-t="archiveDesc">Las referencias todavía no están disponibles en esta presentación.</p></div></div>
       </section>
-      <footer><span>© HAS-NAOUI · STUDIO 001</span><span data-t="footer">Demostración privada. No se aceptan pedidos ni pagos.</span></footer>
+      <p id="announcement" class="sr" aria-live="polite"></p>
+      <footer><span>© HAS-NAOUI · STUDIO 001</span><span data-t="footer">Demostración en desarrollo. No se aceptan pedidos ni pagos.</span></footer>
     </main>
   </div>
 </body>
