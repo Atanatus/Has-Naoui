@@ -1,4 +1,4 @@
-/* HAS-NAOUI — V0.8 / California underground */
+/* HAS-NAOUI — V0.9 / California underground */
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: #19202c;
@@ -9,7 +9,6 @@
   --cyan: #31dbd8;
   --pink: #ff3d9d;
   --line: #aeb5bf;
-  --chrome: linear-gradient(175deg,#faffff 1%,#9cabc5 17%,#f5fdff 31%,#7f8ba5 45%,#e8f4ff 50%,#fff 68%,#9aa7be 89%,#d7e1ec 100%);
 }
 * { box-sizing: border-box; }
 body { margin:0; height:100dvh; overflow:hidden; display:flex; flex-direction:column; }
@@ -95,13 +94,8 @@ main {
 .hero-content { position:relative; max-width:min(100%,570px); z-index:1; }
 .edition { display:flex; align-items:center; gap:12px; color:#eaf0ff; font-size:11px; letter-spacing:.18em; }
 .edition-stars { color:var(--acid); font-size:19px; font-style:italic; font-weight:900; letter-spacing:-.13em; }
-h1 {
-  margin:22px 0 25px; font-size:clamp(84px,11.5vw,172px); line-height:.79; font-weight:950; letter-spacing:-.105em;
-  color:transparent; background:var(--chrome); background-clip:text; -webkit-background-clip:text;
-  -webkit-text-stroke:1px #dce9f2; filter:drop-shadow(3px 5px 0 #101828) drop-shadow(0 0 15px #c7deff40);
-}
-h1 span { letter-spacing:-.14em; }
-h1 .dot { color:var(--acid); -webkit-text-stroke:0; }
+h1 { margin:22px 0 25px; max-width:570px; width:min(100%, 42vw); }
+.hero-wordmark { display:block; width:100%; height:auto; }
 .hero-sub { font-size:clamp(19px,2.1vw,28px); line-height:1.2; color:#fff; letter-spacing:-.035em; font-weight:700; margin:0 0 23px; max-width:27ch; text-shadow:0 2px 5px #101323; }
 .hero-tag { display:inline-flex; align-items:center; gap:8px; border:1px solid #d9f77d; border-radius:6px; padding:10px 12px; background:#d8fa49; color:#1e2b21; font-size:10px; letter-spacing:.07em; font-weight:900; box-shadow:0 0 20px #b5fc6355; }
 .small-cross { color:#355f1b; }
@@ -145,7 +139,7 @@ h1 .dot { color:var(--acid); -webkit-text-stroke:0; }
 
 @media(max-width:900px) and (min-width:641px) {
   .workspace{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding-inline:10px}.nav-button{font-size:12px;padding:13px 8px}.hero{min-height:520px;padding:28px 24px 75px}
-  h1{font-size:clamp(72px,11vw,125px)}.card-art{min-height:180px}.card-copy{padding:13px}
+  h1{width:min(100%,44vw)}.card-art{min-height:180px}.card-copy{padding:13px}
 }
 @media(max-width:640px) {
   .top{flex-basis:66px;padding-inline:12px;gap:7px}.brand-logo{height:51px;width:min(184px,100%)}.header-meta{gap:7px}.status{font-size:10px;padding:6px 8px}select{padding:7px 8px}
@@ -153,7 +147,7 @@ h1 .dot { color:var(--acid); -webkit-text-stroke:0; }
   .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.nav-button{grid-template-columns:1fr;text-align:center;gap:3px;padding:9px 4px;font-size:12px;border-radius:6px}.nav-button.selected{box-shadow:inset 0 -3px #7337b3}.arrow{display:none}
   .sidebar-footer{margin-top:0;padding:5px 0 0;flex-direction:row;flex-wrap:wrap;gap:3px 12px;font-size:9px}
   main{flex:1;padding:12px;scrollbar-gutter:auto}.hero{min-height:520px;border-radius:12px;padding:24px 20px 66px}.hero-photo .showcase-slide{object-position:62% center}.hero-photo::after{background:linear-gradient(0deg,#171b2df5 0%,#171b2d8f 44%,#171b2d00 83%)}
-  .hero-content{max-width:100%}.edition{font-size:9px}.edition-stars{font-size:16px}h1{font-size:clamp(70px,17vw,108px);margin:18px 0 19px}.hero-sub{font-size:19px;margin-bottom:16px}.hero-bottom{gap:8px;padding:13px 10px;font-size:9px;letter-spacing:.07em}.hero-coast{font-size:8px}
+  .hero-content{max-width:100%}.edition{font-size:9px}.edition-stars{font-size:16px}h1{width:100%;max-width:360px;margin:18px 0 19px}.hero-sub{font-size:19px;margin-bottom:16px}.hero-bottom{gap:8px;padding:13px 10px;font-size:9px;letter-spacing:.07em}.hero-coast{font-size:8px}
   .section-heading{align-items:start;flex-direction:column;gap:9px}.section-note{text-align:left;max-width:100%}.cards{gap:10px}.card-art{min-height:150px;aspect-ratio:1.1}.card-copy{display:block;padding:12px}.card-copy h3{font-size:18px}.mini-badge{display:inline-block;margin-top:10px}.art-index,.art-code{font-size:7px;padding:4px;top:auto}.art-index{top:7px;left:7px}.art-code{bottom:7px;right:7px}
 }
 @media(max-width:360px){.status{display:none}.nav-button{font-size:11px}.cards{grid-template-columns:1fr}.card-art{aspect-ratio:1.7}.hero-coast{font-size:7px}}
