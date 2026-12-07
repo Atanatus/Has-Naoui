@@ -7,7 +7,7 @@
   const cards = [...document.querySelectorAll('[data-kind]')];
   const filters = document.querySelector('#filters');
   const announcement = document.querySelector('#announcement');
-  const state = { language: 'es', section: 'home', filter: 'all' };
+  const state = { language: 'es', section: 'home', filter: 'liquid' };
   const routes = Object.freeze({home:'inicio', nutrition:'productos', archive:'semillas'});
 
   function render(announce = false) {
@@ -21,6 +21,9 @@
     document.querySelectorAll('[data-t]').forEach(element => {
       element.textContent = t[element.dataset.t];
     });
+    document.querySelectorAll('[data-t-aria]').forEach(element => {
+      element.setAttribute('aria-label', t[element.dataset.tAria]);
+    });
     views.forEach(view => { view.hidden = view.dataset.view !== state.section; });
     nav.forEach(button => {
       const active = button.dataset.section === state.section;
@@ -28,7 +31,8 @@
       button.setAttribute('aria-pressed', String(active));
     });
     filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === state.filter)));
-    cards.forEach(card => { card.hidden = state.filter !== 'all' && card.dataset.kind !== state.filter; });
+    cards.forEach(card => { card.hidden = card.dataset.kind !== state.filter; });
+    document.dispatchEvent(new CustomEvent('showcase:render', {detail:{...state}}));
     if (announce) announcement.textContent = state.section === 'nutrition'
       ? t.nutrition + ' · ' + t[state.filter] : t[state.section];
   }
