@@ -1,21 +1,18 @@
 'use strict';
 (() => {
-  const media = document.querySelector('#showcase-media');
   const home = document.querySelector('#home-view');
   const toggle = document.querySelector('#motion-toggle');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const video = document.createElement('video');
-  video.className = 'showcase-slide current';
-  video.muted = true; video.defaultMuted = true; video.volume = 0;
-  video.playsInline = true; video.loop = true;
-  video.setAttribute('muted',''); video.setAttribute('playsinline','');
-  video.setAttribute('loop',''); video.preload = 'auto';
-  video.poster = 'presentation-01.webp';
-  video.src = 'presentation-loop.mp4';
-  media.append(video);
-  let paused = motion.matches, timer, lastTime = 0, lastProgress = 0, lastReload = 0;
+  const video = document.querySelector('#showcase-video');
+  const poster = document.querySelector('#showcase-poster');
+  const fallback = document.querySelector('#showcase-fallback');
+  const videoSrc = 'presentation-compatible.mp4?v=20';
+  const fallbackSrc = 'presentation-fallback.gif?v=20';
+  let paused = false, mode = 'video', timer = 0, attempt = 0;
+  let lastTime = 0, lastProgress = 0, pending = false;
   const eligible = () => document.body.dataset.age === 'accepted' && !home.hidden && !document.hidden;
-  const playing = () => eligible() && !paused;
+  const shouldPlay = () => eligible() && !paused;
+  const show = element => [poster, video, fallback].forEach(node => node.classList.toggle('current', node === element));
+
   function updateToggle() {
     const key = paused ? 'motionPlay' : 'motionPause';
     toggle.dataset.t = key;
@@ -23,40 +20,89 @@
     toggle.setAttribute('aria-pressed', String(paused));
     toggle.hidden = home.hidden;
   }
-  function tryPlay() {
-    if (!playing()) return;
-    video.muted = true;
-    const result = video.play();
-    if (result) result.catch(() => {});
+
+  function stop() {
+    clearTimeout(timer);
+    attempt++;
+    pending = false;
+    video.autoplay = false;
+    video.pause();
+    fallback.removeAttribute('src');
+    show(poster);
   }
+
+  function activateFallback() {
+    if (!shouldPlay()) return;
+    mode = 'fallback';
+    attempt++;
+    pending = false;
+    clearTimeout(timer);
+    video.autoplay = false;
+    video.pause();
+    // Animated images do not depend on the HTML media autoplay policy.
+    if (!fallback.hasAttribute('src')) fallback.src = fallbackSrc;
+    if (fallback.complete && fallback.naturalWidth) show(fallback);
+  }
+
+  function tryPlay() {
+    if (!shouldPlay() || mode !== 'video' || pending) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.autoplay = true;
+    if (!video.hasAttribute('src')) {
+      video.src = videoSrc;
+      video.preload = 'auto';
+    }
+    const request = ++attempt;
+    pending = true;
+    try {
+      const promise = video.play();
+      Promise.resolve(promise).then(() => {
+        if (request !== attempt) return;
+        pending = false;
+        if (shouldPlay() && mode === 'video') show(video);
+      }).catch(error => {
+        if (request !== attempt) return;
+        pending = false;
+        if (error.name !== 'AbortError') activateFallback();
+      });
+    } catch {
+      pending = false;
+      activateFallback();
+    }
+  }
+
   function monitor() {
     clearTimeout(timer);
-    if (!playing()) return;
+    if (!shouldPlay() || mode !== 'video') return;
     const now = performance.now();
-    // The time moves backwards on a natural loop; that is also progress.
-    if (Math.abs(video.currentTime - lastTime) > .05) {
+    if (Math.abs(video.currentTime - lastTime) > 0.04) {
       lastTime = video.currentTime;
       lastProgress = now;
+      show(video);
+    }
+    if (video.error || now - lastProgress > 4500) {
+      activateFallback();
+      return;
     }
     if (video.ended) {
-      try { video.currentTime = 0; } catch {}
+      video.currentTime = 0;
       tryPlay();
-    } else if (video.paused) {
-      tryPlay();
-    }
-    if ((video.error || now - lastProgress > 15000) && now - lastReload > 15000) {
-      lastReload = now;
-      lastProgress = now;
-      video.load();
-      tryPlay();
-    }
-    timer = setTimeout(monitor, 2000);
+    } else if (video.paused) tryPlay();
+    timer = setTimeout(monitor, 500);
   }
+
   function sync() {
     updateToggle();
     clearTimeout(timer);
-    if (!playing()) {
-      video.pause();
+    if (!shouldPlay()) {
+      stop();
+      return;
+    }
+    if (mode === 'fallback') {
+      activateFallback();
       return;
     }
     lastTime = video.currentTime;
@@ -64,25 +110,33 @@
     tryPlay();
     monitor();
   }
+
+  fallback.addEventListener('load', () => {
+    if (shouldPlay() && mode === 'fallback') show(fallback);
+  });
+  fallback.addEventListener('error', () => {
+    if (shouldPlay() && mode === 'fallback') show(poster);
+  });
+  video.addEventListener('playing', () => {
+    if (shouldPlay() && mode === 'video') show(video);
+  });
+  video.addEventListener('error', activateFallback);
+  video.addEventListener('ended', () => {
+    if (!shouldPlay() || mode !== 'video') return;
+    video.currentTime = 0;
+    tryPlay();
+  });
   toggle.addEventListener('click', () => { paused = !paused; sync(); });
   document.addEventListener('age:accepted', () => {
+    paused = false;
+    mode = 'video';
     try { video.currentTime = 0; } catch {}
-    sync(); // synchronous user gesture for iOS
+    sync();
   });
   document.addEventListener('age:locked', sync);
   document.addEventListener('age:declined', sync);
   document.addEventListener('showcase:render', sync);
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pageshow', sync);
-  video.addEventListener('canplay', () => { if (playing() && video.paused) tryPlay(); });
-  video.addEventListener('ended', () => {
-    if (!playing()) return;
-    try { video.currentTime = 0; } catch {}
-    tryPlay();
-  });
-  const retryGesture = () => { if (playing() && video.paused) tryPlay(); };
-  document.addEventListener('pointerdown', retryGesture, {passive:true});
-  document.addEventListener('keydown', retryGesture);
-  motion.addEventListener('change', e => { if (e.matches) paused = true; sync(); });
   sync();
 })();

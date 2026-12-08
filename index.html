@@ -6,12 +6,12 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 19</title>
-  <link rel="stylesheet" href="styles.css?v=18">
+  <title>HAS-NAOUI — Studio 20</title>
+  <link rel="stylesheet" href="styles.css?v=20">
   <script src="i18n.js?v=14" defer></script>
   <script src="app.js?v=14" defer></script>
   <script src="seeds.js?v=19" defer></script>
-  <script src="showcase.js?v=19" defer></script>
+  <script src="showcase.js?v=20" defer></script>
   <script src="scene.js?v=10" defer></script>
   <script src="age-gate.js?v=19" defer></script>
 </head>
@@ -48,7 +48,11 @@
     </aside>
     <main id="content" tabindex="-1">
       <section class="hero view" id="home-view" data-view="home" aria-labelledby="hero-title">
-        <div class="hero-photo" aria-hidden="true" id="showcase-media"></div>
+        <div class="hero-photo" aria-hidden="true" id="showcase-media">
+          <img id="showcase-poster" class="showcase-slide current" src="presentation-01.webp" alt="">
+          <video id="showcase-video" class="showcase-slide" muted playsinline webkit-playsinline loop preload="none" poster="presentation-01.webp"></video>
+          <img id="showcase-fallback" class="showcase-slide" alt="">
+        </div>
         <div class="hero-awning" aria-hidden="true"></div>
         <div class="hero-content">
           <div class="edition"><span class="edition-stars" aria-hidden="true">///</span><span>LOS ANGELES / MOROCCO</span></div>

@@ -88,9 +88,10 @@ main {
   border-color:#e6eafa6b; box-shadow:0 24px 50px #10132345,inset 0 1px #f4f6ff80;
 }
 /* Media spans the hero itself; an empty slide exposes the global scene. */
-.hero-photo { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.hero-photo { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
 .hero-photo .showcase-slide { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:58% 50%; opacity:0; transition:opacity .8s ease; }
 .hero-photo .showcase-slide.current { opacity:1; }
+#showcase-video { -webkit-transform:translateZ(0); transform:translateZ(0); }
 @media(prefers-reduced-motion:reduce){.hero-photo .showcase-slide,.hero-photo::after{transition:none}}
 .hero-photo::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .8s ease; background:linear-gradient(90deg,#141829b0 0%,#171b2d65 44%,transparent 78%),linear-gradient(0deg,#1115259e,transparent 45%); }
 .hero-photo:has(.current)::after {opacity:1;}
