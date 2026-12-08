@@ -39,6 +39,158 @@
     Object.freeze({"id":"rainbow-guava-runtz-5","name":"Rainbow Guava × Runtz","units":5,"image":"seed-rainbow-guava-runtz-5.webp","demoPrice":110}),
     Object.freeze({"id":"hashburger-runtz-5","name":"Hashburger × Runtz","units":5,"image":"seed-hashburger-runtz-5.webp","demoPrice":115})
   ]);
+  // Display-only grading based on supplied packaging palette, not cultivar traits.
+  // Original image files remain unchanged. Values are deliberately near-neutral.
+  const photoProfiles = Object.freeze({
+    "moroccan-peaches-trop-cherry-5": [
+      0.024,
+      -1,
+      1.025,
+      1.008
+    ],
+    "gmo-trop-cherry-5": [
+      0.006,
+      2,
+      1.018,
+      1.003
+    ],
+    "honey-banana-trop-cherry-5": [
+      0.032,
+      -2,
+      1.02,
+      1.012
+    ],
+    "strawguava-trop-cherry-5": [
+      0.012,
+      -2,
+      1.027,
+      1.006
+    ],
+    "tollymon-trop-cherry-5": [
+      0.018,
+      2,
+      1.025,
+      1.01
+    ],
+    "papaya-oz-melon-trop-cherry-5": [
+      0.028,
+      -1,
+      1.024,
+      1.008
+    ],
+    "icc-trop-cherry-5": [
+      0.004,
+      -2,
+      1.013,
+      1.013
+    ],
+    "tangieberto-trop-cherry-5": [
+      0.025,
+      -2,
+      1.025,
+      1.009
+    ],
+    "rainbow-guava-trop-cherry-5": [
+      0.008,
+      1,
+      1.026,
+      1.007
+    ],
+    "honey-beltz-trop-cherry-5": [
+      0.022,
+      0,
+      1.028,
+      1.007
+    ],
+    "hashburger-trop-cherry-5": [
+      0.035,
+      -1,
+      1.018,
+      1.004
+    ],
+    "mule-fuel-trop-cherry-5": [
+      0.004,
+      2,
+      1.016,
+      1.006
+    ],
+    "moroccan-peach-runtz-5": [
+      0.02,
+      -1,
+      1.024,
+      1.011
+    ],
+    "gmo-runtz-5": [
+      0.006,
+      2,
+      1.022,
+      1.005
+    ],
+    "honey-banana-runtz-5": [
+      0.028,
+      -1,
+      1.026,
+      1.009
+    ],
+    "papaya-oz-melon-runtz-5": [
+      0.024,
+      1,
+      1.022,
+      1.01
+    ],
+    "honey-beltz-runtz-5": [
+      0.016,
+      -2,
+      1.026,
+      1.008
+    ],
+    "madd-fruit-runtz-5": [
+      0.008,
+      -2,
+      1.028,
+      1.004
+    ],
+    "banana-punch-runtz-5": [
+      0.026,
+      1,
+      1.023,
+      1.01
+    ],
+    "zorros-runtz-5": [
+      0.015,
+      -1,
+      1.024,
+      1.004
+    ],
+    "tangieberto-runtz-5": [
+      0.022,
+      -1,
+      1.025,
+      1.007
+    ],
+    "tollymon-runtz-5": [
+      0.014,
+      2,
+      1.025,
+      1.012
+    ],
+    "rainbow-guava-runtz-5": [
+      0.008,
+      2,
+      1.026,
+      1.006
+    ],
+    "hashburger-runtz-5": [
+      0.026,
+      0,
+      1.02,
+      1.006
+    ]
+  });
+  function gradePhoto(image, entry) {
+    const p = photoProfiles[entry.id];
+    image.style.filter = p ? `sepia(${p[0]}) hue-rotate(${p[1]}deg) saturate(${p[2]}) brightness(${p[3]})` : '';
+  }
   const labels = {
     es: {units:'Unidades', unit:'ud', visual:'Referencia visual del envase proporcionado. Información del cruce pendiente de documentación.',note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
     en: {units:'Units',unit:'pcs',visual:'Visual reference of the supplied packaging. Documentation for this cross is pending.',note:'Visual archive · non-commercial prototype.',empty:'No entries for this format yet.',details:'View details',close:'Close',buy:'Buy',price:'Illustrative price · not an offer',demo:'Demonstration without orders or payments.',uncertain:'The origin of this particular cross and the characteristics of this batch are not verified.'},
@@ -67,6 +219,7 @@
     $('seed-dialog-title').dir = 'ltr';
     $('seed-dialog-image').src = current.image;
     $('seed-dialog-image').alt = current.name;
+    gradePhoto($('seed-dialog-image'),current);
     $('seed-dialog-units').textContent = current.units + ' ' + t.unit;
     $('seed-description').textContent = current.description?.[lang()] ?? t.visual;
     $('seed-uncertainty').textContent = t.uncertain;
@@ -95,6 +248,7 @@
       const visual = node('div','seed-visual');
       const image = node('img');
       image.src = entry.image; image.alt = entry.name; image.loading = 'lazy'; image.width = 1376; image.height = 768;
+      gradePhoto(image,entry);
       const motif = node('img','seed-motif');
       motif.src = 'motif-' + entry.id + '.png'; motif.alt = ''; motif.loading = 'lazy'; motif.decoding = 'async';
       motif.width = 192; motif.height = 384;

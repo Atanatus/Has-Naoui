@@ -385,3 +385,36 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 /* Keep the sticky strip flush with the scrollport's top edge. */
 main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 #seeds-view .seed-promo { margin-block-start:-6px; }
+
+/* V2.9 — full-color decorative fruits and uniform polished-metal names. */
+.age-card { width:min(100%,570px); }
+.age-card .age-rain { display:block; opacity:1; }
+.age-card .age-rain-drop { opacity:var(--alpha); animation:age-fruit-fall var(--time) linear var(--delay) infinite; }
+.age-rain-drop img { filter:drop-shadow(0 3px 4px #0003); }
+@media (min-width:641px) {
+  .age-card { padding-inline:64px; }
+}
+@media (max-width:640px) {
+  .age-card .age-rain-drop { width:min(var(--size),12vw); opacity:calc(var(--alpha) * .88); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .age-card .age-rain-drop { animation:none; transform:none; top:var(--rest); height:auto; }
+}
+.seed-copy h3,#seed-dialog-title {
+  color:#e9f1fc; font-weight:900; line-height:1.14;
+  text-shadow:0 1px 0 #c5d5ed,0 2px 0 #7388a1,0 3px 0 #334359,0 5px 7px #020914b8;
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  .seed-copy h3,#seed-dialog-title {
+    background-image:linear-gradient(180deg,#ffffff 0%,#eaf4ff 16%,#b5c8de 29%,#6a809b 43%,#34475f 48%,#eff8ff 51%,#ffffff 58%,#b4c9df 75%,#7c93ab 89%,#e9f5ff 100%);
+    background-size:100% 1.14em; background-repeat:repeat-y;
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; -webkit-text-stroke:.48px #c6d9ed;
+    text-shadow:none;
+    filter:drop-shadow(0 1px 0 #a6b8cb) drop-shadow(0 2px 0 #53657e) drop-shadow(0 3px 0 #1b283c) drop-shadow(0 5px 6px #0009);
+  }
+  #seed-dialog-title { -webkit-text-stroke:.65px #dce9ff; }
+}
+@media (forced-colors:active) {
+  .seed-copy h3,#seed-dialog-title { background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none;text-shadow:none; }
+}
