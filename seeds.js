@@ -13,13 +13,27 @@
         it: 'Moroccan Peaches è attribuita a Purple City Genetics. Le fonti pubblicate divergono sulla genealogia esatta. Trop Cherry, di Relentless Genetics, deriva da Tropicana Cookies × Cherry Cookies F3.',
         fr: 'Moroccan Peaches est attribuée à Purple City Genetics. Les sources publiées divergent sur sa généalogie exacte. Trop Cherry, de Relentless Genetics, descend de Tropicana Cookies × Cherry Cookies F3.'
       }
-    })
+    }),
+    Object.freeze({"id": "gmo-trop-cherry-5", "name": "GMO × Trop Cherry", "units": 5, "image": "seed-gmo-trop-cherry-5.webp"}),
+    Object.freeze({"id": "honey-banana-trop-cherry-5", "name": "Honey Banana × Trop Cherry", "units": 5, "image": "seed-honey-banana-trop-cherry-5.webp"}),
+    Object.freeze({"id": "strawguava-trop-cherry-5", "name": "Strawguava × Trop Cherry", "units": 5, "image": "seed-strawguava-trop-cherry-5.webp"}),
+    Object.freeze({"id": "tollymon-trop-cherry-5", "name": "Tollymon × Trop Cherry", "units": 5, "image": "seed-tollymon-trop-cherry-5.webp"}),
+    Object.freeze({"id": "papaya-oz-melon-trop-cherry-5", "name": "Papaya Oz Melon × Trop Cherry", "units": 5, "image": "seed-papaya-oz-melon-trop-cherry-5.webp"}),
+    Object.freeze({"id": "icc-trop-cherry-5", "name": "ICC × Trop Cherry", "units": 5, "image": "seed-icc-trop-cherry-5.webp"}),
+    Object.freeze({"id": "tangieberto-trop-cherry-5", "name": "Tangieberto × Trop Cherry", "units": 5, "image": "seed-tangieberto-trop-cherry-5.webp"}),
+    Object.freeze({"id": "rainbow-guava-trop-cherry-5", "name": "Rainbow Guava × Trop Cherry", "units": 5, "image": "seed-rainbow-guava-trop-cherry-5.webp"}),
+    Object.freeze({"id": "honey-beltz-trop-cherry-5", "name": "Honey Beltz × Trop Cherry", "units": 5, "image": "seed-honey-beltz-trop-cherry-5.webp"}),
+    Object.freeze({"id": "hashburger-trop-cherry-5", "name": "Hashburger × Trop Cherry", "units": 5, "image": "seed-hashburger-trop-cherry-5.webp"}),
+    Object.freeze({"id": "mule-fuel-trop-cherry-5", "name": "Mule Fuel × Trop Cherry", "units": 5, "image": "seed-mule-fuel-trop-cherry-5.webp"}),
+    Object.freeze({"id": "moroccan-peach-runtz-5", "name": "Moroccan Peach × Runtz", "units": 5, "image": "seed-moroccan-peach-runtz-5.webp"}),
+    Object.freeze({"id": "gmo-runtz-5", "name": "GMO × Runtz", "units": 5, "image": "seed-gmo-runtz-5.webp"}),
+    Object.freeze({"id": "honey-banana-runtz-5", "name": "Honey Banana × Runtz", "units": 5, "image": "seed-honey-banana-runtz-5.webp"})
   ]);
   const labels = {
-    es: {units:'Unidades', unit:'ud', note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
-    en: {units:'Units',unit:'pcs',note:'Visual archive · non-commercial prototype.',empty:'No entries for this format yet.',details:'View details',close:'Close',buy:'Buy',price:'Illustrative price · not an offer',demo:'Demonstration without orders or payments.',uncertain:'The origin of this particular cross and the characteristics of this batch are not verified.'},
-    it: {units:'Unità',unit:'pz',note:'Archivio visivo · prototipo non commerciale.',empty:'Nessuna referenza per questo formato.',details:'Vedi scheda',close:'Chiudi',buy:'Acquista',price:'Prezzo illustrativo · non è un’offerta',demo:'Dimostrazione senza ordini o pagamenti.',uncertain:'L’origine di questo incrocio e le caratteristiche del lotto non sono verificate.'},
-    fr: {units:'Unités',unit:'u',note:'Archives visuelles · prototype non commercial.',empty:'Aucune référence pour ce format.',details:'Voir la fiche',close:'Fermer',buy:'Acheter',price:'Prix illustratif · pas une offre',demo:'Démonstration sans commandes ni paiements.',uncertain:'L’origine de ce croisement et les caractéristiques du lot ne sont pas vérifiées.'}
+    es: {units:'Unidades', unit:'ud', visual:'Referencia visual del envase proporcionado. Información del cruce pendiente de documentación.',note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
+    en: {units:'Units',unit:'pcs',visual:'Visual reference of the supplied packaging. Documentation for this cross is pending.',note:'Visual archive · non-commercial prototype.',empty:'No entries for this format yet.',details:'View details',close:'Close',buy:'Buy',price:'Illustrative price · not an offer',demo:'Demonstration without orders or payments.',uncertain:'The origin of this particular cross and the characteristics of this batch are not verified.'},
+    it: {units:'Unità',unit:'pz',visual:'Riferimento visivo della confezione fornita. Documentazione dell’incrocio in attesa.',note:'Archivio visivo · prototipo non commerciale.',empty:'Nessuna referenza per questo formato.',details:'Vedi scheda',close:'Chiudi',buy:'Acquista',price:'Prezzo illustrativo · non è un’offerta',demo:'Dimostrazione senza ordini o pagamenti.',uncertain:'L’origine di questo incrocio e le caratteristiche del lotto non sono verificate.'},
+    fr: {units:'Unités',unit:'u',visual:'Référence visuelle de l’emballage fourni. Documentation du croisement en attente.',note:'Archives visuelles · prototype non commercial.',empty:'Aucune référence pour ce format.',details:'Voir la fiche',close:'Fermer',buy:'Acheter',price:'Prix illustratif · pas une offre',demo:'Démonstration sans commandes ni paiements.',uncertain:'L’origine de ce croisement et les caractéristiques du lot ne sont pas vérifiées.'}
   };
   const $ = id => document.getElementById(id);
   const grid = $('seed-grid'), dialog = $('seed-dialog'), filters = $('seed-filters');
@@ -40,9 +54,10 @@
     $('seed-dialog-image').src = current.image;
     $('seed-dialog-image').alt = current.name;
     $('seed-dialog-units').textContent = current.units + ' ' + t.unit;
-    $('seed-description').textContent = current.description[lang()];
+    $('seed-description').textContent = current.description?.[lang()] ?? t.visual;
     $('seed-uncertainty').textContent = t.uncertain;
-    $('seed-dialog-price').textContent = money(current.demoPrice);
+    $('seed-dialog-price').textContent = current.demoPrice == null ? '' : money(current.demoPrice);
+    $('seed-dialog-price').parentElement.hidden = current.demoPrice == null;
     $('seed-price-note').textContent = t.price;
     $('seed-buy').textContent = t.buy;
     $('seed-demo-note').textContent = t.demo;
@@ -70,7 +85,7 @@
       copy.append(node('span','seed-kicker','HAS-SEEDS / ' + entry.units + ' ' + t.unit),node('h3','',entry.name));
       const line = node('div','seed-card-bottom');
       const price = node('div','seed-card-price');
-      price.append(node('strong','',money(entry.demoPrice)),node('small','',t.price));
+      if (entry.demoPrice != null) price.append(node('strong','',money(entry.demoPrice)),node('small','',t.price));
       const action = node('button','seed-details',t.details + ' ↗');
       action.type = 'button';
       action.addEventListener('click', () => {
@@ -85,6 +100,7 @@
   $('seed-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { current = null; });
+  document.addEventListener('age:locked', () => { if (dialog.open) dialog.close(); });
   document.addEventListener('showcase:render', event => {
     if (event.detail.section !== 'archive' && dialog.open) dialog.close();
     render();

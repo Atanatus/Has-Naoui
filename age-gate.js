@@ -6,9 +6,17 @@
   const choice = document.querySelector('#age-language');
   const language = document.querySelector('#language');
   const denied = document.querySelector('#age-denied');
-  const key = 'has-naoui-age-21-session';
+  // Remove the obsolete remembered confirmation; never persist a new one.
+  try { sessionStorage.removeItem('has-naoui-age-21-session'); } catch {}
+  function lock(focus = true) {
+    document.body.dataset.age = 'pending';
+    gate.hidden = false;
+    denied.hidden = true;
+    document.dispatchEvent(new Event('age:locked'));
+    if (focus) accept.focus();
+  }
   function unlock() {
-    if (document.body.dataset.age === 'accepted') return;
+    if (document.body.dataset.age !== 'pending') return;
     document.body.dataset.age = 'accepted';
     gate.hidden = true;
     document.dispatchEvent(new Event('age:accepted'));
@@ -19,17 +27,13 @@
     language.dispatchEvent(new Event('change'));
     choice.setAttribute('aria-label', TRANSLATIONS[choice.value].language);
   });
-  accept.addEventListener('click', () => {
-    try { sessionStorage.setItem(key, 'yes'); } catch {}
-    unlock();
-  });
+  accept.addEventListener('click', unlock);
   decline.addEventListener('click', () => {
-    try { sessionStorage.removeItem(key); } catch {}
     denied.hidden = false;
     document.dispatchEvent(new Event('age:declined'));
   });
-  let accepted = false;
-  try { accepted = sessionStorage.getItem(key) === 'yes'; } catch {}
-  if (accepted) unlock();
-  else accept.focus();
+  // A back/forward-cache restoration counts as a fresh entrance too.
+  window.addEventListener('pagehide', () => lock(false));
+  window.addEventListener('pageshow', event => { if (event.persisted) lock(); });
+  lock();
 })();
