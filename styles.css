@@ -636,3 +636,16 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   .seed-promo .promo-second{animation-delay:-14s;display:flex}
   .seed-promo.paused .promo-second{display:none}
 }
+
+/* V3.1.1 — prevent intrinsic flag sizing from expanding the desktop masthead. */
+.heritage-banner,.heritage-flag { min-height:0; }
+.heritage-flag img { position:absolute; inset:0; }
+@media(min-width:641px) {
+  .top { height:84px; min-height:84px; max-height:84px; }
+}
+.age-card .age-rain-drop { top:0; }
+.age-card .age-motion,.seed-promo .promo-pause { font-size:0; display:grid; place-items:center; }
+.age-motion::before,.promo-pause::before { content:""; display:block; width:10px; height:12px; border-inline:3px solid currentColor; }
+.age-motion[aria-pressed="true"]::before,.promo-pause[aria-pressed="true"]::before {
+  width:0; height:0; border:0; border-block:6px solid transparent; border-left:9px solid currentColor;
+}
