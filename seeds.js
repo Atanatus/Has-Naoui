@@ -95,7 +95,13 @@
       const visual = node('div','seed-visual');
       const image = node('img');
       image.src = entry.image; image.alt = entry.name; image.loading = 'lazy'; image.width = 1376; image.height = 768;
-      visual.append(image, node('span','seed-sold','SOLD OUT'));
+      const motif = node('img','seed-motif');
+      motif.src = 'motif-' + entry.id + '.png'; motif.alt = ''; motif.loading = 'lazy'; motif.decoding = 'async';
+      motif.width = 192; motif.height = 384;
+      const motifLabel = {es:'Motivos gráficos del envase (no ingredientes)',en:'Packaging artwork motifs (not ingredients)',it:'Motivi grafici della confezione (non ingredienti)',fr:'Motifs graphiques de l’emballage (pas des ingrédients)','ar-MA':'زخارف العبوة (وليست مكونات)'};
+      motif.title = motifLabel[lang()];
+      motif.addEventListener('error',() => motif.hidden = true,{once:true});
+      visual.append(image, motif, node('span','seed-sold','SOLD OUT'));
       const copy = node('div','seed-copy');
       copy.append(node('span','seed-kicker','HAS-SEEDS / ' + entry.units + ' ' + t.unit),node('h3','',entry.name));
       const line = node('div','seed-card-bottom');

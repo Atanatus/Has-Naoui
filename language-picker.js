@@ -24,12 +24,12 @@
     picker.trigger.setAttribute('aria-expanded','false');
     if (focus) picker.trigger.focus();
   }
-  function open(picker) {
+  function open(picker, focusOption = true) {
     pickers.forEach(other => { if (other !== picker) close(other); });
     picker.menu.hidden = false;
     picker.trigger.setAttribute('aria-expanded','true');
     const active = picker.options.find(option => option.getAttribute('aria-pressed') === 'true');
-    (active || picker.options[0]).focus();
+    if (focusOption) (active || picker.options[0]).focus();
   }
   function sync(picker) {
     const item = languages.find(lang => lang.value === picker.select.value) || languages[0];
@@ -83,7 +83,7 @@
     if (label) label.htmlFor = trigger.id;
     const picker = {wrapper,select,trigger,menu,image,text,options};
     pickers.push(picker);
-    trigger.addEventListener('click',() => menu.hidden ? open(picker) : close(picker));
+    trigger.addEventListener('click',event => menu.hidden ? open(picker,event.detail === 0) : close(picker));
     options.forEach(option => option.addEventListener('click',() => {
       select.value = option.dataset.language;
       select.dispatchEvent(new Event('change',{bubbles:true}));
@@ -105,8 +105,23 @@
       }
     });
     wrapper.addEventListener('focusout',event => {
-      if (!wrapper.contains(event.relatedTarget)) close(picker);
+      if (event.relatedTarget && !wrapper.contains(event.relatedTarget)) close(picker);
     });
+    if (id === 'age-language') {
+      const nativeMedia = matchMedia('(max-width:640px), (pointer:coarse)');
+      const useNative = () => {
+        const enabled = nativeMedia.matches;
+        close(picker);
+        select.hidden = !enabled;
+        select.classList.toggle('age-native-select',enabled);
+        trigger.tabIndex = enabled ? -1 : 0;
+        if (enabled) trigger.setAttribute('aria-hidden','true'); else trigger.removeAttribute('aria-hidden');
+        if (label) label.htmlFor = enabled ? select.id : trigger.id;
+      };
+      [...select.options].forEach(option => { option.textContent = languages.find(item => item.value === option.value)?.name || option.textContent; });
+      if (nativeMedia.addEventListener) nativeMedia.addEventListener('change',useNative); else nativeMedia.addListener(useNative);
+      useNative();
+    }
     sync(picker);
   }
   document.addEventListener('showcase:render',() => pickers.forEach(sync));
