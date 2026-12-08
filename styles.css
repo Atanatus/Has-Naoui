@@ -381,3 +381,7 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 @media(forced-colors:active) {
   #seed-dialog-title { background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none;text-shadow:none; }
 }
+
+/* Keep the sticky strip flush with the scrollport's top edge. */
+main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
+#seeds-view .seed-promo { margin-block-start:-6px; }
