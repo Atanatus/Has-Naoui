@@ -13,7 +13,7 @@
   function render(announce = false) {
     const t = TRANSLATIONS[state.language];
     document.documentElement.lang = state.language;
-    document.documentElement.dir = state.language === "ary" ? "rtl" : "ltr";
+    document.documentElement.dir = state.language === "ar-MA" ? "rtl" : "ltr";
     const ageLanguage = document.querySelector("#age-language");
     ageLanguage.value = state.language;
     ageLanguage.setAttribute("aria-label", t.language);

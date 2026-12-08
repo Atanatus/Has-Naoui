@@ -216,7 +216,7 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 @media(max-width:640px){.seed-grid{grid-template-columns:1fr}.seed-card{max-width:none}.seed-dialog-inner{grid-template-columns:1fr}.seed-dialog-image{height:auto;min-height:0;aspect-ratio:1376/768}.seed-dialog-copy{padding:20px}.seed-close{top:8px;right:8px}.seed-filters{gap:5px}.seed-filters button{padding:10px 5px}}
 
 
-/* Moroccan Darija: native RTL layout; brand and video assets stay unchanged. */
+/* Moroccan Arabic (Fusha): native RTL layout; brand and video assets stay unchanged. */
 :root[dir=rtl] { font-family: Arial, Tahoma, sans-serif; }
 [dir=rtl] .brand-logo { object-position:right center; }
 [dir=rtl] .sidebar { border-right:0; border-left:1px solid #e2f2ff65; box-shadow:inset 1px 0 #ffffff30,-5px 0 24px #11172236; }
