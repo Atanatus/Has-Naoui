@@ -253,7 +253,25 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 @media(max-width:640px){.language-trigger{min-height:35px;padding:6px 7px;gap:5px}.language-trigger .language-flag{width:25px;height:17px}.language-current{font-size:12px}.language-caret{margin-inline-start:1px}.language-options{width:164px}}
 
 /* V2.6: age notice, independent currency selector, non-commercial pricing preview. */
-#age-title { color:#a30024; }
+#age-title {
+  color:#f20028;
+  font-weight:950;
+  letter-spacing:-.025em;
+  line-height:1.24;
+  -webkit-text-stroke:.45px #a00018;
+  text-shadow:0 1px 0 #fff7f7,0 2px 0 #b60020,0 3px 0 #730016,0 5px 9px #c300293b;
+}
+:root[dir=rtl] #age-title { letter-spacing:normal; line-height:1.5; }
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  #age-title {
+    background:linear-gradient(180deg,#ff3050 0%,#ff082c 38%,#e80026 60%,#ff3450 94%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 1px 0 #fff4f5) drop-shadow(0 2px 0 #9a001e) drop-shadow(0 4px 5px #b4002731);
+  }
+}
 #currency { min-width:0; width:90px; padding-inline:8px; font-size:12px; height:40px; }
 .seed-original-line { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
 .seed-card-price del,.seed-price-row del { color:#c2ccda; font-size:13px; text-decoration-thickness:2px; }
@@ -266,16 +284,45 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 .seed-promo::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 0 42%,#d7fa391a 49%,#31dbd81c 52%,transparent 59% 100%); background-size:200% 100%; animation:promo-sheen 7s linear infinite; pointer-events:none; }
 .promo-badge { background:var(--acid); color:#17222a; font-weight:900; font-size:10px; border-radius:4px; padding:7px 9px; letter-spacing:.05em; flex:none; }
 .promo-stage { min-width:0; flex:1; height:100%; position:relative; overflow:hidden; }
-.promo-slide { display:flex; align-items:center; justify-content:center; gap:12px; text-align:center; position:absolute; inset:0; font-size:13px; font-weight:750; line-height:1.15; animation:promo-cycle 12s ease-in-out infinite; }
+.promo-slide { display:flex; align-items:center; justify-content:center; gap:12px; text-align:center; position:absolute; inset:0; font-size:13px; font-weight:750; line-height:1.15; animation:promo-cycle 20s linear infinite; --promo-entry:100%; --promo-exit:-100%; }
 .promo-slide strong { color:var(--acid); font-size:17px; white-space:nowrap; }
-.promo-second { animation-delay:-6s; }
+:root[dir=rtl] .promo-slide { --promo-entry:-100%; --promo-exit:100%; }
+.promo-second { animation-delay:-10s; }
 .promo-pause { background:#101726b8; color:#fff; font-size:13px; border:1px solid #d9e8ff80; border-radius:6px; width:30px; height:30px; flex:none; font-weight:900; }
 .seed-promo.paused::before,.seed-promo.paused .promo-slide { animation-play-state:paused; }
 @keyframes promo-cycle {
-  0%,4% { transform:translateY(115%); opacity:0; }
-  8%,44% { transform:translateY(0); opacity:1; }
-  48%,100% { transform:translateY(-115%); opacity:0; }
+  0% { transform:translate3d(var(--promo-entry),0,0); visibility:visible; }
+  50% { transform:translate3d(var(--promo-exit),0,0); visibility:visible; }
+  50.01%,100% { transform:translate3d(var(--promo-exit),0,0); visibility:hidden; }
 }
 @keyframes promo-sheen { from { background-position:160% center; } to { background-position:-160% center; } }
 @media(max-width:640px){#currency{width:74px;height:35px;font-size:10px;padding-inline:5px}.header-meta .status{display:none}.seed-promo{margin:-12px -12px 14px;height:66px;padding:6px 8px;gap:6px}.promo-badge{font-size:8px;padding:5px}.promo-slide{font-size:11px;flex-direction:column;gap:3px}.promo-slide strong{font-size:15px}.promo-pause{width:26px;height:28px}.seed-card-price strong{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.seed-promo::before,.promo-slide{animation:none}.promo-second,.promo-pause{display:none}}
+
+/* V2.7 — polished metallic typography, without external font assets. */
+#seed-dialog-title {
+  font-weight:900;
+  line-height:1.13;
+  color:#f2f7ff;
+  letter-spacing:-.045em;
+  overflow-wrap:anywhere;
+  text-shadow:0 2px 0 #71869b,0 4px 8px #0009;
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  #seed-dialog-title {
+    background:linear-gradient(180deg,#fcffff 0%,#e3edfa 25%,#9eaec4 44%,#fafcff 49%,#dce7f6 65%,#a6c4d9 90%,#e8f7ff 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:.45px #dbefff;
+    text-shadow:none;
+    filter:drop-shadow(0 1px 0 #60748f) drop-shadow(0 3px 0 #263449) drop-shadow(0 5px 6px #0009);
+  }
+}
+:root[dir=rtl] #seed-dialog-title { letter-spacing:normal; }
+@media (forced-colors:active) {
+  #age-title,#seed-dialog-title {
+    background:none; color:CanvasText; -webkit-text-fill-color:CanvasText;
+    -webkit-text-stroke:0; text-shadow:none; filter:none;
+  }
+}
