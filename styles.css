@@ -215,3 +215,18 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 .seed-disabled{width:100%;background:#47505b;color:#d2d7df;border:1px solid #707b89;border-radius:8px;padding:13px;font-weight:800;cursor:not-allowed;opacity:.8}
 @media(max-width:640px){.seed-grid{grid-template-columns:1fr}.seed-card{max-width:none}.seed-dialog-inner{grid-template-columns:1fr}.seed-dialog-image{height:auto;min-height:0;aspect-ratio:1376/768}.seed-dialog-copy{padding:20px}.seed-close{top:8px;right:8px}.seed-filters{gap:5px}.seed-filters button{padding:10px 5px}}
 
+
+/* Moroccan Darija: native RTL layout; brand and video assets stay unchanged. */
+:root[dir=rtl] { font-family: Arial, Tahoma, sans-serif; }
+[dir=rtl] .brand-logo { object-position:right center; }
+[dir=rtl] .sidebar { border-right:0; border-left:1px solid #e2f2ff65; box-shadow:inset 1px 0 #ffffff30,-5px 0 24px #11172236; }
+[dir=rtl] .nav-button { text-align:right; }
+[dir=rtl] .nav-button.selected { box-shadow:inset -4px 0 #7f29d9,0 5px 12px #6a7e373b; }
+[dir=rtl] .arrow { transform:rotate(-135deg); }
+[dir=rtl] .section-note { text-align:left; }
+[dir=rtl] .hero-photo::after { background:linear-gradient(270deg,#141829b0 0%,#171b2d65 44%,transparent 78%),linear-gradient(0deg,#1115259e,transparent 45%); }
+[dir=rtl] .hero-sub,[dir=rtl] .section-heading h2,[dir=rtl] .card-copy h3,[dir=rtl] .hero-tag,[dir=rtl] .eyebrow { letter-spacing:normal; line-height:1.4; }
+[dir=rtl] .seed-copy h3,[dir=rtl] #seed-dialog-title { text-align:right; }
+[dir=rtl] .seed-kicker,[dir=rtl] .seed-sold { unicode-bidi:isolate; }
+[dir=rtl] .seed-dialog-copy { min-width:0; }
+@media(max-width:640px){[dir=rtl] .sidebar{border-left:0}[dir=rtl] .nav-button{text-align:center}[dir=rtl] .nav-button.selected{box-shadow:inset 0 -3px #7337b3}[dir=rtl] .section-note{text-align:right}}

@@ -11,7 +11,8 @@
         es: 'Moroccan Peaches se atribuye a Purple City Genetics. Las referencias publicadas no coinciden plenamente sobre su genealogía. Trop Cherry, de Relentless Genetics, desciende de Tropicana Cookies × Cherry Cookies F3.',
         en: 'Moroccan Peaches is attributed to Purple City Genetics. Published records differ on its exact lineage. Trop Cherry, by Relentless Genetics, descends from Tropicana Cookies × Cherry Cookies F3.',
         it: 'Moroccan Peaches è attribuita a Purple City Genetics. Le fonti pubblicate divergono sulla genealogia esatta. Trop Cherry, di Relentless Genetics, deriva da Tropicana Cookies × Cherry Cookies F3.',
-        fr: 'Moroccan Peaches est attribuée à Purple City Genetics. Les sources publiées divergent sur sa généalogie exacte. Trop Cherry, de Relentless Genetics, descend de Tropicana Cookies × Cherry Cookies F3.'
+        fr: 'Moroccan Peaches est attribuée à Purple City Genetics. Les sources publiées divergent sur sa généalogie exacte. Trop Cherry, de Relentless Genetics, descend de Tropicana Cookies × Cherry Cookies F3.',
+        ary: 'Moroccan Peaches كينسبوها لـ Purple City Genetics. المراجع المنشورة ما متافقاش تماماً على الأصل الجيني ديالها. Trop Cherry، ديال Relentless Genetics، جاية من Tropicana Cookies × Cherry Cookies F3.'
       }
     }),
     Object.freeze({"id": "gmo-trop-cherry-5", "name": "GMO × Trop Cherry", "units": 5, "image": "seed-gmo-trop-cherry-5.webp"}),
@@ -42,24 +43,27 @@
     es: {units:'Unidades', unit:'ud', visual:'Referencia visual del envase proporcionado. Información del cruce pendiente de documentación.',note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
     en: {units:'Units',unit:'pcs',visual:'Visual reference of the supplied packaging. Documentation for this cross is pending.',note:'Visual archive · non-commercial prototype.',empty:'No entries for this format yet.',details:'View details',close:'Close',buy:'Buy',price:'Illustrative price · not an offer',demo:'Demonstration without orders or payments.',uncertain:'The origin of this particular cross and the characteristics of this batch are not verified.'},
     it: {units:'Unità',unit:'pz',visual:'Riferimento visivo della confezione fornita. Documentazione dell’incrocio in attesa.',note:'Archivio visivo · prototipo non commerciale.',empty:'Nessuna referenza per questo formato.',details:'Vedi scheda',close:'Chiudi',buy:'Acquista',price:'Prezzo illustrativo · non è un’offerta',demo:'Dimostrazione senza ordini o pagamenti.',uncertain:'L’origine di questo incrocio e le caratteristiche del lotto non sono verificate.'},
-    fr: {units:'Unités',unit:'u',visual:'Référence visuelle de l’emballage fourni. Documentation du croisement en attente.',note:'Archives visuelles · prototype non commercial.',empty:'Aucune référence pour ce format.',details:'Voir la fiche',close:'Fermer',buy:'Acheter',price:'Prix illustratif · pas une offre',demo:'Démonstration sans commandes ni paiements.',uncertain:'L’origine de ce croisement et les caractéristiques du lot ne sont pas vérifiées.'}
+    fr: {units:'Unités',unit:'u',visual:'Référence visuelle de l’emballage fourni. Documentation du croisement en attente.',note:'Archives visuelles · prototype non commercial.',empty:'Aucune référence pour ce format.',details:'Voir la fiche',close:'Fermer',buy:'Acheter',price:'Prix illustratif · pas une offre',demo:'Démonstration sans commandes ni paiements.',uncertain:'L’origine de ce croisement et les caractéristiques du lot ne sont pas vérifiées.'},
+    ary: {"units":"العدد","unit":"حبات","visual":"مرجع بصري للعلبة اللي توفّرت. المعلومات ديال هاد التهجين مازال كتسنى التوثيق.","note":"أرشيف بصري · نموذج تجريبي ماشي للبيع.","empty":"ما كايناش مراجع لهاد العدد دابا.","details":"شوف التفاصيل","close":"سدّ","buy":"شري","price":"ثمن توضيحي · ماشي عرض للبيع","demo":"عرض تجريبي بلا طلبات وبلا أداء.","uncertain":"الأصل ديال هاد التهجين والخصائص ديال هاد الدفعة ما متأكدينش منهم."}
   };
   const $ = id => document.getElementById(id);
   const grid = $('seed-grid'), dialog = $('seed-dialog'), filters = $('seed-filters');
   const buttons = [...filters.querySelectorAll('[data-units]')];
   let units = 5, current = null;
   const lang = () => Object.hasOwn(labels, document.documentElement.lang) ? document.documentElement.lang : 'es';
-  const money = value => new Intl.NumberFormat(lang(), {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
+  const money = value => new Intl.NumberFormat(lang() === 'ary' ? 'ar-MA' : lang(), {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
   function node(tag, cls, content) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
     if (content !== undefined) el.textContent = content;
+    if (tag === 'h3') el.dir = 'ltr';
     return el;
   }
   function updateDialog() {
     if (!current) return;
     const t = labels[lang()];
     $('seed-dialog-title').textContent = current.name;
+    $('seed-dialog-title').dir = 'ltr';
     $('seed-dialog-image').src = current.image;
     $('seed-dialog-image').alt = current.name;
     $('seed-dialog-units').textContent = current.units + ' ' + t.unit;

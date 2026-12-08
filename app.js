@@ -13,6 +13,10 @@
   function render(announce = false) {
     const t = TRANSLATIONS[state.language];
     document.documentElement.lang = state.language;
+    document.documentElement.dir = state.language === "ary" ? "rtl" : "ltr";
+    const ageLanguage = document.querySelector("#age-language");
+    ageLanguage.value = state.language;
+    ageLanguage.setAttribute("aria-label", t.language);
     language.value = state.language;
     language.setAttribute('aria-label', t.language);
     document.querySelector('.sidebar').setAttribute('aria-label', t.sections);
