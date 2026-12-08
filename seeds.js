@@ -15,29 +15,29 @@
         'ar-MA': 'تُنسب Moroccan Peaches إلى Purple City Genetics. وتختلف المراجع المنشورة بشأن سلالتها الجينية الدقيقة. أما Trop Cherry، من Relentless Genetics، فهي تنحدر من Tropicana Cookies × Cherry Cookies F3.'
       }
     }),
-    Object.freeze({"id": "gmo-trop-cherry-5", "name": "GMO × Trop Cherry", "units": 5, "image": "seed-gmo-trop-cherry-5.webp"}),
-    Object.freeze({"id": "honey-banana-trop-cherry-5", "name": "Honey Banana × Trop Cherry", "units": 5, "image": "seed-honey-banana-trop-cherry-5.webp"}),
-    Object.freeze({"id": "strawguava-trop-cherry-5", "name": "Strawguava × Trop Cherry", "units": 5, "image": "seed-strawguava-trop-cherry-5.webp"}),
-    Object.freeze({"id": "tollymon-trop-cherry-5", "name": "Tollymon × Trop Cherry", "units": 5, "image": "seed-tollymon-trop-cherry-5.webp"}),
-    Object.freeze({"id": "papaya-oz-melon-trop-cherry-5", "name": "Papaya Oz Melon × Trop Cherry", "units": 5, "image": "seed-papaya-oz-melon-trop-cherry-5.webp"}),
-    Object.freeze({"id": "icc-trop-cherry-5", "name": "ICC × Trop Cherry", "units": 5, "image": "seed-icc-trop-cherry-5.webp"}),
-    Object.freeze({"id": "tangieberto-trop-cherry-5", "name": "Tangieberto × Trop Cherry", "units": 5, "image": "seed-tangieberto-trop-cherry-5.webp"}),
-    Object.freeze({"id": "rainbow-guava-trop-cherry-5", "name": "Rainbow Guava × Trop Cherry", "units": 5, "image": "seed-rainbow-guava-trop-cherry-5.webp"}),
-    Object.freeze({"id": "honey-beltz-trop-cherry-5", "name": "Honey Beltz × Trop Cherry", "units": 5, "image": "seed-honey-beltz-trop-cherry-5.webp"}),
-    Object.freeze({"id": "hashburger-trop-cherry-5", "name": "Hashburger × Trop Cherry", "units": 5, "image": "seed-hashburger-trop-cherry-5.webp"}),
-    Object.freeze({"id": "mule-fuel-trop-cherry-5", "name": "Mule Fuel × Trop Cherry", "units": 5, "image": "seed-mule-fuel-trop-cherry-5.webp"}),
-    Object.freeze({"id": "moroccan-peach-runtz-5", "name": "Moroccan Peach × Runtz", "units": 5, "image": "seed-moroccan-peach-runtz-5.webp"}),
-    Object.freeze({"id": "gmo-runtz-5", "name": "GMO × Runtz", "units": 5, "image": "seed-gmo-runtz-5.webp"}),
-    Object.freeze({"id": "honey-banana-runtz-5", "name": "Honey Banana × Runtz", "units": 5, "image": "seed-honey-banana-runtz-5.webp"}),
-    Object.freeze({"id":"papaya-oz-melon-runtz-5","name":"Papaya Oz Melon × Runtz","units":5,"image":"seed-papaya-oz-melon-runtz-5.webp"}),
-    Object.freeze({"id":"honey-beltz-runtz-5","name":"Honey Beltz × Runtz","units":5,"image":"seed-honey-beltz-runtz-5.webp"}),
-    Object.freeze({"id":"madd-fruit-runtz-5","name":"Madd Fruit × Runtz","units":5,"image":"seed-madd-fruit-runtz-5.webp"}),
-    Object.freeze({"id":"banana-punch-runtz-5","name":"Banana Punch × Runtz","units":5,"image":"seed-banana-punch-runtz-5.webp"}),
-    Object.freeze({"id":"zorros-runtz-5","name":"Zorros × Runtz","units":5,"image":"seed-zorros-runtz-5.webp"}),
-    Object.freeze({"id":"tangieberto-runtz-5","name":"Tangieberto × Runtz","units":5,"image":"seed-tangieberto-runtz-5.webp"}),
-    Object.freeze({"id":"tollymon-runtz-5","name":"Tollymon × Runtz","units":5,"image":"seed-tollymon-runtz-5.webp"}),
-    Object.freeze({"id":"rainbow-guava-runtz-5","name":"Rainbow Guava × Runtz","units":5,"image":"seed-rainbow-guava-runtz-5.webp"}),
-    Object.freeze({"id":"hashburger-runtz-5","name":"Hashburger × Runtz","units":5,"image":"seed-hashburger-runtz-5.webp"})
+    Object.freeze({"id": "gmo-trop-cherry-5", "name": "GMO × Trop Cherry", "units": 5, "image": "seed-gmo-trop-cherry-5.webp","demoPrice":115}),
+    Object.freeze({"id": "honey-banana-trop-cherry-5", "name": "Honey Banana × Trop Cherry", "units": 5, "image": "seed-honey-banana-trop-cherry-5.webp","demoPrice":95}),
+    Object.freeze({"id": "strawguava-trop-cherry-5", "name": "Strawguava × Trop Cherry", "units": 5, "image": "seed-strawguava-trop-cherry-5.webp","demoPrice":100}),
+    Object.freeze({"id": "tollymon-trop-cherry-5", "name": "Tollymon × Trop Cherry", "units": 5, "image": "seed-tollymon-trop-cherry-5.webp","demoPrice":90}),
+    Object.freeze({"id": "papaya-oz-melon-trop-cherry-5", "name": "Papaya Oz Melon × Trop Cherry", "units": 5, "image": "seed-papaya-oz-melon-trop-cherry-5.webp","demoPrice":120}),
+    Object.freeze({"id": "icc-trop-cherry-5", "name": "ICC × Trop Cherry", "units": 5, "image": "seed-icc-trop-cherry-5.webp","demoPrice":110}),
+    Object.freeze({"id": "tangieberto-trop-cherry-5", "name": "Tangieberto × Trop Cherry", "units": 5, "image": "seed-tangieberto-trop-cherry-5.webp","demoPrice":95}),
+    Object.freeze({"id": "rainbow-guava-trop-cherry-5", "name": "Rainbow Guava × Trop Cherry", "units": 5, "image": "seed-rainbow-guava-trop-cherry-5.webp","demoPrice":110}),
+    Object.freeze({"id": "honey-beltz-trop-cherry-5", "name": "Honey Beltz × Trop Cherry", "units": 5, "image": "seed-honey-beltz-trop-cherry-5.webp","demoPrice":105}),
+    Object.freeze({"id": "hashburger-trop-cherry-5", "name": "Hashburger × Trop Cherry", "units": 5, "image": "seed-hashburger-trop-cherry-5.webp","demoPrice":115}),
+    Object.freeze({"id": "mule-fuel-trop-cherry-5", "name": "Mule Fuel × Trop Cherry", "units": 5, "image": "seed-mule-fuel-trop-cherry-5.webp","demoPrice":100}),
+    Object.freeze({"id": "moroccan-peach-runtz-5", "name": "Moroccan Peach × Runtz", "units": 5, "image": "seed-moroccan-peach-runtz-5.webp","demoPrice":105}),
+    Object.freeze({"id": "gmo-runtz-5", "name": "GMO × Runtz", "units": 5, "image": "seed-gmo-runtz-5.webp","demoPrice":120}),
+    Object.freeze({"id": "honey-banana-runtz-5", "name": "Honey Banana × Runtz", "units": 5, "image": "seed-honey-banana-runtz-5.webp","demoPrice":95}),
+    Object.freeze({"id":"papaya-oz-melon-runtz-5","name":"Papaya Oz Melon × Runtz","units":5,"image":"seed-papaya-oz-melon-runtz-5.webp","demoPrice":115}),
+    Object.freeze({"id":"honey-beltz-runtz-5","name":"Honey Beltz × Runtz","units":5,"image":"seed-honey-beltz-runtz-5.webp","demoPrice":105}),
+    Object.freeze({"id":"madd-fruit-runtz-5","name":"Madd Fruit × Runtz","units":5,"image":"seed-madd-fruit-runtz-5.webp","demoPrice":120}),
+    Object.freeze({"id":"banana-punch-runtz-5","name":"Banana Punch × Runtz","units":5,"image":"seed-banana-punch-runtz-5.webp","demoPrice":90}),
+    Object.freeze({"id":"zorros-runtz-5","name":"Zorros × Runtz","units":5,"image":"seed-zorros-runtz-5.webp","demoPrice":110}),
+    Object.freeze({"id":"tangieberto-runtz-5","name":"Tangieberto × Runtz","units":5,"image":"seed-tangieberto-runtz-5.webp","demoPrice":100}),
+    Object.freeze({"id":"tollymon-runtz-5","name":"Tollymon × Runtz","units":5,"image":"seed-tollymon-runtz-5.webp","demoPrice":80}),
+    Object.freeze({"id":"rainbow-guava-runtz-5","name":"Rainbow Guava × Runtz","units":5,"image":"seed-rainbow-guava-runtz-5.webp","demoPrice":110}),
+    Object.freeze({"id":"hashburger-runtz-5","name":"Hashburger × Runtz","units":5,"image":"seed-hashburger-runtz-5.webp","demoPrice":115})
   ]);
   const labels = {
     es: {units:'Unidades', unit:'ud', visual:'Referencia visual del envase proporcionado. Información del cruce pendiente de documentación.',note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
@@ -51,7 +51,8 @@
   const buttons = [...filters.querySelectorAll('[data-units]')];
   let units = 5, current = null;
   const lang = () => Object.hasOwn(labels, document.documentElement.lang) ? document.documentElement.lang : 'es';
-  const money = value => new Intl.NumberFormat(lang(), {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
+  const money = value => HN_CURRENCY.format(value);
+  const discounted = value => Math.round(value * 70) / 100;
   function node(tag, cls, content) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -69,7 +70,8 @@
     $('seed-dialog-units').textContent = current.units + ' ' + t.unit;
     $('seed-description').textContent = current.description?.[lang()] ?? t.visual;
     $('seed-uncertainty').textContent = t.uncertain;
-    $('seed-dialog-price').textContent = current.demoPrice == null ? '' : money(current.demoPrice);
+    $('seed-dialog-original').textContent = current.demoPrice == null ? '' : money(current.demoPrice);
+    $('seed-dialog-price').textContent = current.demoPrice == null ? '' : money(discounted(current.demoPrice));
     $('seed-dialog-price').parentElement.hidden = current.demoPrice == null;
     $('seed-price-note').textContent = t.price;
     $('seed-buy').textContent = t.buy;
@@ -98,7 +100,11 @@
       copy.append(node('span','seed-kicker','HAS-SEEDS / ' + entry.units + ' ' + t.unit),node('h3','',entry.name));
       const line = node('div','seed-card-bottom');
       const price = node('div','seed-card-price');
-      if (entry.demoPrice != null) price.append(node('strong','',money(entry.demoPrice)),node('small','',t.price));
+      if (entry.demoPrice != null) {
+        const original = node('div','seed-original-line');
+        original.append(node('del','',money(entry.demoPrice)),node('span','discount-tag','−30%'));
+        price.append(original,node('strong','',money(discounted(entry.demoPrice))),node('small','',t.price));
+      }
       const action = node('button','seed-details',t.details + ' ↗');
       action.type = 'button';
       action.addEventListener('click', () => {
@@ -118,6 +124,7 @@
     if (event.detail.section !== 'archive' && dialog.open) dialog.close();
     render();
   });
+  document.addEventListener('currency:change',render);
   render();
 })();
 

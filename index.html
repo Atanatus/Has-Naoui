@@ -6,11 +6,13 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 25</title>
-  <link rel="stylesheet" href="styles.css?v=25">
+  <title>HAS-NAOUI — Studio 26</title>
+  <link rel="stylesheet" href="styles.css?v=26">
   <script src="i18n.js?v=24" defer></script>
   <script src="app.js?v=24" defer></script>
-  <script src="seeds.js?v=24" defer></script>
+  <script src="currency.js?v=26" defer></script>
+  <script src="seeds.js?v=26" defer></script>
+  <script src="seed-promo.js?v=26" defer></script>
   <script src="showcase.js?v=20" defer></script>
   <script src="scene.js?v=10" defer></script>
   <script src="age-gate.js?v=19" defer></script>
@@ -35,7 +37,7 @@
   <a class="skip" href="#content" data-t="skip">Saltar al contenido</a>
   <header class="top">
     <a class="brand" href="#inicio" aria-label="HAS-NAOUI"><img class="brand-logo" src="logo-has-naoui.webp" alt="HAS-NAOUI" width="1000" height="303"></a>
-    <div class="header-meta"><span class="status"><i></i><span data-t="status">En desarrollo</span></span><label class="sr" for="language" data-t="language">Idioma</label><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="ar-MA" lang="ar-MA">العربية</option></select></div>
+    <div class="header-meta"><span class="status"><i></i><span data-t="status">En desarrollo</span></span><label class="sr" for="currency" id="currency-label">Moneda</label><select id="currency" aria-label="Moneda"><option value="EUR">EUR · €</option><option value="MAD">MAD · DH</option><option value="USD">USD · $</option></select><label class="sr" for="language" data-t="language">Idioma</label><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="ar-MA" lang="ar-MA">العربية</option></select></div>
   </header>
   <div class="workspace">
     <aside class="sidebar" aria-label="Secciones">
@@ -83,6 +85,14 @@
         </div>
         </section>
       <section class="panel view" id="seeds-view" data-view="archive" aria-labelledby="seeds-title" hidden>
+        <div class="seed-promo" id="seed-promo" role="region" aria-label="Simulación de precios">
+          <span class="promo-badge" id="promo-badge">SIMULACIÓN</span>
+          <div class="promo-stage">
+            <div class="promo-slide promo-first"><span id="promo-volume">Ejemplo por volumen · Más de 1.000 semillas</span><strong id="promo-volume-price"></strong></div>
+            <div class="promo-slide promo-second"><strong>−30%</strong><span id="promo-discount">Descuento ilustrativo de la colección</span></div>
+          </div>
+          <button type="button" class="promo-pause" id="promo-pause" aria-pressed="false" aria-label="Pausar animación">Ⅱ</button>
+        </div>
         <header class="section-heading"><div><h2 id="seeds-title" data-t="archive">Semillas</h2></div><p class="section-note" id="seed-note">Archivo visual · prototipo no comercial.</p></header>
         <div id="seed-filters" class="filters seed-filters" role="group" aria-label="Unidades">
           <button type="button" data-units="3" aria-pressed="false">3 ud</button>
@@ -106,7 +116,7 @@
         <span class="seed-sold">SOLD OUT</span>
         <p id="seed-description"></p>
         <p id="seed-uncertainty" class="seed-uncertainty"></p>
-        <div class="seed-price-row"><strong id="seed-dialog-price"></strong><small id="seed-price-note"></small></div>
+        <div class="seed-price-row"><del id="seed-dialog-original"></del><strong id="seed-dialog-price"></strong><span class="discount-tag">−30%</span><small id="seed-price-note"></small></div>
         <button class="seed-disabled" type="button" id="seed-buy" disabled>Comprar</button>
         <p class="seed-demo-note" id="seed-demo-note"></p>
       </div>
