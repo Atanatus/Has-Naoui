@@ -27,7 +27,16 @@
     Object.freeze({"id": "mule-fuel-trop-cherry-5", "name": "Mule Fuel × Trop Cherry", "units": 5, "image": "seed-mule-fuel-trop-cherry-5.webp"}),
     Object.freeze({"id": "moroccan-peach-runtz-5", "name": "Moroccan Peach × Runtz", "units": 5, "image": "seed-moroccan-peach-runtz-5.webp"}),
     Object.freeze({"id": "gmo-runtz-5", "name": "GMO × Runtz", "units": 5, "image": "seed-gmo-runtz-5.webp"}),
-    Object.freeze({"id": "honey-banana-runtz-5", "name": "Honey Banana × Runtz", "units": 5, "image": "seed-honey-banana-runtz-5.webp"})
+    Object.freeze({"id": "honey-banana-runtz-5", "name": "Honey Banana × Runtz", "units": 5, "image": "seed-honey-banana-runtz-5.webp"}),
+    Object.freeze({"id":"papaya-oz-melon-runtz-5","name":"Papaya Oz Melon × Runtz","units":5,"image":"seed-papaya-oz-melon-runtz-5.webp"}),
+    Object.freeze({"id":"honey-beltz-runtz-5","name":"Honey Beltz × Runtz","units":5,"image":"seed-honey-beltz-runtz-5.webp"}),
+    Object.freeze({"id":"madd-fruit-runtz-5","name":"Madd Fruit × Runtz","units":5,"image":"seed-madd-fruit-runtz-5.webp"}),
+    Object.freeze({"id":"banana-punch-runtz-5","name":"Banana Punch × Runtz","units":5,"image":"seed-banana-punch-runtz-5.webp"}),
+    Object.freeze({"id":"zorros-runtz-5","name":"Zorros × Runtz","units":5,"image":"seed-zorros-runtz-5.webp"}),
+    Object.freeze({"id":"tangieberto-runtz-5","name":"Tangieberto × Runtz","units":5,"image":"seed-tangieberto-runtz-5.webp"}),
+    Object.freeze({"id":"tollymon-runtz-5","name":"Tollymon × Runtz","units":5,"image":"seed-tollymon-runtz-5.webp"}),
+    Object.freeze({"id":"rainbow-guava-runtz-5","name":"Rainbow Guava × Runtz","units":5,"image":"seed-rainbow-guava-runtz-5.webp"}),
+    Object.freeze({"id":"hashburger-runtz-5","name":"Hashburger × Runtz","units":5,"image":"seed-hashburger-runtz-5.webp"})
   ]);
   const labels = {
     es: {units:'Unidades', unit:'ud', visual:'Referencia visual del envase proporcionado. Información del cruce pendiente de documentación.',note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
@@ -107,3 +116,4 @@
   });
   render();
 })();
+
