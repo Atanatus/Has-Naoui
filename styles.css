@@ -586,11 +586,11 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 .seed-arrows button {
   display:grid;place-items:center;min-inline-size:46px;min-block-size:44px;padding:0;
   color:#141f2b;background:var(--collection);border-color:#f3f8ff55;
-  font-size:23px;line-height:1;font-weight:800;touch-action:manipulation;
+  font-size:30px;line-height:1;font-weight:800;touch-action:manipulation;
 }
 .seed-arrows button:disabled {background:#172231;color:#a6b3be;border-color:#546174;cursor:default}
 @media (max-width:640px) {
-  .seed-arrows button {min-inline-size:48px;min-block-size:48px;font-size:25px}
+  .seed-arrows button {min-inline-size:48px;min-block-size:48px;font-size:32px}
 }
 .seed-rail {
   display:grid; grid-auto-flow:column;grid-auto-columns: calc((100% - 24px) / 3); gap:12px;
@@ -767,7 +767,7 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 }
 .seed-photo-arrow {
   display:grid; place-items:center; inline-size:36px; block-size:36px;
-  border-radius:6px; border:1px solid #627189; color:var(--sheet-accent); font-size:23px;
+  border-radius:6px; border:1px solid #627189; color:var(--sheet-accent); font-size:28px; line-height:1;
 }
 .seed-photo-switch:hover,.seed-photo-switch:focus-visible { background:#233147; }
 .seed-photo-switch:hover .seed-photo-arrow,.seed-photo-switch:focus-visible .seed-photo-arrow { border-color:var(--sheet-accent); }
