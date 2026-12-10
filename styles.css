@@ -796,3 +796,16 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   90%{transform:translateX(var(--promo-enter,100%));visibility:visible}
   100%{transform:translateX(0)}
 }
+
+/* V3.8 — unit price and selected-format total, below the aroma. */
+.seed-sheet-price {
+  display:grid; gap:4px; justify-items:start; width:fit-content; min-width:min(100%,140px);
+  max-width:100%; margin-block-start:12px; padding:9px 12px;
+  border:1px solid #536173; border-radius:8px; background:#1a2535;
+}
+.seed-sheet-price-label {color:#d7e1ed;font-size:12px;font-weight:750}
+.seed-sheet-price strong {
+  color:var(--sheet-accent); font-size:clamp(23px,3vw,34px);
+  font-weight:900; line-height:1.04; font-variant-numeric:tabular-nums;
+}
+.seed-sheet-price-unit {color:#c0cddd;font-size:11px;line-height:1.3}

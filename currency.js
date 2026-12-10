@@ -21,13 +21,21 @@ const HN_CURRENCY = (() => {
   });
   document.addEventListener('showcase:render',sync);
   sync();
+  function formatCents(cents, unit) {
+    return new Intl.NumberFormat(document.documentElement.lang || 'es',{
+      style:'currency',currency:selected,currencyDisplay:'symbol',
+      minimumFractionDigits:unit ? 2 : 0,maximumFractionDigits:2
+    }).format(cents / 100);
+  }
+  const toCents = value => Math.round(value * rates[selected] * 100);
   return Object.freeze({
     format(value, {unit=false} = {}) {
-      const converted = Math.round(value * rates[selected] * 100) / 100;
-      return new Intl.NumberFormat(document.documentElement.lang || 'es',{
-        style:'currency',currency:selected,currencyDisplay:'symbol',
-        minimumFractionDigits:unit ? 2 : 0,maximumFractionDigits:2
-      }).format(converted);
+      return formatCents(toCents(value),unit);
+    },
+    formatQuantity(unitValue, quantity, {unit=false} = {}) {
+      // Convert and round one unit before multiplying so its displayed price stays exact.
+      const cents = toCents(unitValue) * quantity;
+      return formatCents(cents,unit || cents % 100 !== 0);
     }
   });
 })();

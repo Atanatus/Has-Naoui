@@ -373,8 +373,9 @@
   const lang = () => Object.hasOwn(labels, document.documentElement.lang) ? document.documentElement.lang : 'es';
   const label = () => labels[lang()];
   const note = key => noteText[key][locales.indexOf(lang())];
-  const money = value => HN_CURRENCY.format(value);
   const discounted = value => Math.round(value * 70) / 100;
+  const seedUnitPrice = entry => discounted(entry.demoPrice) / entry.units;
+  const seedTotal = (entry, quantity) => HN_CURRENCY.formatQuantity(seedUnitPrice(entry),quantity);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function node(tag, cls, content) {
     const el = document.createElement(tag);
@@ -402,6 +403,10 @@
     fr: ['Variétés parentes','Collection','Format','Formats disponibles','graines'],
     'ar-MA': ['السلالات الأم','المجموعة','العبوة','العبوات المتاحة','بذور']
   };
+  const priceLabels = {
+    es:['Precio','/ semilla'], en:['Price','/ seed'], it:['Prezzo','/ seme'],
+    fr:['Prix','/ graine'], 'ar-MA':['السعر','/ للبذرة']
+  };
   const parentsOf = entry => entry.name.split(' × ');
   const packSizes = [3,5,10,20];
   let selectedPack = 5;
@@ -410,6 +415,7 @@
   function selectPack(size) {
     selectedPack = size;
     $('seed-dialog-units').textContent = packNumber(size) + ' ' + packUnit(size);
+    $('seed-price-total').textContent = seedTotal(current,size);
     for (const button of $('seed-format-options').children) {
       button.setAttribute('aria-pressed',String(Number(button.dataset.units) === size));
     }
@@ -457,6 +463,9 @@
     const lineage = $('seed-lineage');
     lineage.hidden = current.id !== 'moroccan-peaches-trop-cherry-5';
     lineage.textContent = lineage.hidden ? '' : t.moroccan;
+    const [priceLabel,per] = priceLabels[lang()];
+    $('seed-price-label').textContent = priceLabel;
+    $('seed-price-unit').textContent = HN_CURRENCY.formatQuantity(seedUnitPrice(current),1,{unit:true}) + ' ' + per;
     renderPackOptions(formats);
     $('seed-close').setAttribute('aria-label', t.close);
   }
@@ -482,8 +491,8 @@
     const line = node('div','seed-card-bottom');
     const price = node('div','seed-card-price');
     const original = node('div','seed-original-line');
-    original.append(node('del','',money(entry.demoPrice)),node('span','discount-tag','−30%'));
-    price.append(original,node('strong','',money(discounted(entry.demoPrice))));
+    original.append(node('del','',HN_CURRENCY.formatQuantity(entry.demoPrice / entry.units,entry.units)),node('span','discount-tag','−30%'));
+    price.append(original,node('strong','',seedTotal(entry,entry.units)));
     const action = node('button','seed-details',t.details + ' ↗');
     action.type = 'button';
     action.setAttribute('aria-label', t.details + ': ' + entry.name);

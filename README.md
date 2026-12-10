@@ -1,4 +1,4 @@
-# HAS-NAOUI · Studio 3.7
+# HAS-NAOUI · Studio 3.8
 
 Escaparate visual de genética y formatos. Sin carrito, pedidos, pagos ni recogida de datos. Los precios del escaparate son ilustrativos.
 
@@ -9,7 +9,7 @@ Abre `index.html` en el navegador; no se necesita instalación. Para probarlo ta
 ## Catálogo
 
 - Pulsa Semillas para abrir o cerrar los filtros de colecciones y sabores sin salir del catálogo.
-- Fichas editoriales con parentales, notas aromáticas y formatos de 3, 5, 10 y 20 semillas. Seleccionar un formato solo cambia la ficha, no crea un pedido.
+- Fichas editoriales con parentales, notas aromáticas y formatos de 3, 5, 10 y 20 semillas. El precio por semilla es fijo y el total de la ficha se actualiza al seleccionar un formato, sin crear un pedido.
 - 24 fichas, separadas por líneas parentales: índicas (selección Banana Punch y Hashburger), sativas (Trop Cherry) y otros híbridos (Runtz).
 - Los grupos son rutas de navegación por parentales, no porcentajes índica/sativa ni resultados de análisis del cruce. Las notas son textos editoriales inspirados en la línea y en la identidad visual de cada referencia.
 - El sello Premium distingue las 10 referencias con mayor precio ilustrativo de base (40 % de 24, redondeado al entero más próximo); los empates se resuelven por nombre.
