@@ -553,6 +553,23 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.65;
   background:radial-gradient(ellipse at 87% 122%,#a294617e,transparent 58%),repeating-linear-gradient(130deg,transparent 0 21px,#dbeaff0b 21px 22px,transparent 22px 39px);
 }
+.heritage-note {
+  display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center;
+  gap:clamp(16px,3vw,34px); margin-block:18px 4px; padding:clamp(18px,3vw,34px);
+  border:1px solid #d6bded77; border-radius:14px; color:#f9f1fb;
+  background:linear-gradient(112deg,#251b34,#151f2c 80%);
+}
+.heritage-note-copy>.eyebrow {color:#ebcafa;}
+.heritage-note h2 {margin:6px 0 9px; font-size:clamp(23px,3.8vw,40px); line-height:1.04;}
+.heritage-note-copy>p:last-child {margin:0; max-width:57ch; color:#e4dbe9; font-size:14px; line-height:1.55;}
+.heritage-note-links {display:grid; gap:7px;}
+.heritage-note-links a {
+  display:grid; gap:3px; padding:10px 12px; min-block-size:48px;
+  border:1px solid #cdb3e465; border-radius:7px; color:#f8edff; background:#271d36; text-decoration:none;
+}
+.heritage-note-links a:hover,.heritage-note-links a:focus-visible {border-color:#e6c6fb; background:#342745; outline-color:#e6c6fb;}
+.heritage-note-links small {color:#dad1e3; font-size:12px;}
+@media (max-width:640px) { .heritage-note {grid-template-columns:1fr;} }
 .seed-toolbar {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   column-gap:10px; row-gap:6px; margin-block-end:12px;

@@ -644,7 +644,8 @@
     $('seed-empty').hidden = sets.length > 0;
     $('seed-empty').textContent = query ? noMatch : t.empty;
     const total = sets.reduce((sum,[,records]) => sum + records.length,0);
-    matchCount.textContent = query && total ? new Intl.NumberFormat(lang()).format(total) + ' ' + countLabel : '';
+    const singular = {es:'resultado',en:'result',it:'risultato',fr:'résultat','ar-MA':'نتيجة'};
+    matchCount.textContent = query && total ? new Intl.NumberFormat(lang()).format(total) + ' ' + (total === 1 ? singular[lang()] : countLabel) : '';
     if (dialog.open) updateDialog();
     if (refocus) $(refocus.id).querySelector('[data-key="' + refocus.key + '"]')?.focus({preventScroll:true});
   }
