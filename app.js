@@ -14,7 +14,8 @@
   function showSeedMenu(open) {
     seedMenuOpen = open;
     seedsButton.setAttribute('aria-expanded', String(open));
-    seedSidebar.hidden = !open;
+    seedSidebar.inert = !open;
+    seedSidebar.setAttribute('aria-hidden', String(!open));
   }
   const routes = Object.freeze({home:'inicio', nutrition:'productos', archive:'semillas'});
 
