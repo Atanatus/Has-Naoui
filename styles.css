@@ -714,24 +714,30 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 .seed-sheet-aroma .seed-note-chip {padding:5px 8px;color:#14202b;background:var(--sheet-accent);border-color:transparent;font-weight:750}
 .seed-sheet #seed-description {margin:8px 0 0;color:#e0e8f4;font-size:14px;line-height:1.55}
 .seed-sheet .seed-lineage {margin:10px 0 0;border-inline-start:2px solid var(--sheet-accent);padding-inline-start:9px;color:#d4deeb;font-size:12px;line-height:1.5}
-.seed-sheet-related {padding:0 clamp(15px,3vw,32px) clamp(15px,3vw,30px)}
-#seed-related-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seed-related-card {
-  min-width:0; display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center;
-  gap:9px; padding:6px; border:1px solid #4f5c70; border-radius:8px; background:#1a2535;
-  color:#f5f8fc;text-align:start;
+/* V3.7 — pack formats in the editorial sheet. */
+.seed-sheet-formats {padding:0 clamp(15px,3vw,32px) clamp(15px,3vw,30px)}
+#seed-format-options {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seed-format-card {
+  min-width:0; min-height:50px; display:flex; align-items:center;
+  gap:9px; padding:6px; border:1px solid #4f5c70; border-radius:8px;
+  background:#1a2535; color:#f5f8fc; text-align:start;
 }
-.seed-related-card:hover {border-color:var(--sheet-accent);background:#243349}
-.seed-related-card img {width:64px;height:auto;aspect-ratio:1376/768;object-fit:contain;border-radius:4px}
-.seed-related-copy {display:grid;gap:3px;overflow-wrap:anywhere}
-.seed-related-copy bdi {font-size:12px;font-weight:750}
-.seed-related-copy span {font-size:11px;color:var(--sheet-accent)}
+.seed-format-card:hover {border-color:var(--sheet-accent);background:#243349}
+.seed-format-card[aria-pressed=true] {
+  border-color:var(--sheet-accent); background:#253349;
+  box-shadow:inset 0 0 0 1px var(--sheet-accent);
+}
+.seed-format-number {
+  display:grid;place-items:center;min-width:40px;height:34px;padding-inline:5px;
+  border-radius:4px;background:#111b29;color:var(--sheet-accent);font-size:19px;
+  font-weight:900;font-variant-numeric:tabular-nums;
+}
+.seed-format-card[aria-pressed=true] .seed-format-number {background:var(--sheet-accent);color:#14202b}
+.seed-format-unit {font-size:12px;font-weight:750;overflow-wrap:anywhere}
 @media(max-width:680px) {
   .seed-sheet-body {grid-template-columns:1fr}
-  #seed-related-list {grid-template-columns:1fr}
-  .seed-related-card {min-height:48px}
+  #seed-format-options {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
 /* V3.6 — one source for the falling artwork and seed banner timing. */
 .age-card .age-rain {
   position:absolute; inset:0; overflow:hidden; border-radius:inherit;
