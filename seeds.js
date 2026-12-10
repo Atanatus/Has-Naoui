@@ -407,6 +407,32 @@
     es:['Precio','/ semilla'], en:['Price','/ seed'], it:['Prezzo','/ seme'],
     fr:['Prix','/ graine'], 'ar-MA':['السعر','/ للبذرة']
   };
+  // Set plantImage on an entry when its own photograph is available.
+  const stockPlant = 'seed-plant-illustration.webp';
+  const galleryLabels = {
+    es:['Producto','Imagen ilustrativa','Planta','Ver planta','Ver producto','Planta de cannabis genérica'],
+    en:['Product','Illustrative image','Plant','See plant','See product','Generic cannabis plant'],
+    it:['Prodotto','Immagine illustrativa','Pianta','Vedi pianta','Vedi prodotto','Pianta di cannabis generica'],
+    fr:['Produit','Image d’illustration','Plante','Voir la plante','Voir le produit','Plant de cannabis générique'],
+    'ar-MA':['المنتج','صورة توضيحية','النبتة','عرض النبتة','عرض المنتج','نبتة قنب عامة']
+  };
+  let showingPlant = false;
+  function renderGallery() {
+    if (!current) return;
+    const [product, example, plant, toPlant, toProduct, stockAlt] = galleryLabels[lang()];
+    const art = $('seed-dialog-image');
+    const source = showingPlant ? (current.plantImage || stockPlant) : current.image;
+    if (art.getAttribute('src') !== source) art.src = source;
+    art.alt = showingPlant ? (current.plantImage ? plant + ': ' + current.name : stockAlt) : current.name;
+    if (showingPlant) art.style.removeProperty('filter');
+    else gradePhoto(art,current);
+    $('seed-sheet-premium').hidden = showingPlant || !premiumIds.has(current.id);
+    $('seed-photo-count').textContent = packNumber(showingPlant ? 2 : 1) + ' / ' + packNumber(2);
+    $('seed-photo-caption').textContent = showingPlant ? (current.plantImage ? plant : example) : product;
+    $('seed-photo-action').textContent = showingPlant ? toProduct : toPlant;
+    const rtl = document.documentElement.dir === 'rtl';
+    $('seed-photo-arrow').textContent = showingPlant === rtl ? '→' : '←';
+  }
   const parentsOf = entry => entry.name.split(' × ');
   const packSizes = [3,5,10,20];
   let selectedPack = 5;
@@ -444,10 +470,7 @@
     title.textContent = current.name;
     title.dir = 'ltr';
     $('seed-sheet-index').textContent = String(entries.indexOf(current) + 1).padStart(2,'0') + ' / ' + entries.length;
-    const art = $('seed-dialog-image');
-    art.src = current.image; art.alt = current.name;
-    gradePhoto(art,current);
-    $('seed-sheet-premium').hidden = !premiumIds.has(current.id);
+    renderGallery();
     $('seed-parent-label').textContent = parent;
     const cross = $('seed-sheet-parents');
     cross.dir = 'ltr';
@@ -499,7 +522,7 @@
     action.addEventListener('click', () => {
       if (document.body.dataset.age !== 'accepted') return;
       origin = action;
-      current = entry; selectedPack = entry.units; updateDialog(); dialog.showModal(); dialog.scrollTop = 0;
+      current = entry; showingPlant = false; selectedPack = entry.units; updateDialog(); dialog.showModal(); dialog.scrollTop = 0;
     });
     line.append(price,action);
     copy.append(node('span','seed-kicker',(entry.name.endsWith('Trop Cherry') ? 'TROP CHERRY' : 'RUNTZ') + ' / ' + entry.units + ' ' + unitsText[lang()]),title,chips,line);
@@ -586,6 +609,10 @@
     if (dialog.open) updateDialog();
     if (refocus) $(refocus.id).querySelector('[data-key="' + refocus.key + '"]')?.focus({preventScroll:true});
   }
+  $('seed-photo-switch').addEventListener('click', () => {
+    showingPlant = !showingPlant;
+    renderGallery();
+  });
   $('seed-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {

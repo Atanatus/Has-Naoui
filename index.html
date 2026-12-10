@@ -7,11 +7,11 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
   <title>HAS-NAOUI — Studio 3.8</title>
-  <link rel="stylesheet" href="styles.css?v=410">
+  <link rel="stylesheet" href="styles.css?v=411">
   <script src="i18n.js?v=36" defer></script>
   <script src="app.js?v=410" defer></script>
   <script src="currency.js?v=38" defer></script>
-  <script src="seeds.js?v=38" defer></script>
+  <script src="seeds.js?v=411" defer></script>
   <script src="seed-promo.js?v=36" defer></script>
   <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
@@ -141,8 +141,20 @@
       </header>
       <div class="seed-sheet-body">
         <figure class="seed-sheet-art">
-          <img id="seed-dialog-image" class="seed-dialog-image" alt="" width="1376" height="768">
-          <img id="seed-sheet-premium" src="hn-premium.webp" alt="Premium" width="420" height="420" hidden>
+          <div class="seed-photo-frame">
+            <img id="seed-dialog-image" class="seed-dialog-image" alt="" width="1376" height="768" decoding="async">
+            <img id="seed-sheet-premium" src="hn-premium.webp" alt="Premium" width="420" height="420" hidden>
+          </div>
+          <figcaption class="seed-gallery-bar">
+            <div class="seed-gallery-status" aria-live="polite" aria-atomic="true">
+              <span id="seed-photo-count" class="seed-gallery-count"></span>
+              <span id="seed-photo-caption"></span>
+            </div>
+            <button type="button" class="seed-photo-switch" id="seed-photo-switch" aria-controls="seed-dialog-image">
+              <span class="seed-photo-label" id="seed-photo-action"></span>
+              <span class="seed-photo-arrow" id="seed-photo-arrow" aria-hidden="true">→</span>
+            </button>
+          </figcaption>
         </figure>
         <div class="seed-sheet-info">
           <dl class="seed-sheet-facts">
