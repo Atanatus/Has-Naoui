@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="name">
+  <title id="name">HAS-NAOUI</title>
+  <defs>
+    <linearGradient id="lilac" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f2ddff"/><stop offset=".48" stop-color="#ddbbf8"/><stop offset="1" stop-color="#a077c4"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ff9aa7"/><stop offset=".42" stop-color="#f46a7d"/><stop offset="1" stop-color="#da3957"/></linearGradient>
+    <linearGradient id="white" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fff"/><stop offset="1" stop-color="#d7d1dd"/></linearGradient>
+    <path id="h" d="M1 0h19v39h26V0h19v100H46V58H20v42H1Z"/>
+    <path id="a" fill-rule="evenodd" d="M22 0h22l24 100H48l-4-19H21l-4 19H-3Zm3 63h15L32.5 26Z"/>
+    <path id="s" d="M13 0h52v18H23l-5 5v13l5 5h30l13 13v33l-13 13H0V82h44l4-4V64l-4-4H13L0 47V13Z"/>
+    <path id="n" d="M0 0h18l30 62V0h19v100H49L19 38v62H0Z"/>
+    <path id="o" fill-rule="evenodd" d="M13 0h42l13 13v74l-13 13H13L0 87V13Zm10 19-4 5v52l4 5h22l4-5V24l-4-5Z"/>
+    <path id="u" d="M0 0h19v76l5 5h19l5-5V0h19v87l-13 13H13L0 87Z"/>
+    <path id="i" d="M0 0h20v100H0Z"/>
+  </defs>
+  <path d="M27 21h148l34 26v126l-34 26H27L5 177V43Z" fill="#22202a" stroke="#18151e" stroke-width="8"/>
+  <path d="M29 27h144l29 23v120l-29 23H29L12 174V46Z" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="2"/>
+  <path d="M36 58h22v40h27V58h22v103H85v-42H58v42H36Z" fill="url(#lilac)"/>
+  <path d="M79 158 130 58h22l-51 100Z" fill="url(#red)" stroke="#22202a" stroke-width="3" paint-order="stroke"/>
+  <path d="M118 160V93l18-35 33 60V58h19v102h-18l-33-59v59Z" fill="url(#white)"/>
+  <path d="M107 158 158 58h12l-51 100Z" fill="url(#red)" stroke="#22202a" stroke-width="2" paint-order="stroke"/>
+  <g transform="translate(255 60)" stroke="#211922" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke fill">
+    <g fill="url(#lilac)"><use href="#h"/><use href="#a" x="80"/><use href="#s" x="160"/></g>
+    <path d="M242 45h34l-7 12h-34Z" fill="url(#red)"/>
+    <g fill="url(#red)"><use href="#n" x="288"/><use href="#a" x="369"/></g>
+    <g fill="url(#white)"><use href="#o" x="450"/><use href="#u" x="531"/><use href="#i" x="614"/></g>
+  </g>
+</svg>
