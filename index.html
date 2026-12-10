@@ -23,9 +23,9 @@
   <meta name="twitter:image" content="https://atanatus.github.io/Has-Naoui/has-naoui-social.jpg">
   <meta name="twitter:image:alt" content="Logotipo metálico de HAS-NAOUI entre un horizonte de Los Ángeles y un arco de mosaico marroquí.">
   <title>HAS-NAOUI — Studio 3.8</title>
-  <link rel="stylesheet" href="styles.css?v=415">
+  <link rel="stylesheet" href="styles.css?v=416">
   <script src="i18n.js?v=415" defer></script>
-  <script src="app.js?v=410" defer></script>
+  <script src="app.js?v=416" defer></script>
   <script src="currency.js?v=38" defer></script>
   <script src="seeds.js?v=415" defer></script>
   <script src="seed-promo.js?v=36" defer></script>
@@ -76,7 +76,14 @@
     <aside class="sidebar" aria-label="Secciones">
       <p class="eyebrow" data-t="index">Explorar</p>
       <nav class="nav" aria-label="Secciones">
-        <button class="nav-button selected" data-section="home" aria-pressed="true" aria-controls="home-view"><span class="nav-id">01</span><span data-t="home">Inicio</span><span class="arrow" aria-hidden="true"></span></button>
+        <button class="nav-button selected" data-section="home" aria-pressed="true" aria-expanded="false" aria-controls="home-view home-subnav"><span class="nav-id">01</span><span data-t="home">Inicio</span><span class="arrow" aria-hidden="true"></span></button>
+        <div id="home-subnav" class="home-subnav" aria-hidden="true" inert>
+          <div class="seed-sidebar-reveal">
+            <div class="seed-sidebar-content">
+              <a class="home-subnav-link" href="#la-conexion" data-t="heritageKicker">La conexión</a>
+            </div>
+          </div>
+        </div>
         <button class="nav-button" data-section="nutrition" aria-pressed="false" aria-controls="products-view"><span class="nav-id">02</span><span data-t="nutrition">Productos</span><span class="arrow" aria-hidden="true"></span></button>
         <button class="nav-button" data-section="archive" aria-pressed="false" aria-expanded="false" aria-controls="seeds-view seed-sidebar"><span class="nav-id">03</span><span data-t="archive">Semillas</span><span class="arrow" aria-hidden="true"></span></button>
         <div id="seed-sidebar" class="seed-sidebar" aria-hidden="true" inert>
@@ -111,10 +118,10 @@
           <p class="hero-sub" data-t="hero">Calidad en cada detalle.</p>
         </div>
       </section>
-      <section class="view heritage-note" data-view="home" aria-labelledby="heritage-note-title">
+      <section class="view heritage-note" id="la-conexion" data-view="home" aria-labelledby="heritage-note-title">
         <div class="heritage-note-copy">
           <p class="eyebrow" data-t="heritageKicker">La conexión</p>
-          <h2 id="heritage-note-title" data-t="heritageTitle">El legado de Ken Estes</h2>
+          <h2 id="heritage-note-title" tabindex="-1" data-t="heritageTitle">El legado de Ken Estes</h2>
           <p data-t="heritageCopy">Grand Daddy Purple y las líneas de Ken Estes son una referencia directa para HAS-NAOUI: nos inspiran a contar de dónde viene cada cruce, quiénes son sus parentales y qué aromas le dan carácter.</p>
         </div>
         <div class="heritage-note-links">

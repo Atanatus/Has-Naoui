@@ -8,14 +8,26 @@
   const filters = document.querySelector('#filters');
   const announcement = document.querySelector('#announcement');
   const state = { language: 'es', section: 'home', filter: 'liquid' };
-  const seedsButton = nav.find(button => button.dataset.section === 'archive');
-  const seedSidebar = document.querySelector('#seed-sidebar');
-  let seedMenuOpen = false;
-  function showSeedMenu(open) {
-    seedMenuOpen = open;
-    seedsButton.setAttribute('aria-expanded', String(open));
-    seedSidebar.inert = !open;
-    seedSidebar.setAttribute('aria-hidden', String(!open));
+  const menus = {
+    home: document.querySelector('#home-subnav'),
+    archive: document.querySelector('#seed-sidebar')
+  };
+  const main = document.querySelector('main');
+  const connection = document.querySelector('#la-conexion');
+  function showMenu(section, open) {
+    const panel = menus[section];
+    if (!panel) return;
+    nav.find(button => button.dataset.section === section).setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+    panel.setAttribute('aria-hidden', String(!open));
+  }
+  function showConnection(focus = false) {
+    if (document.body.dataset.age !== 'accepted') return;
+    requestAnimationFrame(() => {
+      if (state.section !== 'home' || location.hash !== '#la-conexion') return;
+      if (focus) document.querySelector('#heritage-note-title').focus({preventScroll:true});
+      connection.scrollIntoView({block:'start',behavior:'instant'});
+    });
   }
   const routes = Object.freeze({home:'inicio', nutrition:'productos', archive:'semillas'});
 
@@ -53,43 +65,61 @@
   function navigate(section) {
     if (!Object.hasOwn(routes, section) || state.section === section) return;
     state.section = section;
-    showSeedMenu(section === 'archive');
+    for (const key of Object.keys(menus)) showMenu(key,key === section);
     history.pushState(null, '', '#' + routes[section]);
     render(true);
-    document.querySelector('main').scrollTo({top:0,behavior:'instant'});
+    main.scrollTo({top:0,behavior:'instant'});
   }
   function readRoute() {
     const hash = location.hash.slice(1);
-    const section = Object.keys(routes).find(key => routes[key] === hash);
     // The skip link is an accessibility anchor, not a new view.
     if (hash === 'content') return;
-    if (section !== state.section) showSeedMenu(false);
-    state.section = section || 'home';
+    const isConnection = hash === 'la-conexion';
+    const section = isConnection ? 'home' : Object.keys(routes).find(key => routes[key] === hash) || 'home';
+    for (const key of Object.keys(menus)) if (key !== section) showMenu(key,false);
+    if (isConnection) showMenu('home',true);
+    state.section = section;
     render(true);
-    document.querySelector('main').scrollTo({top:0,behavior:'instant'});
+    if (isConnection) showConnection();
+    else main.scrollTo({top:0,behavior:'instant'});
   }
   language.addEventListener('change', () => {
     if (Object.hasOwn(TRANSLATIONS, language.value)) state.language = language.value;
     render(true);
   });
-  nav.forEach(button => button.addEventListener('click', () => {
-    if (button === seedsButton && state.section === 'archive') {
-      showSeedMenu(!seedMenuOpen);
-    } else {
-      navigate(button.dataset.section);
-    }
-  }));
-  function closeSeedMenuOnEscape(event) {
-    if (event.key !== 'Escape' || !seedMenuOpen) return;
+  nav.forEach(button => {
+    const section = button.dataset.section;
+    const panel = menus[section];
+    button.addEventListener('click', () => {
+      if (panel && state.section === section) showMenu(section,panel.inert);
+      else navigate(section);
+    });
+    if (!panel) return;
+    const closeOnEscape = event => {
+      if (event.key !== 'Escape' || panel.inert) return;
+      event.preventDefault();
+      button.focus({preventScroll:true});
+      showMenu(section,false);
+    };
+    button.addEventListener('keydown',closeOnEscape);
+    panel.addEventListener('keydown',closeOnEscape);
+  });
+  document.querySelector('.home-subnav-link').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    seedsButton.focus({preventScroll:true});
-    showSeedMenu(false);
-  }
-  seedsButton.addEventListener('keydown', closeSeedMenuOnEscape);
-  seedSidebar.addEventListener('keydown', closeSeedMenuOnEscape);
+    if (location.hash !== '#la-conexion') history.pushState(null,'','#la-conexion');
+    showConnection(true);
+  });
+  document.addEventListener('age:accepted',() => {
+    if (location.hash === '#la-conexion') showConnection();
+  });
   document.querySelector('.brand').addEventListener('click', event => {
     event.preventDefault();
-    navigate('home');
+    if (state.section !== 'home') navigate('home');
+    else {
+      if (location.hash !== '#inicio') history.pushState(null,'','#inicio');
+      main.scrollTo({top:0,behavior:'instant'});
+    }
   });
   filterButtons.forEach(button => button.addEventListener('click', () => {
     state.filter = button.dataset.filter;
