@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
   <title>HAS-NAOUI — Studio 3.8</title>
-  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="styles.css?v=39">
   <script src="i18n.js?v=36" defer></script>
   <script src="app.js?v=34" defer></script>
   <script src="currency.js?v=38" defer></script>
@@ -112,7 +112,7 @@
           </article>
         </div>
         </section>
-      <section class="panel view" id="seeds-view" data-view="archive" aria-labelledby="seeds-title" hidden>
+      <section class="panel view" id="seeds-view" data-view="archive" aria-labelledby="seeds-title" aria-describedby="seed-note" hidden>
         <div class="seed-promo" id="seed-promo" role="region" aria-label="Precios de la colección">
           <div class="promo-stage">
             <div class="promo-slide promo-first"><span id="promo-volume">Más de 5.000 semillas</span><strong id="promo-volume-price"></strong></div>
@@ -120,10 +120,8 @@
           </div>
         </div>
         <header class="seed-intro">
-          <div class="seed-intro-copy">
-            <h2 id="seeds-title" data-t="archive">Semillas</h2>
-            <p id="seed-note"></p>
-          </div>
+          <h2 id="seeds-title" data-t="archive">Semillas</h2>
+          <p id="seed-note" class="sr"></p>
         </header>
         <div id="seed-grid" class="seed-catalog"></div>
         <p id="seed-empty" class="archive-panel" role="status" hidden></p>
