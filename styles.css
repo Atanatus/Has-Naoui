@@ -889,6 +889,47 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   filter:drop-shadow(0 3px 4px #0004);
 }
 
+/* Age screen: flag inlay, Premium seal and Ken Estes-inspired violet edge. */
+.age-card { --flag-width:clamp(23px,5.6vw,34px); }
+.age-purple-edge {
+  position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(ellipse at 100% 66%,#8840c36b,transparent 36%),
+             radial-gradient(ellipse at 85% 102%,#6420a26e,transparent 52%);
+  box-shadow:inset -2px -2px #ac68db;
+}
+.age-purple-edge::after {
+  content:""; position:absolute; inset:4px; border-radius:14px;
+  border:1px solid transparent; border-right-color:#e8c6fe; border-bottom-color:#b35ed9;
+  opacity:.88; mask-image:radial-gradient(ellipse at top left,transparent 49%,#000 85%);
+}
+.age-flags {
+  position:absolute; z-index:2; left:5px; top:13px; bottom:13px; margin:0;
+  display:flex; flex-direction:column; justify-content:space-between; gap:3px;
+  width:calc(var(--flag-width) + 10px); padding:7px 4px; list-style:none; direction:ltr;
+  background:linear-gradient(180deg,#291c36,#152130 52%,#321d47);
+  border:1px solid #aa81c7; border-radius:7px; box-shadow:0 3px 7px #28203850;
+}
+.age-flags li {
+  width:var(--flag-width); aspect-ratio:4/3; flex:0 0 auto;
+  background:url("age-flags.png") no-repeat 0 calc(var(--flag) * 100% / 11) / 100% 1200%;
+  border-radius:2px; box-shadow:0 1px 2px #000b;
+}
+.age-premium {
+  position:absolute; top:14px; left:calc(var(--flag-width) + 24px); z-index:2;
+  width:clamp(48px,12vw,78px); height:auto; filter:drop-shadow(0 3px 4px #30234377);
+  pointer-events:none;
+}
+.age-card > .language-picker-age,.age-card > select.age-native-select { left:auto; right:12px; }
+@media (max-width:640px) {
+  .age-card { padding-left:calc(var(--flag-width) + 20px); padding-right:18px; }
+  .age-premium { top:9px; left:calc(var(--flag-width) + 19px); width:43px; }
+  .age-purple-edge { background:radial-gradient(ellipse at 100% 75%,#8840c353,transparent 41%),radial-gradient(ellipse at 78% 102%,#6420a250,transparent 57%); }
+}
+@media (forced-colors:active) {
+  .age-purple-edge { display:none; }
+  .age-flags li { forced-color-adjust:none; }
+}
+
 .seed-promo {
   position:sticky; top:0; z-index:8; height:84px; overflow:hidden;
   margin:-6px calc(-1 * clamp(15px,2.7vw,36px)) 0;
