@@ -9,13 +9,13 @@
     <path id="u" d="M0 0h19v76l5 5h19l5-5V0h19v87l-13 13H13L0 87Z"/>
     <path id="i" d="M0 0h20v100H0Z"/>
   </defs>
-  <path d="M27 21h148l34 26v126l-34 26H27L5 177V43Z" fill="#22202a" stroke="#18151e" stroke-width="8"/>
-  <path d="M29 27h144l29 23v120l-29 23H29L12 174V46Z" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="2"/>
+  <path d="M27 21h148l34 26v126l-34 26H27L5 177V43Z" fill="#22202a" stroke="#18151e" stroke-width="9.5"/>
+  <path d="M29 27h144l29 23v120l-29 23H29L12 174V46Z" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="2.75"/>
   <path d="M36 58h22v40h27V58h22v103H85v-42H58v42H36Z" fill="#a45bf2"/>
   <path d="M79 158 130 58h22l-51 100Z" fill="#ed131c" stroke="#22202a" stroke-width="3" paint-order="stroke"/>
   <path d="M118 160V93l18-35 33 60V58h19v102h-18l-33-59v59Z" fill="#ffffff"/>
   <path d="M107 158 158 58h12l-51 100Z" fill="#ed131c" stroke="#22202a" stroke-width="2" paint-order="stroke"/>
-  <g transform="translate(255 60)" stroke="#211922" stroke-width="5.5" stroke-linejoin="round" paint-order="stroke fill">
+  <g transform="translate(255 60)" stroke="#211922" stroke-width="7.5" stroke-linejoin="round" paint-order="stroke fill">
     <g fill="#a45bf2"><use href="#h"/><use href="#a" x="80"/><use href="#s" x="160"/></g>
     <path d="M242 45h34l-7 12h-34Z" fill="#ed131c"/>
     <g fill="#ed131c"><use href="#n" x="288"/><use href="#a" x="369"/></g>
