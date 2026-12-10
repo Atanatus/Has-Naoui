@@ -104,6 +104,14 @@ main {
 .hero-awning { position:absolute; z-index:3; top:0; left:0; right:0; height:5px; background:var(--brand-stripe); box-shadow:0 0 13px #d1a6ed65; }
 .hero-content { position:relative; max-width:min(100%,570px); z-index:1; }
 .edition { display:flex; align-items:center; gap:12px; color:#eaf0ff; font-size:11px; letter-spacing:.18em; }
+.edition-origins { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.5em; letter-spacing:.11em; }
+.edition-origin-la,.edition-origin-ma {
+  display:inline-block; padding:.24em .55em; border-radius:3px; white-space:nowrap;
+  background:#fff; font-weight:900; text-shadow:none;
+}
+.edition-origin-la { color:#3c3b6e; }
+.edition-origin-ma { color:#be1521; }
+.edition-origin-slash { color:#fff; text-shadow:0 1px 3px #100c14; }
 .edition-stars { color:var(--acid); font-size:19px; font-style:italic; font-weight:900; letter-spacing:-.13em; }
 #hero-title { position:absolute; top:clamp(15px,2vw,24px); right:clamp(15px,2vw,24px); z-index:2; margin:0; width:clamp(100px,12vw,150px); max-width:30%; filter:drop-shadow(0 2px 5px #101323a0); }
 .hero-wordmark { display:block; width:100%; height:auto; }
@@ -169,7 +177,18 @@ body[data-age="pending"] > :not(.age-gate) { display:none!important; }
 #age-language { position:absolute; top:12px; right:12px; font-size:12px; padding:6px 9px; }
 .age-logo { width:min(100%,220px); height:auto; display:block; margin:10px auto; }
 .age-number { color:#253042; line-height:1; font-size:clamp(64px,15vw,104px); font-weight:900; letter-spacing:-.08em; margin:10px 0; }
-.age-number span { color:var(--ruby); text-shadow:0 0 2px #fff; }
+/* The 21 is still text; only the sign is botanical artwork. */
+.age-number { display:flex; align-items:center; justify-content:center; direction:ltr; gap:.1em; }
+.age-resin-plus { width:.76em; height:.86em; flex:none; margin-block-start:.1em; overflow:visible; filter:drop-shadow(0 2px 3px #24133075); }
+@media (prefers-reduced-motion:no-preference) {
+  .age-resin-drop { animation:age-resin-drip 3.8s ease-in infinite; transform-box:fill-box; }
+  .age-resin-drop-late { animation-delay:-2.2s; }
+  @keyframes age-resin-drip {
+    0%,32% { transform:translateY(-3px);opacity:0; }
+    48%,70% { opacity:1; }
+    100% { transform:translateY(12px);opacity:0; }
+  }
+}
 .age-card h1 { font-size:clamp(21px,4vw,27px); line-height:1.15; margin:14px 0; letter-spacing:-.035em; }
 .age-card p { line-height:1.55; color:#384658; font-size:14px; margin:12px 0 24px; }
 .age-accept,.age-decline { display:block; width:100%; font-weight:800; border-radius:8px; padding:13px 14px; font-size:14px; }
@@ -499,9 +518,9 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   50%{transform:perspective(440px) rotateY(-2deg) skewY(-.7deg) scaleX(.985)}
   75%{transform:perspective(440px) rotateY(7deg) skewY(1.2deg) scaleX(1)}
 }
-.hero-sub,.edition>span:last-child { color:#f0f4fa; text-shadow:0 1px #b8cadf,0 2px #51667c,0 4px 7px #000b; }
+.hero-sub { color:#f0f4fa; text-shadow:0 1px #b8cadf,0 2px #51667c,0 4px 7px #000b; }
 @supports ((-webkit-background-clip:text) or (background-clip:text)) {
-  .hero-sub,.edition>span:last-child {
+  .hero-sub {
     background:linear-gradient(180deg,#fff 0%,#e4f0ff 23%,#8499b1 46%,#f8fcff 51%,#a8bfd6 78%,#f2f8ff 100%);
     background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
     -webkit-text-stroke:.35px #c5d2df; text-shadow:none;
@@ -536,7 +555,7 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   .hero-wordmark,.studio-seal-inner::after{animation:none}
 }
 @media(forced-colors:active){
- .hero-sub,.edition>span:last-child{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none;text-shadow:none}
+ .hero-sub{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;-webkit-text-stroke:0;filter:none;text-shadow:none}
 }
 
 /* V3.1.1 — prevent intrinsic flag sizing from expanding the desktop masthead. */

@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://atanatus.github.io/Has-Naoui/has-naoui-social-acuarela-v3.jpg">
   <meta name="twitter:image:alt" content="Logotipo de HAS-NAOUI en lila, rojo y blanco junto a una figura de perfil pintada en acuarela.">
   <title>HAS-NAOUI — Studio 3.8</title>
-  <link rel="stylesheet" href="styles.css?v=422">
+  <link rel="stylesheet" href="styles.css?v=423">
   <script src="i18n.js?v=415" defer></script>
   <script src="app.js?v=416" defer></script>
   <script src="currency.js?v=38" defer></script>
@@ -72,7 +72,25 @@
       <label for="age-language" class="sr" data-t="language">Idioma</label>
       <select id="age-language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="ar-MA" lang="ar-MA">العربية</option></select>
       <img class="age-logo" src="has-naoui-tricolor.svg?v=3" alt="HAS-NAOUI" width="920" height="220">
-      <div class="age-number" aria-hidden="true">21<span>+</span></div>
+      <div class="age-number" aria-hidden="true">21<svg class="age-resin-plus" viewBox="0 0 112 126" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="age-plus-shape" d="M43 7h26v31h34v27H69v32H43V65H9V38h34z"/>
+          <clipPath id="age-plus-clip"><use href="#age-plus-shape"/></clipPath>
+          <linearGradient id="age-resin-bead" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#f8e6ff"/><stop offset=".44" stop-color="#9d54de"/><stop offset="1" stop-color="#3d165d"/>
+          </linearGradient>
+        </defs>
+        <use href="#age-plus-shape" fill="#542376" stroke="#291239" stroke-width="4" stroke-linejoin="round"/>
+        <image href="age-plus-resin.webp" x="7" y="5" width="98" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#age-plus-clip)"/>
+        <path d="M10 40h33V8h24m4 31h30" fill="none" stroke="#efdcff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+        <g fill="url(#age-resin-bead)" stroke="#482165" stroke-width=".9">
+          <path d="M33 64c1 5 1 7 3 10 2 4 0 7-3 7-4 0-5-3-3-7 1-3 2-6 2-10z"/>
+          <path d="M55 96c0 5 2 9 4 13 3 5 0 9-4 9s-7-4-4-9c2-4 3-8 3-13z"/>
+          <path d="M96 64c1 4 2 6 3 8 2 3 0 6-3 6s-4-3-3-6c1-3 2-5 2-8z"/>
+          <path class="age-resin-drop" d="M76 90c1 3 2 6 3 8 2 3 0 6-3 6s-5-3-3-6c1-2 2-5 3-8z"/>
+          <path class="age-resin-drop age-resin-drop-late" d="M38 103c1 3 2 5 3 7 1 3-1 5-3 5s-4-2-3-5c1-2 2-4 3-7z"/>
+        </g>
+      </svg></div>
       <h1 id="age-title" data-t="ageTitle">Acceso exclusivo para mayores de 21 años</h1>
       <p data-t="ageNotice">Confirma que tienes 21 años o más para continuar.</p>
       <button type="button" id="age-accept" class="age-accept" data-t="ageAccept">Sí, tengo 21 años o más</button>
@@ -130,7 +148,7 @@
         <h1 id="hero-title"><span class="wordmark-fabric"><img class="hero-wordmark" src="has-naoui-tricolor.svg?v=3" alt="Has-Naoui" width="920" height="220" fetchpriority="high"></span></h1>
         <div class="studio-seal" aria-hidden="true"><img src="hn-premium.webp" alt="" width="420" height="420"></div>
         <div class="hero-content">
-          <div class="edition"><span class="edition-stars" aria-hidden="true">///</span><span dir="ltr">LOS ANGELES / MOROCCO</span></div>
+          <div class="edition"><span class="edition-stars" aria-hidden="true">///</span><span class="edition-origins" dir="ltr"><span class="edition-origin-la">LOS ANGELES</span> <span class="edition-origin-slash">/</span> <span class="edition-origin-ma">MOROCCO</span></span></div>
           <p class="hero-sub" data-t="hero">Calidad en cada detalle.</p>
         </div>
       </section>
