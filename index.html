@@ -6,13 +6,13 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 3.5</title>
-  <link rel="stylesheet" href="styles.css?v=35">
-  <script src="i18n.js?v=24" defer></script>
+  <title>HAS-NAOUI — Studio 3.6</title>
+  <link rel="stylesheet" href="styles.css?v=36">
+  <script src="i18n.js?v=36" defer></script>
   <script src="app.js?v=34" defer></script>
   <script src="currency.js?v=26" defer></script>
   <script src="seeds.js?v=35" defer></script>
-  <script src="seed-promo.js?v=32" defer></script>
+  <script src="seed-promo.js?v=36" defer></script>
   <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
   <script src="age-gate.js?v=19" defer></script>
@@ -42,7 +42,7 @@
       <img class="age-logo" src="logo-has-naoui.webp" alt="HAS-NAOUI" width="1000" height="303">
       <div class="age-number" aria-hidden="true">21<span>+</span></div>
       <h1 id="age-title" data-t="ageTitle">Acceso exclusivo para mayores de 21 años</h1>
-      <p data-t="ageNotice">Debes tener 21 años o más para acceder a esta presentación. No se realizan ventas.</p>
+      <p data-t="ageNotice">Confirma que tienes 21 años o más para continuar.</p>
       <button type="button" id="age-accept" class="age-accept" data-t="ageAccept">Sí, tengo 21 años o más</button>
       <button type="button" id="age-decline" class="age-decline" data-t="ageDecline">No, soy menor de 21 años</button>
       <p id="age-denied" data-t="ageDenied" role="status" hidden>Acceso no permitido.</p>
@@ -74,7 +74,7 @@
           <div id="seed-flavors" class="seed-flavors" role="group" aria-labelledby="seed-flavors-title"></div>
         </div>
       </div>
-      <footer class="sidebar-footer"><span>© HAS-NAOUI</span><span data-t="footer">Demostración en desarrollo. No se aceptan pedidos ni pagos.</span></footer>
+      <footer class="sidebar-footer"><span>© HAS-NAOUI</span><span data-t="footer">Precios orientativos. No se aceptan pedidos ni pagos.</span></footer>
     </aside>
     <main id="content" tabindex="-1">
       <section class="hero view" id="home-view" data-view="home" aria-labelledby="hero-title">
@@ -89,13 +89,13 @@
         <div class="hero-content">
           <div class="edition"><span class="edition-stars" aria-hidden="true">///</span><span dir="ltr">LOS ANGELES / MOROCCO</span></div>
           <p class="hero-sub" data-t="hero">Calidad en cada detalle.</p>
-          <span class="hero-tag"><span class="small-cross">✳</span><span data-t="concept">PROTOTIPO · NO COMERCIAL</span></span>
+          <span class="hero-tag"><span class="small-cross">✳</span><span data-t="concept">ESTUDIO VISUAL</span></span>
         </div>
       </section>
       <section class="panel view" id="products-view" data-view="nutrition" aria-labelledby="section-title" hidden>
         <header class="section-heading">
           <div><h2 id="section-title" data-t="nutrition">Productos</h2></div>
-          <p class="section-note" id="section-note" data-t="sectionNote">Exploración de formatos · sin productos a la venta.</p>
+          <p class="section-note" id="section-note" data-t="sectionNote">Explora los formatos de la colección.</p>
         </header>
         <div id="filters" class="filters" role="group" aria-label="Formatos">
           <button data-filter="liquid" aria-pressed="true" data-t="liquid">Líquidos</button>
@@ -113,11 +113,10 @@
         </div>
         </section>
       <section class="panel view" id="seeds-view" data-view="archive" aria-labelledby="seeds-title" hidden>
-        <div class="seed-promo" id="seed-promo" role="region" aria-label="Simulación de precios">
-          <span class="promo-badge" id="promo-badge">SIMULACIÓN</span>
+        <div class="seed-promo" id="seed-promo" role="region" aria-label="Precios de la colección">
           <div class="promo-stage">
-            <div class="promo-slide promo-first"><span id="promo-volume">Ejemplo por volumen · Más de 5.000 semillas</span><strong id="promo-volume-price"></strong></div>
-            <div class="promo-slide promo-second"><strong>−30%</strong><span id="promo-discount">Descuento ilustrativo de la colección</span></div>
+            <div class="promo-slide promo-first"><span id="promo-volume">Más de 5.000 semillas</span><strong id="promo-volume-price"></strong></div>
+            <div class="promo-slide promo-second"><strong>−30%</strong><span id="promo-discount">Descuento de la colección</span></div>
           </div>
         </div>
         <header class="seed-intro">

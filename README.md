@@ -1,4 +1,4 @@
-# HAS-NAOUI · Studio 3.5
+# HAS-NAOUI · Studio 3.6
 
 Escaparate visual de genética y formatos. Sin carrito, pedidos, pagos ni recogida de datos. Los precios del escaparate son ilustrativos.
 
