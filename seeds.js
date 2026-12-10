@@ -516,7 +516,16 @@
     const original = node('div','seed-original-line');
     original.append(node('del','',HN_CURRENCY.formatQuantity(entry.demoPrice / entry.units,entry.units)),node('span','discount-tag','−30%'));
     price.append(original,node('strong','',seedTotal(entry,entry.units)));
-    const action = node('button','seed-details',t.details + ' ↗');
+    const action = node('button','seed-details',t.details);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const actionIcon = document.createElementNS(svgNS,'svg');
+    actionIcon.setAttribute('viewBox','0 0 16 16');
+    actionIcon.setAttribute('aria-hidden','true');
+    actionIcon.setAttribute('focusable','false');
+    const iconPath = document.createElementNS(svgNS,'path');
+    iconPath.setAttribute('d','M4 12l8-8M6 4h6v6');
+    actionIcon.append(iconPath);
+    action.append(actionIcon);
     action.type = 'button';
     action.setAttribute('aria-label', t.details + ': ' + entry.name);
     action.addEventListener('click', () => {
