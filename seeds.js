@@ -395,25 +395,74 @@
       'ar-MA': () => `يبرز طابع ${a} أولاً، مع نغمات ${b} ولمسة أخيرة من ${c}.`
     })[lang()]();
   }
+  const sheetLabels = {
+    es: ['Parentales','Colección','Formato','Cruces relacionados','semillas'],
+    en: ['Parent strains','Collection','Format','Related crosses','seeds'],
+    it: ['Varietà parentali','Collezione','Formato','Incroci correlati','semi'],
+    fr: ['Variétés parentes','Collection','Format','Croisements apparentés','graines'],
+    'ar-MA': ['السلالات الأم','المجموعة','العبوة','تهجينات ذات صلة','بذور']
+  };
+  const parentsOf = entry => entry.name.split(' × ');
+  function relatedTo(entry) {
+    const [first, second] = parentsOf(entry);
+    const family = familyOf(entry);
+    const group = editorial[entry.id][3];
+    const weight = candidate => {
+      const [a,b] = parentsOf(candidate);
+      return (a === first ? 8 : 0) + (b === second ? 4 : 0)
+        + (familyOf(candidate) === family ? 2 : 0) + (editorial[candidate.id][3] === group ? 1 : 0);
+    };
+    return entries.filter(candidate => candidate !== entry)
+      .sort((a,b) => weight(b)-weight(a)).slice(0,3);
+  }
   function updateDialog() {
     if (!current) return;
     const t = label();
+    const [parent, family, format, related, unit] = sheetLabels[lang()];
+    dialog.dataset.family = familyOf(current);
     const title = $('seed-dialog-title');
     title.textContent = current.name;
     title.dir = 'ltr';
-    $('seed-dialog-image').src = current.image;
-    $('seed-dialog-image').alt = current.name;
-    gradePhoto($('seed-dialog-image'),current);
-    $('seed-dialog-units').textContent = current.units + ' ' + unitsText[lang()];
+    $('seed-sheet-index').textContent = String(entries.indexOf(current) + 1).padStart(2,'0') + ' / ' + entries.length;
+    const art = $('seed-dialog-image');
+    art.src = current.image; art.alt = current.name;
+    gradePhoto(art,current);
+    $('seed-sheet-premium').hidden = !premiumIds.has(current.id);
+    $('seed-parent-label').textContent = parent;
+    const cross = $('seed-sheet-parents');
+    cross.dir = 'ltr';
+    const [first,second] = parentsOf(current);
+    const join = node('span','seed-parent-cross','×');
+    cross.replaceChildren(node('span','seed-parent',first),join,node('span','seed-parent',second));
+    $('seed-family-label').textContent = family;
+    $('seed-sheet-family').textContent = t[familyOf(current)];
+    $('seed-format-label').textContent = format;
+    $('seed-dialog-units').textContent = new Intl.NumberFormat(lang()).format(current.units) + ' ' + unit;
+    $('seed-aroma-title').textContent = t.aroma;
     $('seed-description').textContent = profile(current);
-    const notes = $('seed-dialog-notes');
-    notes.setAttribute('aria-label',t.aroma);
-    fillNotes(notes,current);
+    fillNotes($('seed-dialog-notes'),current);
     const lineage = $('seed-lineage');
     lineage.hidden = current.id !== 'moroccan-peaches-trop-cherry-5';
     lineage.textContent = lineage.hidden ? '' : t.moroccan;
-    $('seed-dialog-original').textContent = money(current.demoPrice);
-    $('seed-dialog-price').textContent = money(discounted(current.demoPrice));
+    $('seed-related-title').textContent = related;
+    $('seed-related-list').replaceChildren(...relatedTo(current).map(entry => {
+      const button = node('button','seed-related-card');
+      const image = node('img','');
+      image.src = entry.image; image.alt = ''; image.width = 1376; image.height = 768; image.loading = 'lazy';
+      const copy = node('span','seed-related-copy');
+      const name = node('bdi','',entry.name);
+      name.dir = 'ltr';
+      copy.append(name,node('span','',note(editorial[entry.id][0])));
+      button.type = 'button';
+      button.append(image,copy);
+      button.addEventListener('click', () => {
+        current = entry;
+        updateDialog();
+        dialog.scrollTop = 0;
+        title.focus({preventScroll:true});
+      });
+      return button;
+    }));
     $('seed-close').setAttribute('aria-label', t.close);
   }
   function createCard(entry) {
@@ -446,7 +495,7 @@
     action.addEventListener('click', () => {
       if (document.body.dataset.age !== 'accepted') return;
       origin = action;
-      current = entry; updateDialog(); dialog.showModal();
+      current = entry; updateDialog(); dialog.showModal(); dialog.scrollTop = 0;
     });
     line.append(price,action);
     copy.append(node('span','seed-kicker',(entry.name.endsWith('Trop Cherry') ? 'TROP CHERRY' : 'RUNTZ') + ' / ' + entry.units + ' ' + unitsText[lang()]),title,chips,line);

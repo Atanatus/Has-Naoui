@@ -780,3 +780,69 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   .seed-sidebar .seed-flavors {grid-template-columns:repeat(5,minmax(0,1fr))}
   .seed-sidebar .seed-flavors button:first-child {grid-column:auto}
 }
+
+/* V3.5 — editorial seed sheets. */
+.seed-editorial {
+  --sheet-accent:#f9ce79; width:min(1090px,calc(100% - 24px));
+  border-color:#6b798d; background:#101824; overscroll-behavior:contain;
+}
+.seed-editorial[data-family=indica] {--sheet-accent:#a7dbb2}
+.seed-editorial[data-family=hybrid] {--sheet-accent:#cbbaff}
+.seed-sheet {position:relative; min-width:0}
+.seed-sheet-dismiss {position:sticky; inset-block-start:0; height:0; z-index:3; pointer-events:none}
+.seed-sheet-dismiss .seed-close {
+  inset-block-start:11px; inset-inline: auto 11px; width:42px; height:42px;
+  pointer-events:auto; background:#192534; box-shadow:0 2px 8px #0007;
+}
+.seed-sheet-heading {
+  padding:clamp(17px,3vw,34px); padding-inline-end:61px;
+  border-block-end:1px solid #536173;
+  background:radial-gradient(ellipse at 86% 100%,#46526365,transparent 65%),#152131;
+}
+.seed-sheet-kicker {display:flex;flex-wrap:wrap;gap:7px 15px;margin:0 0 7px;font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--sheet-accent)}
+#seed-sheet-index {color:#b6c4d6; direction:ltr; unicode-bidi:isolate}
+.seed-sheet-heading #seed-dialog-title {
+  margin:0; color:#f5f8fc; background:none; filter:none; text-shadow:none;
+  -webkit-text-fill-color:currentColor; -webkit-text-stroke:0;
+  font-size:clamp(26px,4.3vw,53px); line-height:1.04; letter-spacing:-.043em;
+}
+.seed-sheet-body {
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  align-items:start; gap:clamp(13px,3vw,30px); padding:clamp(15px,3vw,32px);
+}
+.seed-sheet-art {position:relative;margin:0;overflow:hidden;border:1px solid #637186;border-radius:12px;background:#090e13}
+.seed-sheet-art .seed-dialog-image {width:100%;height:auto;min-height:0;aspect-ratio:1376/768;object-fit:contain}
+#seed-sheet-premium {position:absolute;inset:auto 6px 6px auto;width:clamp(42px,8vw,82px);height:auto;filter:drop-shadow(0 3px 4px #0009)}
+.seed-sheet-info {min-width:0}
+.seed-sheet-facts {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;
+}
+.seed-sheet-facts > div {padding:8px 10px;border:1px solid #4f5c70;border-radius:7px;background:#1a2535}
+.seed-sheet-facts .seed-sheet-cross {grid-column:1 / -1}
+.seed-sheet-facts dt {margin-block-end:4px;color:#c0cddd;font-size:11px;font-weight:700}
+.seed-sheet-facts dd {margin:0;color:#f5f8fc;font-size:14px;font-weight:750}
+#seed-sheet-parents {display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;justify-content:start}
+[dir=rtl] #seed-sheet-parents {justify-content:end}
+.seed-parent-cross {color:var(--sheet-accent);font-size:16px}
+.seed-sheet h3 {margin:0 0 8px;font-size:17px;color:#f5f8fc}
+.seed-sheet-aroma {margin-top:15px}
+.seed-sheet-aroma .seed-note-chip {padding:5px 8px;color:#14202b;background:var(--sheet-accent);border-color:transparent;font-weight:750}
+.seed-sheet #seed-description {margin:8px 0 0;color:#e0e8f4;font-size:14px;line-height:1.55}
+.seed-sheet .seed-lineage {margin:10px 0 0;border-inline-start:2px solid var(--sheet-accent);padding-inline-start:9px;color:#d4deeb;font-size:12px;line-height:1.5}
+.seed-sheet-related {padding:0 clamp(15px,3vw,32px) clamp(15px,3vw,30px)}
+#seed-related-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seed-related-card {
+  min-width:0; display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center;
+  gap:9px; padding:6px; border:1px solid #4f5c70; border-radius:8px; background:#1a2535;
+  color:#f5f8fc;text-align:start;
+}
+.seed-related-card:hover {border-color:var(--sheet-accent);background:#243349}
+.seed-related-card img {width:64px;height:auto;aspect-ratio:1376/768;object-fit:contain;border-radius:4px}
+.seed-related-copy {display:grid;gap:3px;overflow-wrap:anywhere}
+.seed-related-copy bdi {font-size:12px;font-weight:750}
+.seed-related-copy span {font-size:11px;color:var(--sheet-accent)}
+@media(max-width:680px) {
+  .seed-sheet-body {grid-template-columns:1fr}
+  #seed-related-list {grid-template-columns:1fr}
+  .seed-related-card {min-height:48px}
+}

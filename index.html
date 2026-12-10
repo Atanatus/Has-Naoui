@@ -6,12 +6,12 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 3.4</title>
-  <link rel="stylesheet" href="styles.css?v=34">
+  <title>HAS-NAOUI — Studio 3.5</title>
+  <link rel="stylesheet" href="styles.css?v=35">
   <script src="i18n.js?v=24" defer></script>
   <script src="app.js?v=34" defer></script>
   <script src="currency.js?v=26" defer></script>
-  <script src="seeds.js?v=34" defer></script>
+  <script src="seeds.js?v=35" defer></script>
   <script src="seed-promo.js?v=32" defer></script>
   <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
@@ -132,19 +132,46 @@
       <p id="announcement" class="sr" aria-live="polite"></p>
     </main>
   </div>
-  <dialog id="seed-dialog" class="seed-dialog" aria-labelledby="seed-dialog-title">
-    <div class="seed-dialog-inner">
-      <button type="button" class="seed-close" id="seed-close" aria-label="Cerrar">×</button>
-      <img id="seed-dialog-image" class="seed-dialog-image" alt="">
-      <div class="seed-dialog-copy">
-        <span class="seed-kicker">HAS-SEEDS / <span id="seed-dialog-units"></span></span>
-        <h2 id="seed-dialog-title"></h2>
-        <p id="seed-description"></p>
-        <div id="seed-dialog-notes" class="seed-notes"></div>
-        <p id="seed-lineage" class="seed-lineage" hidden></p>
-        <div class="seed-price-row"><del id="seed-dialog-original"></del><strong id="seed-dialog-price"></strong><span class="discount-tag">−30%</span></div>
+  <dialog id="seed-dialog" class="seed-dialog seed-editorial" aria-labelledby="seed-dialog-title">
+    <article class="seed-sheet">
+      <div class="seed-sheet-dismiss"><button type="button" class="seed-close" id="seed-close" aria-label="Cerrar" autofocus>×</button></div>
+      <header class="seed-sheet-heading">
+        <p class="seed-sheet-kicker"><span>HAS-SEEDS</span><span id="seed-sheet-index"></span></p>
+        <h2 id="seed-dialog-title" tabindex="-1"></h2>
+      </header>
+      <div class="seed-sheet-body">
+        <figure class="seed-sheet-art">
+          <img id="seed-dialog-image" class="seed-dialog-image" alt="" width="1376" height="768">
+          <img id="seed-sheet-premium" src="hn-premium.webp" alt="Premium" width="420" height="420" hidden>
+        </figure>
+        <div class="seed-sheet-info">
+          <dl class="seed-sheet-facts">
+            <div class="seed-sheet-cross">
+              <dt id="seed-parent-label"></dt>
+              <dd id="seed-sheet-parents"></dd>
+            </div>
+            <div>
+              <dt id="seed-family-label"></dt>
+              <dd id="seed-sheet-family"></dd>
+            </div>
+            <div>
+              <dt id="seed-format-label"></dt>
+              <dd id="seed-dialog-units"></dd>
+            </div>
+          </dl>
+          <section aria-labelledby="seed-aroma-title" class="seed-sheet-aroma">
+            <h3 id="seed-aroma-title"></h3>
+            <div id="seed-dialog-notes" class="seed-notes"></div>
+            <p id="seed-description"></p>
+          </section>
+          <p id="seed-lineage" class="seed-lineage" hidden></p>
+        </div>
       </div>
-    </div>
+      <section class="seed-sheet-related" aria-labelledby="seed-related-title">
+        <h3 id="seed-related-title"></h3>
+        <div id="seed-related-list"></div>
+      </section>
+    </article>
   </dialog>
 </body>
 </html>
