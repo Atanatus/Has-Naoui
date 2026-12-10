@@ -7,11 +7,11 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
   <title>HAS-NAOUI — Studio 3.8</title>
-  <link rel="stylesheet" href="styles.css?v=413">
+  <link rel="stylesheet" href="styles.css?v=414">
   <script src="i18n.js?v=36" defer></script>
   <script src="app.js?v=410" defer></script>
   <script src="currency.js?v=38" defer></script>
-  <script src="seeds.js?v=411" defer></script>
+  <script src="seeds.js?v=414" defer></script>
   <script src="seed-promo.js?v=36" defer></script>
   <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
@@ -122,10 +122,19 @@
             <div class="promo-slide promo-second"><strong>−30%</strong><span id="promo-discount">Descuento de la colección</span></div>
           </div>
         </div>
-        <header class="seed-intro">
-          <h2 id="seeds-title" data-t="archive">Semillas</h2>
-          <p id="seed-note" class="sr"></p>
-        </header>
+        <div class="seed-toolbar">
+          <header class="seed-intro">
+            <h2 id="seeds-title" data-t="archive">Semillas</h2>
+            <p id="seed-note" class="sr"></p>
+          </header>
+          <div class="seed-lookup" role="search" aria-labelledby="seed-search-label">
+            <label id="seed-search-label" class="sr" for="seed-search">Buscar por variedad o parental</label>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+            <input id="seed-search" type="search" placeholder="Buscar variedad" autocomplete="off" spellcheck="false" aria-controls="seed-grid">
+            <button type="button" id="seed-search-clear" aria-label="Borrar búsqueda" hidden>×</button>
+          </div>
+          <p id="seed-search-count" class="seed-search-count" role="status" aria-atomic="true"></p>
+        </div>
         <div id="seed-grid" class="seed-catalog"></div>
         <p id="seed-empty" class="archive-panel" role="status" hidden></p>
       </section>

@@ -574,10 +574,47 @@
     arrows.append(prev,next); header.append(info,arrows); row.append(header,rail);
     return row;
   }
+  const lookup = $('seed-search'), clearLookup = $('seed-search-clear'), matchCount = $('seed-search-count');
+  const searchCopy = {
+    es:['Buscar por variedad o parental','Buscar variedad','Borrar búsqueda','resultados','Ninguna variedad coincide. Prueba otro nombre o cambia los filtros.'],
+    en:['Search by variety or parent','Search varieties','Clear search','results','No matching varieties. Try another name or change the filters.'],
+    it:['Cerca per varietà o parentale','Cerca varietà','Cancella ricerca','risultati','Nessuna varietà corrispondente. Prova un altro nome o modifica i filtri.'],
+    fr:['Rechercher une variété ou un parent','Rechercher une variété','Effacer la recherche','résultats','Aucune variété ne correspond. Essaie un autre nom ou modifie les filtres.'],
+    'ar-MA':['البحث باسم الصنف أو الصنف الأبوي','البحث عن صنف','مسح البحث','نتائج','لا توجد أصناف مطابقة. جرّب اسماً آخر أو غيّر الفلاتر.']
+  };
+  const searchKey = value => value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const namesById = new Map(entries.map(entry => [entry.id, searchKey(entry.name)]));
+  let searchTimer;
+  function resetLookup() {
+    lookup.value = '';
+    lookup.focus({preventScroll:true});
+    clearTimeout(searchTimer);
+    render(null,true);
+  }
+  lookup.addEventListener('input', () => {
+    clearLookup.hidden = !lookup.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => render(null,true),110);
+  });
+  lookup.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && lookup.value) {
+      event.preventDefault();
+      resetLookup();
+    }
+  });
+  clearLookup.addEventListener('click',resetLookup);
+
   let observers = [];
-  function render(refocus) {
+  function render(refocus, fromLookup = false) {
     const t = label();
     const positions = Object.fromEntries([...grid.querySelectorAll('.seed-rail')].map(rail => [rail.id,rail.scrollLeft]));
+    const [searchLabel,placeholder,clearLabel,countLabel,noMatch] = searchCopy[lang()];
+    $('seed-search-label').textContent = searchLabel;
+    lookup.placeholder = placeholder;
+    clearLookup.setAttribute('aria-label',clearLabel);
+    clearLookup.hidden = !lookup.value;
+    const query = searchKey(lookup.value);
+    const tokens = query ? query.split(' ') : [];
     $('seed-note').textContent = t.intro;
     const group = (id,name,keys,value,onChange) => {
       const target = $(id);
@@ -600,12 +637,14 @@
     group('seed-flavors','flavors',['allFlavors',...flavorKeys],chosenFlavor,key => chosenFlavor = key);
     observers.forEach(ob => ob.disconnect()); observers = [];
     const families = chosenFamily === 'all' ? familyKeys : [chosenFamily];
-    const sets = families.map(family => [family, entries.filter(entry => familyOf(entry) === family && (chosenFlavor === 'allFlavors' || editorial[entry.id][3] === chosenFlavor))]).filter(([,records]) => records.length);
+    const sets = families.map(family => [family, entries.filter(entry => familyOf(entry) === family && tokens.every(token => namesById.get(entry.id).includes(token)) && (chosenFlavor === 'allFlavors' || editorial[entry.id][3] === chosenFlavor))]).filter(([,records]) => records.length);
     grid.replaceChildren(...sets.map(([family,records]) => makeCarousel(family,records)));
-    if (!refocus && renderedLang === lang()) for (const rail of grid.querySelectorAll('.seed-rail')) rail.scrollLeft = positions[rail.id] ?? 0;
+    if (!refocus && !fromLookup && renderedLang === lang()) for (const rail of grid.querySelectorAll('.seed-rail')) rail.scrollLeft = positions[rail.id] ?? 0;
     renderedLang = lang();
     $('seed-empty').hidden = sets.length > 0;
-    $('seed-empty').textContent = t.empty;
+    $('seed-empty').textContent = query ? noMatch : t.empty;
+    const total = sets.reduce((sum,[,records]) => sum + records.length,0);
+    matchCount.textContent = query && total ? new Intl.NumberFormat(lang()).format(total) + ' ' + countLabel : '';
     if (dialog.open) updateDialog();
     if (refocus) $(refocus.id).querySelector('[data-key="' + refocus.key + '"]')?.focus({preventScroll:true});
   }
