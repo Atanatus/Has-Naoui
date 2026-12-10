@@ -1,21 +1,17 @@
-# Has-Naoui
+# HAS-NAOUI · Studio 3.2
 
-Proyecto web privado en fase de concepto y desarrollo. Nombre provisional.
+Escaparate visual de genética y formatos. Sin carrito, pedidos, pagos ni recogida de datos. Los precios del escaparate son ilustrativos.
 
-## Estado
+## Abrir
 
-- Sin publicación pública ni despliegue comercial.
-- Sin carrito, pedidos, pagos, reservas ni recogida de datos.
-- Contenido definitivo pendiente de aprobación y revisión normativa.
+Abre `index.html` en el navegador; no se necesita instalación. Para probarlo tal como se sirve en GitHub Pages, puedes usar `python -m http.server 8788` desde esta carpeta y abrir `http://localhost:8788/`.
 
-## Base técnica
+## Catálogo
 
-- HTML semántico, CSS y JavaScript nativo, sin frameworks.
-- Diseño responsive y accesible, con soporte para movimiento reducido.
-- Internacionalización: español (es), inglés (en), italiano (it), francés (fr).
-- Recursos visuales separados del código y optimizados para web.
-- Identidad original: referencias visuales de California y Marruecos, acabados metálicos y texturas, sin copiar interfaces ni activos de terceros.
+- 24 fichas, separadas por líneas parentales: índicas (selección Banana Punch y Hashburger), sativas (Trop Cherry) y otros híbridos (Runtz).
+- Los grupos son rutas de navegación por parentales, no porcentajes índica/sativa ni resultados de análisis del cruce. Las notas son textos editoriales inspirados en la línea y en la identidad visual de cada referencia.
+- El sello Premium distingue las 10 referencias con mayor precio ilustrativo de base (40 % de 24, redondeado al entero más próximo); los empates se resuelven por nombre.
+- Español, inglés, italiano, francés y árabe con diseño RTL; moneda EUR, MAD y USD.
+- Acceso +21, portada en bucle y preferencia del dispositivo para reducir movimiento.
 
-## Desarrollo
-
-La rama main contiene únicamente la base aprobada. No se incorporarán recursos de terceros sin comprobar sus permisos de uso. Los siguientes pasos se concretarán tras cerrar el briefing.
+Referencias de estructura: [Sensi Seeds](https://sensiseeds.com/en/cannabis-seeds) y [DNA Genetics](https://dnagenetics.com/product-category/indica/). Linajes de referencia: [Trop Cherry, Relentless Genetics](https://relentless-genetics.com/our-strains/event/tropicana-cherry), [Banana Punch, Barney’s Farm](https://www.barneysfarm.com/banana-punch-554), [Hashburger, California Seedbank](https://californiaseedbank.com/product/hashburger-clone/).

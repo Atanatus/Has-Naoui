@@ -6,14 +6,7 @@
       name: 'Moroccan Peaches × Trop Cherry',
       units: 5,
       image: 'seed-moroccan-peaches-trop-cherry-5.webp',
-      demoPrice: 100,
-      description: {
-        es: 'Moroccan Peaches se atribuye a Purple City Genetics. Las referencias publicadas no coinciden plenamente sobre su genealogía. Trop Cherry, de Relentless Genetics, desciende de Tropicana Cookies × Cherry Cookies F3.',
-        en: 'Moroccan Peaches is attributed to Purple City Genetics. Published records differ on its exact lineage. Trop Cherry, by Relentless Genetics, descends from Tropicana Cookies × Cherry Cookies F3.',
-        it: 'Moroccan Peaches è attribuita a Purple City Genetics. Le fonti pubblicate divergono sulla genealogia esatta. Trop Cherry, di Relentless Genetics, deriva da Tropicana Cookies × Cherry Cookies F3.',
-        fr: 'Moroccan Peaches est attribuée à Purple City Genetics. Les sources publiées divergent sur sa généalogie exacte. Trop Cherry, de Relentless Genetics, descend de Tropicana Cookies × Cherry Cookies F3.',
-        'ar-MA': 'تُنسب Moroccan Peaches إلى Purple City Genetics. وتختلف المراجع المنشورة بشأن سلالتها الجينية الدقيقة. أما Trop Cherry، من Relentless Genetics، فهي تنحدر من Tropicana Cookies × Cherry Cookies F3.'
-      }
+      demoPrice: 100
     }),
     Object.freeze({"id": "gmo-trop-cherry-5", "name": "GMO × Trop Cherry", "units": 5, "image": "seed-gmo-trop-cherry-5.webp","demoPrice":115}),
     Object.freeze({"id": "honey-banana-trop-cherry-5", "name": "Honey Banana × Trop Cherry", "units": 5, "image": "seed-honey-banana-trop-cherry-5.webp","demoPrice":95}),
@@ -191,100 +184,364 @@
     const p = photoProfiles[entry.id];
     image.style.filter = p ? `sepia(${p[0]}) hue-rotate(${p[1]}deg) saturate(${p[2]}) brightness(${p[3]})` : '';
   }
-  const labels = {
-    es: {units:'Unidades', unit:'ud', visual:'Referencia visual del envase proporcionado. Información del cruce pendiente de documentación.',note:'Archivo visual · prototipo no comercial.',empty:'Aún no hay referencias para este formato.',details:'Ver ficha',close:'Cerrar',buy:'Comprar',price:'Precio ilustrativo · no es una oferta',demo:'Demostración sin pedidos ni pagos.',uncertain:'El origen del cruce específico y las características de este lote no están verificados.'},
-    en: {units:'Units',unit:'pcs',visual:'Visual reference of the supplied packaging. Documentation for this cross is pending.',note:'Visual archive · non-commercial prototype.',empty:'No entries for this format yet.',details:'View details',close:'Close',buy:'Buy',price:'Illustrative price · not an offer',demo:'Demonstration without orders or payments.',uncertain:'The origin of this particular cross and the characteristics of this batch are not verified.'},
-    it: {units:'Unità',unit:'pz',visual:'Riferimento visivo della confezione fornita. Documentazione dell’incrocio in attesa.',note:'Archivio visivo · prototipo non commerciale.',empty:'Nessuna referenza per questo formato.',details:'Vedi scheda',close:'Chiudi',buy:'Acquista',price:'Prezzo illustrativo · non è un’offerta',demo:'Dimostrazione senza ordini o pagamenti.',uncertain:'L’origine di questo incrocio e le caratteristiche del lotto non sono verificate.'},
-    fr: {units:'Unités',unit:'u',visual:'Référence visuelle de l’emballage fourni. Documentation du croisement en attente.',note:'Archives visuelles · prototype non commercial.',empty:'Aucune référence pour ce format.',details:'Voir la fiche',close:'Fermer',buy:'Acheter',price:'Prix illustratif · pas une offre',demo:'Démonstration sans commandes ni paiements.',uncertain:'L’origine de ce croisement et les caractéristiques du lot ne sont pas vérifiées.'},
-    'ar-MA': {"units":"الوحدات","unit":"وحدات","visual":"مرجع بصري للعبوة المقدّمة. لا يزال توثيق معلومات هذا التهجين قيد الانتظار.","note":"أرشيف بصري · نموذج تجريبي غير تجاري.","empty":"لا توجد مراجع لهذا العدد من الوحدات حالياً.","details":"عرض التفاصيل","close":"إغلاق","buy":"شراء","price":"سعر توضيحي · ليس عرضاً للبيع","demo":"عرض تجريبي دون طلبات أو مدفوعات.","uncertain":"لم يتم التحقق من أصل هذا التهجين المحدد أو خصائص هذه الدفعة."}
-  };
+  const visual = [
+  [
+    "peach",
+    "cherry",
+    "citrus",
+    "fruit",
+    "Melocotón maduro y cereza roja, con un giro cítrico que corta el dulzor."
+  ],
+  [
+    "garlic",
+    "cherry",
+    "earth",
+    "bold",
+    "Ajo y tierra oscura en contraste con una cereza roja más jugosa."
+  ],
+  [
+    "banana",
+    "honey",
+    "cherry",
+    "fruit",
+    "Plátano maduro y miel suave con un contrapunto de cereza."
+  ],
+  [
+    "strawberry",
+    "guava",
+    "cherry",
+    "fruit",
+    "Fresa y guayaba al frente, con cereza roja para rematar."
+  ],
+  [
+    "lemon",
+    "candy",
+    "cherry",
+    "bright",
+    "Limón vivo y caramelo ácido, redondeados por un toque de cereza."
+  ],
+  [
+    "papaya",
+    "melon",
+    "cherry",
+    "fruit",
+    "Papaya y melón en la parte dulce del perfil; cereza roja al final."
+  ],
+  [
+    "vanilla",
+    "cream",
+    "cherry",
+    "sweet",
+    "Vainilla y crema con el contraste ácido de la cereza."
+  ],
+  [
+    "mandarin",
+    "citrus",
+    "cherry",
+    "bright",
+    "Mandarina y cáscara cítrica con un fondo de cereza dulce."
+  ],
+  [
+    "guava",
+    "tropical",
+    "cherry",
+    "fruit",
+    "Guayaba y fruta tropical respaldadas por una nota de cereza roja."
+  ],
+  [
+    "honey",
+    "candy",
+    "cherry",
+    "sweet",
+    "Miel y caramelo de fruta con una pincelada de cereza."
+  ],
+  [
+    "earth",
+    "spice",
+    "cherry",
+    "bold",
+    "Un perfil de tierra y especias que deja sitio a la cereza roja."
+  ],
+  [
+    "fuel",
+    "earth",
+    "cherry",
+    "bold",
+    "Combustible y tierra, con un contraste de cereza que aligera el conjunto."
+  ],
+  [
+    "peach",
+    "candy",
+    "cream",
+    "fruit",
+    "Melocotón maduro y caramelo frutal sobre un fondo suave y cremoso."
+  ],
+  [
+    "garlic",
+    "fuel",
+    "candy",
+    "bold",
+    "Ajo y combustible, con el contraste de un caramelo frutal."
+  ],
+  [
+    "banana",
+    "honey",
+    "cream",
+    "sweet",
+    "Plátano y miel con una nota cremosa de fondo."
+  ],
+  [
+    "papaya",
+    "melon",
+    "candy",
+    "fruit",
+    "Papaya y melón jugoso con un remate de caramelo."
+  ],
+  [
+    "honey",
+    "candy",
+    "citrus",
+    "sweet",
+    "Caramelo de miel y fruta con un filo cítrico."
+  ],
+  [
+    "tropical",
+    "berries",
+    "candy",
+    "fruit",
+    "Fruta tropical y frutos del bosque con un toque de caramelo."
+  ],
+  [
+    "banana",
+    "berries",
+    "cream",
+    "sweet",
+    "Plátano dulce con frutos del bosque y un fondo cremoso."
+  ],
+  [
+    "candy",
+    "tropical",
+    "citrus",
+    "bright",
+    "Caramelo tropical con un detalle cítrico que aviva el perfil."
+  ],
+  [
+    "mandarin",
+    "citrus",
+    "candy",
+    "bright",
+    "Mandarina y cítricos frescos con un remate de caramelo."
+  ],
+  [
+    "lemon",
+    "candy",
+    "cream",
+    "bright",
+    "Limón y caramelo ácido sobre un fondo cremoso."
+  ],
+  [
+    "guava",
+    "tropical",
+    "candy",
+    "fruit",
+    "Guayaba madura y fruta tropical con un final de caramelo."
+  ],
+  [
+    "earth",
+    "spice",
+    "candy",
+    "bold",
+    "Tierra y especias con un toque de caramelo que suaviza el contraste."
+  ]
+];
+  const noteText = {"peach":["Melocotón","Peach","Pesca","Pêche","خوخ"],"cherry":["Cereza","Cherry","Ciliegia","Cerise","كرز"],"citrus":["Cítricos","Citrus","Agrumi","Agrumes","حمضيات"],"garlic":["Ajo","Garlic","Aglio","Ail","ثوم"],"earth":["Tierra","Earth","Terra","Terre","تراب"],"banana":["Plátano","Banana","Banana","Banane","موز"],"honey":["Miel","Honey","Miele","Miel","عسل"],"strawberry":["Fresa","Strawberry","Fragola","Fraise","فراولة"],"guava":["Guayaba","Guava","Guava","Goyave","جوافة"],"lemon":["Limón","Lemon","Limone","Citron","ليمون"],"candy":["Caramelo","Candy","Caramella","Bonbon","حلوى"],"papaya":["Papaya","Papaya","Papaya","Papaye","بابايا"],"melon":["Melón","Melon","Melone","Melon","شمام"],"vanilla":["Vainilla","Vanilla","Vaniglia","Vanille","فانيليا"],"cream":["Crema","Cream","Crema","Crème","قشدة"],"mandarin":["Mandarina","Mandarin","Mandarino","Mandarine","يوسفي"],"tropical":["Fruta tropical","Tropical fruit","Frutta tropicale","Fruits tropicaux","فاكهة استوائية"],"spice":["Especias","Spice","Spezie","Épices","توابل"],"fuel":["Combustible","Fuel","Carburante","Carburant","وقود"],"berries":["Frutos del bosque","Berries","Frutti di bosco","Fruits des bois","توت بري"]};
+  const translations = {"es":["Explora las colecciones por línea parental y descubre las notas de cada cruce.","Colecciones","Sabores","Todas","Líneas índicas","Líneas sativas","Otros híbridos","Todos los perfiles","Frutal","Cítrico","Dulce","Terroso","Banana Punch y Hashburger, con plátano cremoso o notas terrosas.","La línea Trop Cherry recorre cereza, cítricos y fruta tropical.","Runtz reúne cruces de caramelo, fruta y especias.","Ver ficha","Cerrar","Anterior","Siguiente","No hay fichas con esta combinación.","Perfil aromático","Melocotón de Moroccan Peaches (Purple City Genetics) con la línea Trop Cherry de Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"en":["Explore collections by parent line and discover the notes of each cross.","Collections","Flavors","All","Indica lines","Sativa lines","Other hybrids","All profiles","Fruity","Citrus","Sweet","Earthy","Banana Punch and Hashburger, from creamy banana to earthy notes.","The Trop Cherry line ranges from cherry and citrus to tropical fruit.","Runtz brings together candy, fruit and spice profiles.","View details","Close","Previous","Next","No entries match this combination.","Aromatic profile","Moroccan Peaches (Purple City Genetics) meets the Trop Cherry line by Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"it":["Esplora le collezioni per linea parentale e scopri le note di ogni incrocio.","Collezioni","Sapori","Tutte","Linee indica","Linee sativa","Altri ibridi","Tutti i profili","Fruttato","Agrumato","Dolce","Terroso","Banana Punch e Hashburger: dalla banana cremosa alle note terrose.","La linea Trop Cherry spazia dalla ciliegia agli agrumi fino alla frutta tropicale.","Runtz riunisce profili di caramella, frutta e spezie.","Vedi scheda","Chiudi","Precedente","Successivo","Nessuna scheda per questa combinazione.","Profilo aromatico","Moroccan Peaches (Purple City Genetics) incontra la linea Trop Cherry di Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"fr":["Explorez les collections par lignée parentale et découvrez les notes de chaque croisement.","Collections","Saveurs","Toutes","Lignées indica","Lignées sativa","Autres hybrides","Tous les profils","Fruité","Agrumes","Sucré","Terreux","Banana Punch et Hashburger, de la banane crémeuse aux notes terreuses.","La lignée Trop Cherry passe de la cerise aux agrumes et aux fruits tropicaux.","Runtz rassemble des profils de bonbon, de fruits et d’épices.","Voir la fiche","Fermer","Précédent","Suivant","Aucune fiche pour cette combinaison.","Profil aromatique","Moroccan Peaches (Purple City Genetics) rencontre la lignée Trop Cherry de Relentless Genetics : Tropicana Cookies × Cherry Cookies F3."],"ar-MA":["استكشف المجموعات حسب السلالة الأم وتعرّف على نكهات كل تهجين.","المجموعات","النكهات","الكل","سلالات إنديكا","سلالات ساتيفا","هجن أخرى","كل النكهات","فاكهي","حمضي","حلو","ترابي","تجمع Banana Punch وHashburger بين الموز الكريمي والنغمات الترابية.","تمتد سلالة Trop Cherry من الكرز والحمضيات إلى الفاكهة الاستوائية.","تجمع Runtz بين نغمات الحلوى والفاكهة والتوابل.","عرض التفاصيل","إغلاق","السابق","التالي","لا توجد نتائج لهذه المجموعة.","الطابع العطري","تلتقي Moroccan Peaches من Purple City Genetics بسلالة Trop Cherry من Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."]};
+
+  const keyNames = ['intro','collections','flavors','all','indica','sativa','hybrid','allFlavors','fruit','bright','sweet','bold','indicaCopy','sativaCopy','hybridCopy','details','close','prev','next','empty','aroma','moroccan'];
+  const labels = Object.fromEntries(Object.entries(translations).map(([locale,values]) => [locale,Object.fromEntries(keyNames.map((key,i) => [key,values[i]]))]));
+  const locales = Object.keys(labels);
+  const familyKeys = ['indica','sativa','hybrid'];
+  const flavorKeys = ['fruit','bright','sweet','bold'];
+  const unitsText = {es:'ud',en:'pcs',it:'pz',fr:'u','ar-MA':'وحدات'};
+  const editorial = Object.fromEntries(entries.map((entry,i) => [entry.id,visual[i]]));
+  const familyOf = entry => /^(banana-punch|hashburger)/.test(entry.id) ? 'indica' : entry.name.endsWith('Trop Cherry') ? 'sativa' : 'hybrid';
+  const premiumIds = new Set([...entries].sort((a,b) => b.demoPrice - a.demoPrice || a.name.localeCompare(b.name,'en')).slice(0,Math.round(entries.length * .4)).map(entry => entry.id));
   const $ = id => document.getElementById(id);
-  const grid = $('seed-grid'), dialog = $('seed-dialog'), filters = $('seed-filters');
-  const buttons = [...filters.querySelectorAll('[data-units]')];
-  let units = 5, current = null;
+  const grid = $('seed-grid'), dialog = $('seed-dialog');
+  let chosenFamily = 'all', chosenFlavor = 'allFlavors', current = null, origin = null;
+  let renderedLang;
   const lang = () => Object.hasOwn(labels, document.documentElement.lang) ? document.documentElement.lang : 'es';
+  const label = () => labels[lang()];
+  const note = key => noteText[key][locales.indexOf(lang())];
   const money = value => HN_CURRENCY.format(value);
   const discounted = value => Math.round(value * 70) / 100;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function node(tag, cls, content) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
     if (content !== undefined) el.textContent = content;
-    if (tag === 'h3') el.dir = 'ltr';
     return el;
+  }
+  function fillNotes(target, entry) {
+    target.replaceChildren(...editorial[entry.id].slice(0,3).map(key => node('span','seed-note-chip',note(key))));
+  }
+  function profile(entry) {
+    if (lang() === 'es') return editorial[entry.id][4];
+    const [a,b,c] = editorial[entry.id].slice(0,3).map(key => note(key).toLocaleLowerCase(lang()));
+    return ({
+      en: () => `${note(editorial[entry.id][0])} up front, with notes of ${b} and a hint of ${c} on the finish.`,
+      it: () => `Note di ${a} in apertura, con ${b} e un finale di ${c}.`,
+      fr: () => `Une ouverture sur ${a}, suivie de notes de ${b} et d’une pointe de ${c} en finale.`,
+      'ar-MA': () => `يبرز طابع ${a} أولاً، مع نغمات ${b} ولمسة أخيرة من ${c}.`
+    })[lang()]();
   }
   function updateDialog() {
     if (!current) return;
-    const t = labels[lang()];
-    $('seed-dialog-title').textContent = current.name;
-    $('seed-dialog-title').dir = 'ltr';
+    const t = label();
+    const title = $('seed-dialog-title');
+    title.textContent = current.name;
+    title.dir = 'ltr';
     $('seed-dialog-image').src = current.image;
     $('seed-dialog-image').alt = current.name;
     gradePhoto($('seed-dialog-image'),current);
-    $('seed-dialog-units').textContent = current.units + ' ' + t.unit;
-    $('seed-description').textContent = current.description?.[lang()] ?? t.visual;
-    $('seed-uncertainty').textContent = t.uncertain;
-    $('seed-dialog-original').textContent = current.demoPrice == null ? '' : money(current.demoPrice);
-    $('seed-dialog-price').textContent = current.demoPrice == null ? '' : money(discounted(current.demoPrice));
-    $('seed-dialog-price').parentElement.hidden = current.demoPrice == null;
-    $('seed-price-note').textContent = t.price;
-    $('seed-buy').textContent = t.buy;
-    $('seed-demo-note').textContent = t.demo;
+    $('seed-dialog-units').textContent = current.units + ' ' + unitsText[lang()];
+    $('seed-description').textContent = profile(current);
+    const notes = $('seed-dialog-notes');
+    notes.setAttribute('aria-label',t.aroma);
+    fillNotes(notes,current);
+    const lineage = $('seed-lineage');
+    lineage.hidden = current.id !== 'moroccan-peaches-trop-cherry-5';
+    lineage.textContent = lineage.hidden ? '' : t.moroccan;
+    $('seed-dialog-original').textContent = money(current.demoPrice);
+    $('seed-dialog-price').textContent = money(discounted(current.demoPrice));
     $('seed-close').setAttribute('aria-label', t.close);
   }
-  function render() {
-    const t = labels[lang()];
-    filters.setAttribute('aria-label', t.units);
-    $('seed-note').textContent = t.note;
-    buttons.forEach(button => {
-      button.textContent = button.dataset.units + ' ' + t.unit;
-      button.setAttribute('aria-pressed', String(Number(button.dataset.units) === units));
-    });
-    grid.replaceChildren();
-    const visible = entries.filter(entry => entry.units === units);
-    $('seed-empty').hidden = visible.length > 0;
-    $('seed-empty').textContent = t.empty;
-    for (const entry of visible) {
-      const card = node('article','seed-card');
-      const visual = node('div','seed-visual');
-      const image = node('img');
-      image.src = entry.image; image.alt = entry.name; image.loading = 'lazy'; image.width = 1376; image.height = 768;
-      gradePhoto(image,entry);
-      const motif = node('img','seed-motif');
-      motif.src = 'motif-' + entry.id + '.png'; motif.alt = ''; motif.loading = 'lazy'; motif.decoding = 'async';
-      motif.width = 192; motif.height = 384;
-      const motifLabel = {es:'Motivos gráficos del envase (no ingredientes)',en:'Packaging artwork motifs (not ingredients)',it:'Motivi grafici della confezione (non ingredienti)',fr:'Motifs graphiques de l’emballage (pas des ingrédients)','ar-MA':'زخارف العبوة (وليست مكونات)'};
-      motif.title = motifLabel[lang()];
-      motif.addEventListener('error',() => motif.hidden = true,{once:true});
-      visual.append(image, motif, node('span','seed-sold','SOLD OUT'));
-      const copy = node('div','seed-copy');
-      copy.append(node('span','seed-kicker','HAS-SEEDS / ' + entry.units + ' ' + t.unit),node('h3','',entry.name));
-      const line = node('div','seed-card-bottom');
-      const price = node('div','seed-card-price');
-      if (entry.demoPrice != null) {
-        const original = node('div','seed-original-line');
-        original.append(node('del','',money(entry.demoPrice)),node('span','discount-tag','−30%'));
-        price.append(original,node('strong','',money(discounted(entry.demoPrice))),node('small','',t.price));
-      }
-      const action = node('button','seed-details',t.details + ' ↗');
-      action.type = 'button';
-      action.addEventListener('click', () => {
-        if (document.body.dataset.age !== 'accepted') return;
-        current = entry; updateDialog(); dialog.showModal();
-      });
-      line.append(price,action); copy.append(line); card.append(visual,copy); grid.append(card);
+  function createCard(entry) {
+    const t = label();
+    const card = node('article','seed-card');
+    card.dataset.id = entry.id;
+    const art = node('div','seed-visual');
+    const im = node('img','seed-pack');
+    im.src = entry.image; im.alt = entry.name; im.loading = 'lazy'; im.decoding = 'async'; im.width = 1376; im.height = 768;
+    gradePhoto(im,entry);
+    art.append(im);
+    if (premiumIds.has(entry.id)) {
+      const seal = node('img','seed-premium');
+      seal.src = 'hn-premium.webp'; seal.alt = 'Premium'; seal.width = 420; seal.height = 420;
+      art.append(seal);
     }
-    if (dialog.open) updateDialog();
+    const copy = node('div','seed-copy');
+    const title = node('h4','',entry.name);
+    title.dir = 'ltr';
+    const chips = node('div','seed-notes');
+    fillNotes(chips,entry);
+    const line = node('div','seed-card-bottom');
+    const price = node('div','seed-card-price');
+    const original = node('div','seed-original-line');
+    original.append(node('del','',money(entry.demoPrice)),node('span','discount-tag','−30%'));
+    price.append(original,node('strong','',money(discounted(entry.demoPrice))));
+    const action = node('button','seed-details',t.details + ' ↗');
+    action.type = 'button';
+    action.setAttribute('aria-label', t.details + ': ' + entry.name);
+    action.addEventListener('click', () => {
+      if (document.body.dataset.age !== 'accepted') return;
+      origin = action;
+      current = entry; updateDialog(); dialog.showModal();
+    });
+    line.append(price,action);
+    copy.append(node('span','seed-kicker',(entry.name.endsWith('Trop Cherry') ? 'TROP CHERRY' : 'RUNTZ') + ' / ' + entry.units + ' ' + unitsText[lang()]),title,chips,line);
+    card.append(art,copy);
+    return card;
   }
-  buttons.forEach(button => button.addEventListener('click', () => { units = Number(button.dataset.units); render(); }));
+  function makeCarousel(family, records) {
+    const t = label();
+    const row = node('section','seed-collection');
+    row.dataset.family = family;
+    const header = node('div','seed-collection-header');
+    const title = node('h3','',t[family]);
+    title.id = 'title-' + family;
+    row.setAttribute('aria-labelledby',title.id);
+    const info = node('div','seed-collection-copy');
+    const ordinal = String(familyKeys.indexOf(family) + 1).padStart(2,'0');
+    info.append(node('span','seed-index',ordinal + ' / ' + String(records.length).padStart(2,'0')),title,node('p','',t[family + 'Copy']));
+    const arrows = node('div','seed-arrows');
+    const rtl = document.documentElement.dir === 'rtl';
+    const prev = node('button','',rtl ? '→' : '←'), next = node('button','',rtl ? '←' : '→');
+    const rail = node('div','seed-rail');
+    rail.id = 'rail-' + family;
+    rail.tabIndex = 0;
+    rail.setAttribute('role','group');
+    rail.setAttribute('aria-labelledby', title.id);
+    [prev,next].forEach((el,i) => {el.type='button'; el.setAttribute('aria-label',i ? t.next : t.prev); el.setAttribute('aria-controls',rail.id);});
+    records.forEach(entry => rail.append(createCard(entry)));
+    const step = () => rail.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
+    const move = direction => rail.scrollBy({left:step() * direction * (rtl ? -1 : 1),behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const pos = Math.abs(rail.scrollLeft);
+      prev.disabled = pos < 2; next.disabled = max-pos < 2;
+      if (max < 2) rail.tabIndex = -1;
+      else rail.tabIndex = 0;
+    };
+    prev.addEventListener('click',() => move(-1));
+    next.addEventListener('click',() => move(1));
+    rail.addEventListener('keydown',e => {
+      if (e.target !== rail || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      move((e.key === 'ArrowRight' ? 1 : -1) * (rtl ? -1 : 1));
+    });
+    rail.addEventListener('scroll',sync,{passive:true});
+    const observer = new ResizeObserver(sync);
+    observer.observe(rail);
+    observers.push(observer);
+    requestAnimationFrame(sync);
+    arrows.append(prev,next); header.append(info,arrows); row.append(header,rail);
+    return row;
+  }
+  let observers = [];
+  function render(refocus) {
+    const t = label();
+    const positions = Object.fromEntries([...grid.querySelectorAll('.seed-rail')].map(rail => [rail.id,rail.scrollLeft]));
+    $('seed-note').textContent = t.intro;
+    const group = (id,name,keys,value,onChange) => {
+      const target = $(id);
+      target.setAttribute('aria-label',t[name]);
+      target.replaceChildren(...keys.map(key => {
+        const button = node('button','',t[key]);
+        button.type = 'button';
+        button.dataset.key = key;
+        button.setAttribute('aria-pressed',String(key === value));
+        button.addEventListener('click',() => {onChange(key); render({id,key});});
+        return button;
+      }));
+    };
+    group('seed-families','collections',['all',...familyKeys],chosenFamily,key => chosenFamily = key);
+    group('seed-flavors','flavors',['allFlavors',...flavorKeys],chosenFlavor,key => chosenFlavor = key);
+    observers.forEach(ob => ob.disconnect()); observers = [];
+    const families = chosenFamily === 'all' ? familyKeys : [chosenFamily];
+    const sets = families.map(family => [family, entries.filter(entry => familyOf(entry) === family && (chosenFlavor === 'allFlavors' || editorial[entry.id][3] === chosenFlavor))]).filter(([,records]) => records.length);
+    grid.replaceChildren(...sets.map(([family,records]) => makeCarousel(family,records)));
+    if (!refocus && renderedLang === lang()) for (const rail of grid.querySelectorAll('.seed-rail')) rail.scrollLeft = positions[rail.id] ?? 0;
+    renderedLang = lang();
+    $('seed-empty').hidden = sets.length > 0;
+    $('seed-empty').textContent = t.empty;
+    if (dialog.open) updateDialog();
+    if (refocus) $(refocus.id).querySelector('[data-key="' + refocus.key + '"]')?.focus({preventScroll:true});
+  }
   $('seed-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { current = null; });
+  dialog.addEventListener('close', () => {
+    const fallback = current && grid.querySelector('[data-id="' + current.id + '"] button');
+    if (origin && origin.isConnected) origin.focus({preventScroll:true});
+    else if (fallback) fallback.focus({preventScroll:true});
+    current = origin = null;
+  });
   document.addEventListener('age:locked', () => { if (dialog.open) dialog.close(); });
   document.addEventListener('showcase:render', event => {
     if (event.detail.section !== 'archive' && dialog.open) dialog.close();
-    render();
+    if (renderedLang !== lang()) render();
   });
-  document.addEventListener('currency:change',render);
+  document.addEventListener('currency:change',() => render());
   render();
 })();
 

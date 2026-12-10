@@ -1,25 +1,18 @@
 'use strict';
 (() => {
   const home = document.querySelector('#home-view');
-  const toggle = document.querySelector('#motion-toggle');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const video = document.querySelector('#showcase-video');
   const poster = document.querySelector('#showcase-poster');
   const fallback = document.querySelector('#showcase-fallback');
   const videoSrc = 'presentation-compatible.mp4?v=20';
   const fallbackSrc = 'presentation-fallback.gif?v=20';
-  let paused = false, mode = 'video', timer = 0, attempt = 0;
+  let mode = 'video', timer = 0, attempt = 0;
   let lastTime = 0, lastProgress = 0, pending = false;
   const eligible = () => document.body.dataset.age === 'accepted' && !home.hidden && !document.hidden;
-  const shouldPlay = () => eligible() && !paused;
+  const shouldPlay = () => eligible() && !reduce.matches;
   const show = element => [poster, video, fallback].forEach(node => node.classList.toggle('current', node === element));
 
-  function updateToggle() {
-    const key = paused ? 'motionPlay' : 'motionPause';
-    toggle.dataset.t = key;
-    toggle.textContent = TRANSLATIONS[document.documentElement.lang][key];
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.hidden = home.hidden;
-  }
 
   function stop() {
     clearTimeout(timer);
@@ -95,7 +88,6 @@
   }
 
   function sync() {
-    updateToggle();
     clearTimeout(timer);
     if (!shouldPlay()) {
       stop();
@@ -126,9 +118,8 @@
     video.currentTime = 0;
     tryPlay();
   });
-  toggle.addEventListener('click', () => { paused = !paused; sync(); });
+  reduce.addEventListener('change', sync);
   document.addEventListener('age:accepted', () => {
-    paused = false;
     mode = 'video';
     try { video.currentTime = 0; } catch {}
     sync();

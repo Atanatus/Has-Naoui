@@ -6,17 +6,16 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 31.1</title>
-  <link rel="stylesheet" href="styles.css?v=31.1">
+  <title>HAS-NAOUI — Studio 3.2</title>
+  <link rel="stylesheet" href="styles.css?v=32">
   <script src="i18n.js?v=24" defer></script>
   <script src="app.js?v=24" defer></script>
   <script src="currency.js?v=26" defer></script>
-  <script src="seeds.js?v=29" defer></script>
-  <script src="seed-promo.js?v=28" defer></script>
-  <script src="showcase.js?v=20" defer></script>
+  <script src="seeds.js?v=32" defer></script>
+  <script src="seed-promo.js?v=32" defer></script>
+  <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
   <script src="age-gate.js?v=19" defer></script>
-  <script src="motion-ui.js?v=31" defer></script>
   <script src="language-picker.js?v=28" defer></script>
 </head>
 <body data-age="pending">
@@ -33,6 +32,10 @@
         <span class="age-rain-drop" style="--x:85%;--size:52px;--time:18s;--delay:-15s;--alpha:0.72;--turn:17deg;--rest:6%"><img src="fruit-mixed-fruit.png" alt="" width="62" height="62" decoding="async"></span>
         <span class="age-rain-drop" style="--x:5%;--size:39px;--time:12s;--delay:-6s;--alpha:0.74;--turn:-15deg;--rest:55%"><img src="fruit-cherries.png" alt="" width="39" height="39" decoding="async"></span>
         <span class="age-rain-drop" style="--x:90%;--size:45px;--time:17s;--delay:-3s;--alpha:0.75;--turn:22deg;--rest:45%"><img src="fruit-peach.png" alt="" width="45" height="45" decoding="async"></span>
+        <span class="age-rain-drop age-leaf" style="--x:9%;--size:42px;--time:18s;--delay:-5s;--alpha:.85;--turn:28deg;--rest:40%"><img src="hn-leaf.webp" alt="" width="42" height="42" decoding="async"></span>
+        <span class="age-rain-drop age-leaf" style="--x:84%;--size:51px;--time:21s;--delay:-12s;--alpha:.85;--turn:-28deg;--rest:48%"><img src="hn-leaf.webp" alt="" width="51" height="51" decoding="async"></span>
+        <span class="age-rain-drop age-leaf" style="--x:4%;--size:31px;--time:16s;--delay:-14s;--alpha:.85;--turn:31deg;--rest:65%"><img src="hn-leaf.webp" alt="" width="31" height="31" decoding="async"></span>
+        <span class="age-rain-drop age-leaf" style="--x:89%;--size:39px;--time:20s;--delay:-7s;--alpha:.85;--turn:42deg;--rest:76%"><img src="hn-leaf.webp" alt="" width="39" height="39" decoding="async"></span>
       </div>
       <label for="age-language" class="sr" data-t="language">Idioma</label>
       <select id="age-language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="ar-MA" lang="ar-MA">العربية</option></select>
@@ -43,7 +46,6 @@
       <button type="button" id="age-accept" class="age-accept" data-t="ageAccept">Sí, tengo 21 años o más</button>
       <button type="button" id="age-decline" class="age-decline" data-t="ageDecline">No, soy menor de 21 años</button>
       <p id="age-denied" data-t="ageDenied" role="status" hidden>Acceso no permitido.</p>
-      <button type="button" class="age-motion" id="age-motion" aria-label="Pausar animación" aria-pressed="false">Ⅱ</button>
       <noscript>Es necesario activar JavaScript para acceder.</noscript>
     </div>
   </section>
@@ -51,11 +53,7 @@
   <a class="skip" href="#content" data-t="skip">Saltar al contenido</a>
   <header class="top">
     <a class="brand" href="#inicio" aria-label="HAS-NAOUI"><img class="brand-logo" src="logo-has-naoui.webp" alt="HAS-NAOUI" width="1000" height="303"></a>
-    <div class="heritage-banner" aria-hidden="true">
-      <span class="heritage-flag heritage-us"><img src="flag-us.png" alt=""></span>
-      <span class="heritage-la"><span>LOS ANGELES</span></span>
-      <span class="heritage-flag heritage-ma"><img src="flag-ma.png" alt=""></span>
-    </div>
+    <div class="heritage-banner" aria-hidden="true"><img src="hn-heritage.webp" alt="" width="1000" height="333"></div>
     <div class="header-meta"><span class="status"><i></i><span data-t="status">En desarrollo</span></span><label class="sr" for="currency" id="currency-label">Moneda</label><select id="currency" aria-label="Moneda"><option value="EUR">EUR · €</option><option value="MAD">MAD · DH</option><option value="USD">USD · $</option></select><label class="sr" for="language" data-t="language">Idioma</label><select id="language" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="ar-MA" lang="ar-MA">العربية</option></select></div>
   </header>
   <div class="workspace">
@@ -66,7 +64,7 @@
         <button class="nav-button" data-section="nutrition" aria-pressed="false" aria-controls="products-view"><span class="nav-id">02</span><span data-t="nutrition">Productos</span><span class="arrow" aria-hidden="true"></span></button>
         <button class="nav-button" data-section="archive" aria-pressed="false" aria-controls="seeds-view"><span class="nav-id">03</span><span data-t="archive">Semillas</span><span class="arrow" aria-hidden="true"></span></button>
       </nav>
-      <footer class="sidebar-footer"><span>© HAS-NAOUI</span><span data-t="footer">Demostración en desarrollo. No se aceptan pedidos ni pagos.</span><button id="motion-toggle" type="button" class="motion-toggle" aria-pressed="false" data-t="motionPause">Pausar vídeo</button></footer>
+      <footer class="sidebar-footer"><span>© HAS-NAOUI</span><span data-t="footer">Demostración en desarrollo. No se aceptan pedidos ni pagos.</span></footer>
     </aside>
     <main id="content" tabindex="-1">
       <section class="hero view" id="home-view" data-view="home" aria-labelledby="hero-title">
@@ -76,8 +74,8 @@
           <img id="showcase-fallback" class="showcase-slide" alt="">
         </div>
         <div class="hero-awning" aria-hidden="true"></div>
-        <h1 id="hero-title"><img class="hero-wordmark" src="has-naoui-chrome.png" alt="Has-Naoui" width="1774" height="887" fetchpriority="high"></h1>
-        <div class="studio-seal" aria-hidden="true"><div class="studio-seal-inner"><small>HAS-NAOUI</small><b>HN</b><small>STUDIO EDITION</small></div></div>
+        <h1 id="hero-title"><span class="wordmark-fabric"><img class="hero-wordmark" src="has-naoui-chrome.png" alt="Has-Naoui" width="1774" height="887" fetchpriority="high"></span></h1>
+        <div class="studio-seal" aria-hidden="true"><img src="hn-premium.webp" alt="" width="420" height="420"></div>
         <div class="hero-content">
           <div class="edition"><span class="edition-stars" aria-hidden="true">///</span><span dir="ltr">LOS ANGELES / MOROCCO</span></div>
           <p class="hero-sub" data-t="hero">Calidad en cada detalle.</p>
@@ -111,16 +109,20 @@
             <div class="promo-slide promo-first"><span id="promo-volume">Ejemplo por volumen · Más de 5.000 semillas</span><strong id="promo-volume-price"></strong></div>
             <div class="promo-slide promo-second"><strong>−30%</strong><span id="promo-discount">Descuento ilustrativo de la colección</span></div>
           </div>
-          <button type="button" class="promo-pause" id="promo-pause" aria-pressed="false" aria-label="Pausar animación">Ⅱ</button>
         </div>
-        <header class="section-heading"><div><h2 id="seeds-title" data-t="archive">Semillas</h2></div><p class="section-note" id="seed-note">Archivo visual · prototipo no comercial.</p></header>
-        <div id="seed-filters" class="filters seed-filters" role="group" aria-label="Unidades">
-          <button type="button" data-units="3" aria-pressed="false">3 ud</button>
-          <button type="button" data-units="5" aria-pressed="true">5 ud</button>
-          <button type="button" data-units="10" aria-pressed="false">10 ud</button>
-          <button type="button" data-units="20" aria-pressed="false">20 ud</button>
+        <header class="seed-intro">
+          <div class="seed-intro-copy">
+            <span class="seed-index">HAS-SEEDS / 01</span>
+            <h2 id="seeds-title" data-t="archive">Semillas</h2>
+            <p id="seed-note"></p>
+          </div>
+          <div class="seed-intro-stamp" aria-hidden="true"><span>LOS ANGELES / MOROCCO</span><strong>24</strong><span>STUDIO COLLECTION</span></div>
+        </header>
+        <div class="seed-toolbar">
+          <div id="seed-families" class="seed-families" role="group"></div>
+          <div id="seed-flavors" class="seed-flavors" role="group"></div>
         </div>
-        <div id="seed-grid" class="seed-grid"></div>
+        <div id="seed-grid" class="seed-catalog"></div>
         <p id="seed-empty" class="archive-panel" hidden></p>
       </section>
       <p id="announcement" class="sr" aria-live="polite"></p>
@@ -133,12 +135,10 @@
       <div class="seed-dialog-copy">
         <span class="seed-kicker">HAS-SEEDS / <span id="seed-dialog-units"></span></span>
         <h2 id="seed-dialog-title"></h2>
-        <span class="seed-sold">SOLD OUT</span>
         <p id="seed-description"></p>
-        <p id="seed-uncertainty" class="seed-uncertainty"></p>
-        <div class="seed-price-row"><del id="seed-dialog-original"></del><strong id="seed-dialog-price"></strong><span class="discount-tag">−30%</span><small id="seed-price-note"></small></div>
-        <button class="seed-disabled" type="button" id="seed-buy" disabled>Comprar</button>
-        <p class="seed-demo-note" id="seed-demo-note"></p>
+        <div id="seed-dialog-notes" class="seed-notes"></div>
+        <p id="seed-lineage" class="seed-lineage" hidden></p>
+        <div class="seed-price-row"><del id="seed-dialog-original"></del><strong id="seed-dialog-price"></strong><span class="discount-tag">−30%</span></div>
       </div>
     </div>
   </dialog>
