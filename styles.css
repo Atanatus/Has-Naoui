@@ -742,39 +742,26 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   .seed-promo .promo-second {display:none}
 }
 
-/* V3.3 — vertical catalog filter carousel. */
+
+/* V3.4 — filter dropdown controlled by the Semillas navigation button. */
 .seed-sidebar {
-  --filter-slide:106px;
-  min-width:0; flex-shrink:0; padding:8px;
+  display:grid; gap:9px; flex-shrink:0; min-width:0; padding:8px;
   border:1px solid #d5daf05e; border-radius:11px;
   background:linear-gradient(145deg,#283347,#17212f);
   box-shadow:0 6px 14px #0a162e66,inset 0 1px #ffffff15;
 }
-.seed-sidebar-header {
-  display:flex; align-items:center; justify-content:space-between;
-  gap:4px; margin-block-end:6px;
-}
-.seed-sidebar-header h2 {
-  margin:0; color:#f0d7ff; font-size:11px; font-weight:900;
+.seed-filter-group h2 {
+  margin:0 0 4px; color:#f0d7ff; font-size:11px; font-weight:900;
   overflow-wrap:anywhere; letter-spacing:.03em;
 }
-.seed-sidebar-arrows {display:flex; gap:4px; flex-shrink:0}
-.seed-sidebar-arrows button {
-  width:29px; height:30px; padding:0; border-radius:5px; background:#eacbff;
-  color:#291c36; border:1px solid transparent; font-size:16px; font-weight:900;
+.seed-filter-group + .seed-filter-group {
+  border-block-start:1px solid #d5daf047; padding-block-start:7px;
 }
-.seed-sidebar-arrows button[aria-disabled=true] {
-  background:#263346; color:#b9c9de; border-color:#607087; cursor:default;
-}
-.seed-filter-window {height:var(--filter-slide); overflow:clip; touch-action:pan-x}
-.seed-filter-track {transition:transform .23s ease}
-.seed-filter-track.show-flavors {transform:translateY(calc(-1 * var(--filter-slide)))}
-.seed-filter-slide {height:var(--filter-slide); padding:3px; display:flex; align-items:center}
-.seed-sidebar .seed-families,.seed-sidebar .seed-flavors {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; width:100%;
+.seed-sidebar :is(.seed-families,.seed-flavors) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px;
 }
 .seed-sidebar :is(.seed-families,.seed-flavors) button {
-  padding:3px; min-height:30px; min-width:0; font-size:11px; line-height:1.13;
+  min-height:30px; min-width:0; padding:3px; font-size:11px; line-height:1.13;
   overflow-wrap:anywhere;
 }
 .seed-sidebar .seed-flavors button:first-child {grid-column:span 2}
@@ -787,11 +774,9 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
   .sidebar:has(.seed-sidebar:not([hidden])) .nav {flex-shrink:0}
 }
 @media(max-width:640px) {
-  .seed-sidebar {--filter-slide:72px; padding:4px 6px}
-  .seed-sidebar-header {margin-block-end:2px}
-  .seed-sidebar-arrows button {width:34px}
+  .seed-sidebar {padding:5px 6px; gap:5px}
+  .seed-filter-group + .seed-filter-group {padding-block-start:4px}
   .seed-sidebar .seed-families {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .seed-sidebar .seed-flavors {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seed-sidebar .seed-flavors {grid-template-columns:repeat(5,minmax(0,1fr))}
   .seed-sidebar .seed-flavors button:first-child {grid-column:auto}
 }
-@media(prefers-reduced-motion:reduce) {.seed-filter-track{transition:none}}

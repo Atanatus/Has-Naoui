@@ -6,12 +6,12 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="color-scheme" content="light">
   <meta name="description" content="HAS-NAOUI — prototipo de presentación no comercial.">
-  <title>HAS-NAOUI — Studio 3.3</title>
-  <link rel="stylesheet" href="styles.css?v=33">
+  <title>HAS-NAOUI — Studio 3.4</title>
+  <link rel="stylesheet" href="styles.css?v=34">
   <script src="i18n.js?v=24" defer></script>
-  <script src="app.js?v=24" defer></script>
+  <script src="app.js?v=34" defer></script>
   <script src="currency.js?v=26" defer></script>
-  <script src="seeds.js?v=33" defer></script>
+  <script src="seeds.js?v=34" defer></script>
   <script src="seed-promo.js?v=32" defer></script>
   <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
@@ -62,23 +62,18 @@
       <nav class="nav" aria-label="Secciones">
         <button class="nav-button selected" data-section="home" aria-pressed="true" aria-controls="home-view"><span class="nav-id">01</span><span data-t="home">Inicio</span><span class="arrow" aria-hidden="true"></span></button>
         <button class="nav-button" data-section="nutrition" aria-pressed="false" aria-controls="products-view"><span class="nav-id">02</span><span data-t="nutrition">Productos</span><span class="arrow" aria-hidden="true"></span></button>
-        <button class="nav-button" data-section="archive" aria-pressed="false" aria-controls="seeds-view"><span class="nav-id">03</span><span data-t="archive">Semillas</span><span class="arrow" aria-hidden="true"></span></button>
+        <button class="nav-button" data-section="archive" aria-pressed="false" aria-expanded="false" aria-controls="seeds-view seed-sidebar"><span class="nav-id">03</span><span data-t="archive">Semillas</span><span class="arrow" aria-hidden="true"></span></button>
       </nav>
-      <section id="seed-sidebar" class="seed-sidebar" aria-labelledby="seed-filter-title" hidden>
-        <div class="seed-sidebar-header">
-          <h2 id="seed-filter-title" aria-live="polite">Colecciones</h2>
-          <div class="seed-sidebar-arrows">
-            <button type="button" id="seed-filter-prev" aria-controls="seed-filter-window" aria-label="Anterior">↑</button>
-            <button type="button" id="seed-filter-next" aria-controls="seed-filter-window" aria-label="Siguiente">↓</button>
-          </div>
+      <div id="seed-sidebar" class="seed-sidebar" hidden>
+        <div class="seed-filter-group">
+          <h2 id="seed-families-title">Colecciones</h2>
+          <div id="seed-families" class="seed-families" role="group" aria-labelledby="seed-families-title"></div>
         </div>
-        <div id="seed-filter-window" class="seed-filter-window">
-          <div id="seed-filter-track" class="seed-filter-track">
-            <div class="seed-filter-slide"><div id="seed-families" class="seed-families" role="group"></div></div>
-            <div class="seed-filter-slide"><div id="seed-flavors" class="seed-flavors" role="group"></div></div>
-          </div>
+        <div class="seed-filter-group">
+          <h2 id="seed-flavors-title">Sabores</h2>
+          <div id="seed-flavors" class="seed-flavors" role="group" aria-labelledby="seed-flavors-title"></div>
         </div>
-      </section>
+      </div>
       <footer class="sidebar-footer"><span>© HAS-NAOUI</span><span data-t="footer">Demostración en desarrollo. No se aceptan pedidos ni pagos.</span></footer>
     </aside>
     <main id="content" tabindex="-1">

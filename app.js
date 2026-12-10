@@ -8,6 +8,14 @@
   const filters = document.querySelector('#filters');
   const announcement = document.querySelector('#announcement');
   const state = { language: 'es', section: 'home', filter: 'liquid' };
+  const seedsButton = nav.find(button => button.dataset.section === 'archive');
+  const seedSidebar = document.querySelector('#seed-sidebar');
+  let seedMenuOpen = false;
+  function showSeedMenu(open) {
+    seedMenuOpen = open;
+    seedsButton.setAttribute('aria-expanded', String(open));
+    seedSidebar.hidden = !open;
+  }
   const routes = Object.freeze({home:'inicio', nutrition:'productos', archive:'semillas'});
 
   function render(announce = false) {
@@ -44,6 +52,7 @@
   function navigate(section) {
     if (!Object.hasOwn(routes, section) || state.section === section) return;
     state.section = section;
+    showSeedMenu(section === 'archive');
     history.pushState(null, '', '#' + routes[section]);
     render(true);
     document.querySelector('main').scrollTo({top:0,behavior:'instant'});
@@ -53,6 +62,7 @@
     const section = Object.keys(routes).find(key => routes[key] === hash);
     // The skip link is an accessibility anchor, not a new view.
     if (hash === 'content') return;
+    if (section !== state.section) showSeedMenu(false);
     state.section = section || 'home';
     render(true);
     document.querySelector('main').scrollTo({top:0,behavior:'instant'});
@@ -61,7 +71,21 @@
     if (Object.hasOwn(TRANSLATIONS, language.value)) state.language = language.value;
     render(true);
   });
-  nav.forEach(button => button.addEventListener('click', () => navigate(button.dataset.section)));
+  nav.forEach(button => button.addEventListener('click', () => {
+    if (button === seedsButton && state.section === 'archive') {
+      showSeedMenu(!seedMenuOpen);
+    } else {
+      navigate(button.dataset.section);
+    }
+  }));
+  function closeSeedMenuOnEscape(event) {
+    if (event.key !== 'Escape' || !seedMenuOpen) return;
+    event.preventDefault();
+    seedsButton.focus({preventScroll:true});
+    showSeedMenu(false);
+  }
+  seedsButton.addEventListener('keydown', closeSeedMenuOnEscape);
+  seedSidebar.addEventListener('keydown', closeSeedMenuOnEscape);
   document.querySelector('.brand').addEventListener('click', event => {
     event.preventDefault();
     navigate('home');

@@ -369,11 +369,7 @@
   const $ = id => document.getElementById(id);
   const grid = $('seed-grid'), dialog = $('seed-dialog');
   let chosenFamily = 'all', chosenFlavor = 'allFlavors', current = null, origin = null;
-  let renderedLang, filterSlide = 0;
-  const filterTrack = $('seed-filter-track');
-  const filterWindow = $('seed-filter-window');
-  const slides = [...filterTrack.children];
-  const filterPrev = $('seed-filter-prev'), filterNext = $('seed-filter-next');
+  let renderedLang;
   const lang = () => Object.hasOwn(labels, document.documentElement.lang) ? document.documentElement.lang : 'es';
   const label = () => labels[lang()];
   const note = key => noteText[key][locales.indexOf(lang())];
@@ -502,58 +498,14 @@
     arrows.append(prev,next); header.append(info,arrows); row.append(header,rail);
     return row;
   }
-  function syncFilterCarousel() {
-    const t = label();
-    const onFlavors = filterSlide === 1;
-    const tabs = [t.collections, t.flavors];
-    $('seed-filter-title').textContent = tabs[filterSlide];
-    filterTrack.classList.toggle('show-flavors', onFlavors);
-    slides.forEach((slide,i) => { slide.inert = i !== filterSlide; });
-    filterPrev.setAttribute('aria-disabled', String(!onFlavors));
-    filterNext.setAttribute('aria-disabled', String(onFlavors));
-    filterPrev.setAttribute('aria-label', t.prev + ': ' + tabs[0]);
-    filterNext.setAttribute('aria-label', t.next + ': ' + tabs[1]);
-  }
-  function showFilters(index) {
-    if (filterSlide === index) return;
-    if (slides[filterSlide].contains(document.activeElement)) {
-      (index === 0 ? filterNext : filterPrev).focus({preventScroll:true});
-    }
-    filterSlide = index;
-    syncFilterCarousel();
-  }
-  filterPrev.addEventListener('click', () => showFilters(0));
-  filterNext.addEventListener('click', () => showFilters(1));
-  $('seed-sidebar').addEventListener('keydown', event => {
-    if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
-    event.preventDefault();
-    showFilters(event.key === 'ArrowDown' ? 1 : 0);
-  });
-  let touchStart;
-  filterWindow.addEventListener('touchstart', event => {
-    const touch = event.touches.length === 1 && event.touches[0];
-    touchStart = touch ? [touch.clientX,touch.clientY] : null;
-  }, {passive:true});
-  filterWindow.addEventListener('touchend', event => {
-    if (!touchStart) return;
-    const touch = event.changedTouches[0];
-    const dy = touch.clientY - touchStart[1];
-    if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(touch.clientX - touchStart[0])) {
-      if (event.cancelable) event.preventDefault();
-      showFilters(dy < 0 ? 1 : 0);
-    }
-    touchStart = null;
-  });
-  filterWindow.addEventListener('touchcancel', () => { touchStart = null; });
   let observers = [];
   function render(refocus) {
     const t = label();
     const positions = Object.fromEntries([...grid.querySelectorAll('.seed-rail')].map(rail => [rail.id,rail.scrollLeft]));
     $('seed-note').textContent = t.intro;
-    syncFilterCarousel();
     const group = (id,name,keys,value,onChange) => {
       const target = $(id);
-      target.setAttribute('aria-label',t[name]);
+      $(id + '-title').textContent = t[name];
       target.replaceChildren(...keys.map(key => {
         const button = node('button','',t[key]);
         button.type = 'button';
@@ -592,12 +544,10 @@
   document.addEventListener('age:locked', () => { if (dialog.open) dialog.close(); });
   document.addEventListener('showcase:render', event => {
     const isArchive = event.detail.section === 'archive';
-    $('seed-sidebar').hidden = !isArchive;
     if (!isArchive && dialog.open) dialog.close();
     if (renderedLang !== lang()) render();
   });
   document.addEventListener('currency:change',() => render());
-  $('seed-sidebar').hidden = $('seeds-view').hidden;
   render();
 })();
 
