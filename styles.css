@@ -890,7 +890,20 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 }
 
 /* Age screen: flag inlay, Premium seal and Ken Estes-inspired violet edge. */
-.age-card { --flag-width:clamp(23px,5.6vw,34px); }
+.age-card {
+  --flag-width:clamp(23px,5.6vw,34px);
+  background-color:#f8f6f2;
+  background-image:linear-gradient(90deg,#f8f6f2 0%,#faf8f3c9 31%,#fcfaf57a 64%,#faf6f619 100%),url("age-watercolor.webp");
+  background-position:center,right 47%;
+  background-size:cover,auto 124%;
+  background-repeat:no-repeat;
+}
+.age-card .age-number { text-shadow:0 2px 6px #fff,0 0 18px #fff9; }
+.age-card > p:not(#age-denied) {
+  width:fit-content; max-width:100%; margin-inline:auto; padding:3px 9px;
+  border-radius:7px; background:#fffaf0e8; color:#252331;
+}
+.age-card .age-rain-drop { opacity:calc(var(--alpha) * .83); }
 .age-purple-edge {
   position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
   background:radial-gradient(ellipse at 100% 66%,#8840c36b,transparent 36%),
@@ -922,6 +935,11 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 .age-card > .language-picker-age,.age-card > select.age-native-select { left:auto; right:12px; }
 @media (max-width:640px) {
   .age-card { padding-left:calc(var(--flag-width) + 20px); padding-right:18px; }
+  .age-card {
+    background-image:linear-gradient(90deg,#f9f7f2ce 0%,#f9f7f298 50%,#f9f7f239 100%),url("age-watercolor.webp");
+    background-position:center,center 45%;
+    background-size:cover,cover;
+  }
   .age-premium { top:9px; left:calc(var(--flag-width) + 19px); width:43px; }
   .age-purple-edge { background:radial-gradient(ellipse at 100% 75%,#8840c353,transparent 41%),radial-gradient(ellipse at 78% 102%,#6420a250,transparent 57%); }
 }
