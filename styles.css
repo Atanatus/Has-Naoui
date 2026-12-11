@@ -1105,3 +1105,13 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 @media (max-width:640px) {
   #home-view {min-height:clamp(275px,45svh,365px);padding-block-end:21px;}
 }
+
+/* Volume and both unit prices share one rotating slide. */
+.seed-promo .promo-first {gap:clamp(7px,2vw,24px);font-size:clamp(16px,2vw,27px)}
+.promo-rates {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px clamp(8px,2vw,24px)}
+.promo-rates strong {font-size:clamp(14px,1.8vw,23px)}
+#promo-premium-price {color:#ffdcd6}
+@media (max-width:640px) {
+  .seed-promo .promo-first {gap:6px}
+  .promo-rates strong {font-size:clamp(12px,3.8vw,16px)}
+}
