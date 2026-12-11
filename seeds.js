@@ -28,8 +28,8 @@
     Object.freeze({"id":"banana-punch-runtz-5","name":"Banana Punch × Runtz","units":5,"image":"seed-banana-punch-runtz-5.webp", "plantImage": "plant-banana-punch-runtz.webp","demoPrice":90}),
     Object.freeze({"id":"zorros-runtz-5","name":"Zorros × Runtz","units":5,"image":"seed-zorros-runtz-5.webp", "plantImage": "plant-zorros-runtz.webp","demoPrice":110}),
     Object.freeze({"id":"tangieberto-runtz-5","name":"Tangieberto × Runtz","units":5,"image":"seed-tangieberto-runtz-5.webp", "plantImage": "plant-tangieberto-runtz.webp","demoPrice":100}),
-    Object.freeze({"id":"tollymon-runtz-5","name":"Tollymon × Runtz","units":5,"image":"seed-tollymon-runtz-5.webp","demoPrice":80}),
-    Object.freeze({"id":"rainbow-guava-runtz-5","name":"Rainbow Guava × Runtz","units":5,"image":"seed-rainbow-guava-runtz-5.webp","demoPrice":110}),
+    Object.freeze({"id":"tollymon-runtz-5","name":"Tollymon × Runtz","units":5,"image":"seed-tollymon-runtz-5.webp","plantImage":"plant-tollymon-runtz.webp","demoPrice":80}),
+    Object.freeze({"id":"rainbow-guava-runtz-5","name":"Rainbow Guava × Runtz","units":5,"image":"seed-rainbow-guava-runtz-5.webp","plantImage":"plant-rainbow-guava-runtz.webp","demoPrice":110}),
     Object.freeze({"id":"hashburger-runtz-5","name":"Hashburger × Runtz","units":5,"image":"seed-hashburger-runtz-5.webp", "plantImage": "plant-hashburger-runtz.webp","demoPrice":115})
   ]);
   // Display-only grading based on supplied packaging palette, not cultivar traits.
