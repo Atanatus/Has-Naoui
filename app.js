@@ -104,11 +104,13 @@
     button.addEventListener('keydown',closeOnEscape);
     panel.addEventListener('keydown',closeOnEscape);
   });
-  document.querySelector('.home-subnav-link').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== '#la-conexion') history.pushState(null,'','#la-conexion');
-    showConnection(true);
+  document.querySelectorAll('.home-subnav-link, .hero-doc-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== '#la-conexion') history.pushState(null,'','#la-conexion');
+      showConnection(true);
+    });
   });
   document.addEventListener('age:accepted',() => {
     if (location.hash === '#la-conexion') showConnection();
