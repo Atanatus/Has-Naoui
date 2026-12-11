@@ -1140,3 +1140,14 @@ main:has(#seeds-view:not([hidden])) { padding-block-start:0; }
 .california-doc-sources a {display:inline-flex; align-items:center; min-block-size:32px; font-weight:700; font-size:13px; color:#f0d7ff; text-decoration:underline; text-underline-offset:.22em;}
 @media (max-width:1020px) {.california-doc-timeline {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:540px) {.california-doc-timeline {grid-template-columns:1fr; gap:18px;}}
+
+.california-doc-gallery {margin-block-start:clamp(23px,4vw,48px); padding-block-start:clamp(14px,2vw,24px); border-block-start:1px solid #fff3;}
+.california-doc-gallery h3 {margin:0 0 14px; font-size:clamp(18px,2.1vw,25px);}
+.california-doc-photos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(13px,2.3vw,27px);}
+.california-doc-photos figure {margin:0; min-width:0; display:flex; flex-direction:column; border:1px solid #fff3; border-radius:9px; overflow:hidden; background:#28222e;}
+.california-doc-photos img {display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:contain; background:#201b26;}
+.california-doc-photos figcaption {padding:12px 14px; color:#fff; line-height:1.4;}
+.california-doc-photos strong {display:block; font-size:clamp(14px,1.3vw,17px);}
+.california-doc-photos small {display:block; margin-block-start:4px; font-size:12px; color:#e7d8ec; line-height:1.5;}
+.california-doc-photos a {text-decoration:underline; text-underline-offset:.2em; color:#f1d9ff;}
+@media (max-width:620px) {.california-doc-photos {grid-template-columns:1fr;}}
