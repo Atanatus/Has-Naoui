@@ -184,178 +184,304 @@
     const p = photoProfiles[entry.id];
     image.style.filter = p ? `sepia(${p[0]}) hue-rotate(${p[1]}deg) saturate(${p[2]}) brightness(${p[3]})` : '';
   }
+  // Tasting notes are editorial profiles, not batch assays. Flavors can overlap.
   const visual = [
   [
-    "peach",
-    "cherry",
-    "citrus",
-    "fruit",
-    "Melocotón maduro y cereza roja, con un giro cítrico que corta el dulzor."
+    [
+      "peach",
+      "cherry",
+      "citrus"
+    ],
+    [
+      "fruit",
+      "bright"
+    ],
+    "Melocotón maduro y cereza ácida, con un giro de cáscara cítrica."
   ],
   [
-    "garlic",
-    "cherry",
-    "earth",
-    "bold",
-    "Ajo y tierra oscura en contraste con una cereza roja más jugosa."
+    [
+      "garlic",
+      "fuel",
+      "cherry"
+    ],
+    [
+      "bold",
+      "fruit"
+    ],
+    "Ajo y combustible, con la acidez de la cereza como contraste."
   ],
   [
-    "banana",
-    "honey",
-    "cherry",
-    "fruit",
-    "Plátano maduro y miel suave con un contrapunto de cereza."
+    [
+      "banana",
+      "tropical",
+      "cherry"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Plátano maduro y fruta dulce, con un toque de cereza."
   ],
   [
-    "strawberry",
-    "guava",
-    "cherry",
-    "fruit",
-    "Fresa y guayaba al frente, con cereza roja para rematar."
+    [
+      "strawberry",
+      "guava",
+      "cherry"
+    ],
+    [
+      "fruit"
+    ],
+    "Fresa y guayaba al frente, con un toque de cereza ácida."
   ],
   [
-    "lemon",
-    "candy",
-    "cherry",
-    "bright",
-    "Limón vivo y caramelo ácido, redondeados por un toque de cereza."
+    [
+      "banana",
+      "tropical",
+      "citrus"
+    ],
+    [
+      "fruit",
+      "sweet",
+      "bright"
+    ],
+    "Plátano de caramelo y fruta tropical, con un contrapunto cítrico."
   ],
   [
-    "papaya",
-    "melon",
-    "cherry",
-    "fruit",
-    "Papaya y melón en la parte dulce del perfil; cereza roja al final."
+    [
+      "papaya",
+      "melon",
+      "cherry"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Papaya y melón maduros, redondeados por un toque de cereza ácida."
   ],
   [
-    "vanilla",
-    "cream",
-    "cherry",
-    "sweet",
-    "Vainilla y crema con el contraste ácido de la cereza."
+    [
+      "cream",
+      "vanilla",
+      "cherry"
+    ],
+    [
+      "sweet",
+      "fruit"
+    ],
+    "Crema y vainilla con un contraste de cereza ácida."
   ],
   [
-    "mandarin",
-    "citrus",
-    "cherry",
-    "bright",
-    "Mandarina y cáscara cítrica con un fondo de cereza dulce."
+    [
+      "mandarin",
+      "lime",
+      "cherry"
+    ],
+    [
+      "bright",
+      "fruit"
+    ],
+    "Mandarina y lima, con cereza ácida de fondo."
   ],
   [
-    "guava",
-    "tropical",
-    "cherry",
-    "fruit",
-    "Guayaba y fruta tropical respaldadas por una nota de cereza roja."
+    [
+      "tropical",
+      "candy",
+      "citrus"
+    ],
+    [
+      "fruit",
+      "sweet",
+      "bright"
+    ],
+    "Fruta tropical y caramelo, con un contraste de cáscara cítrica."
   ],
   [
-    "honey",
-    "candy",
-    "cherry",
-    "sweet",
-    "Miel y caramelo de fruta con una pincelada de cereza."
+    [
+      "tropical",
+      "banana",
+      "cherry"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Fruta tropical y plátano cremoso, con un toque ácido de cereza."
   ],
   [
-    "earth",
-    "spice",
-    "cherry",
-    "bold",
-    "Un perfil de tierra y especias que deja sitio a la cereza roja."
+    [
+      "cherry",
+      "bloodOrange",
+      "fuel"
+    ],
+    [
+      "fruit",
+      "bright",
+      "bold"
+    ],
+    "Cereza ácida y naranja sanguina sobre un fondo de gas y hachís."
   ],
   [
-    "fuel",
-    "earth",
-    "cherry",
-    "bold",
-    "Combustible y tierra, con un contraste de cereza que aligera el conjunto."
+    [
+      "fuel",
+      "earth",
+      "cherry"
+    ],
+    [
+      "bold",
+      "fruit"
+    ],
+    "Combustible y tierra, con un contraste de cereza."
   ],
   [
-    "peach",
-    "candy",
-    "cream",
-    "fruit",
-    "Melocotón maduro y caramelo frutal sobre un fondo suave y cremoso."
+    [
+      "peach",
+      "citrus",
+      "candy"
+    ],
+    [
+      "fruit",
+      "bright",
+      "sweet"
+    ],
+    "Melocotón maduro, cáscara cítrica y caramelo ácido."
   ],
   [
-    "garlic",
-    "fuel",
-    "candy",
-    "bold",
-    "Ajo y combustible, con el contraste de un caramelo frutal."
+    [
+      "fuel",
+      "garlic",
+      "tropical"
+    ],
+    [
+      "bold",
+      "fruit"
+    ],
+    "Combustible y ajo, con un fondo de fruta dulce."
   ],
   [
-    "banana",
-    "honey",
-    "cream",
-    "sweet",
-    "Plátano y miel con una nota cremosa de fondo."
+    [
+      "banana",
+      "honey",
+      "cream"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Plátano cremoso, miel y un dulzor de caramelo."
   ],
   [
-    "papaya",
-    "melon",
-    "candy",
-    "fruit",
-    "Papaya y melón jugoso con un remate de caramelo."
+    [
+      "papaya",
+      "melon",
+      "candy"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Papaya y melón jugoso con un remate de caramelo de fruta."
   ],
   [
-    "honey",
-    "candy",
-    "citrus",
-    "sweet",
-    "Caramelo de miel y fruta con un filo cítrico."
+    [
+      "banana",
+      "tropical",
+      "candy"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Plátano cremoso y fruta tropical con un toque de caramelo."
   ],
   [
-    "tropical",
-    "berries",
-    "candy",
-    "fruit",
-    "Fruta tropical y frutos del bosque con un toque de caramelo."
+    [
+      "tropical",
+      "candy",
+      "fuel"
+    ],
+    [
+      "fruit",
+      "sweet",
+      "bold"
+    ],
+    "Fruta madura y caramelo, con un fondo de gas."
   ],
   [
-    "banana",
-    "berries",
-    "cream",
-    "sweet",
-    "Plátano dulce con frutos del bosque y un fondo cremoso."
+    [
+      "banana",
+      "candy",
+      "citrus"
+    ],
+    [
+      "fruit",
+      "sweet",
+      "bright"
+    ],
+    "Plátano y caramelo, con un posible toque cítrico."
   ],
   [
-    "candy",
-    "tropical",
-    "citrus",
-    "bright",
-    "Caramelo tropical con un detalle cítrico que aviva el perfil."
+    [
+      "candy",
+      "tropical"
+    ],
+    [
+      "sweet",
+      "fruit"
+    ],
+    "Caramelo frutal, con una nota de fruta tropical."
   ],
   [
-    "mandarin",
-    "citrus",
-    "candy",
-    "bright",
-    "Mandarina y cítricos frescos con un remate de caramelo."
+    [
+      "mandarin",
+      "lime",
+      "candy"
+    ],
+    [
+      "bright",
+      "fruit",
+      "sweet"
+    ],
+    "Mandarina y lima con un remate de caramelo."
   ],
   [
-    "lemon",
-    "candy",
-    "cream",
-    "bright",
-    "Limón y caramelo ácido sobre un fondo cremoso."
+    [
+      "banana",
+      "tropical",
+      "candy"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Caramelo de plátano y fruta tropical."
   ],
   [
-    "guava",
-    "tropical",
-    "candy",
-    "fruit",
-    "Guayaba madura y fruta tropical con un final de caramelo."
+    [
+      "tropical",
+      "candy",
+      "guava"
+    ],
+    [
+      "fruit",
+      "sweet"
+    ],
+    "Fruta tropical y caramelo, con la guayaba como posible matiz."
   ],
   [
-    "earth",
-    "spice",
-    "candy",
-    "bold",
-    "Tierra y especias con un toque de caramelo que suaviza el contraste."
+    [
+      "earth",
+      "fuel",
+      "candy"
+    ],
+    [
+      "bold",
+      "sweet"
+    ],
+    "Tierra y gas con un dulzor de caramelo de fondo."
   ]
 ];
-  const noteText = {"peach":["Melocotón","Peach","Pesca","Pêche","خوخ"],"cherry":["Cereza","Cherry","Ciliegia","Cerise","كرز"],"citrus":["Cítricos","Citrus","Agrumi","Agrumes","حمضيات"],"garlic":["Ajo","Garlic","Aglio","Ail","ثوم"],"earth":["Tierra","Earth","Terra","Terre","تراب"],"banana":["Plátano","Banana","Banana","Banane","موز"],"honey":["Miel","Honey","Miele","Miel","عسل"],"strawberry":["Fresa","Strawberry","Fragola","Fraise","فراولة"],"guava":["Guayaba","Guava","Guava","Goyave","جوافة"],"lemon":["Limón","Lemon","Limone","Citron","ليمون"],"candy":["Caramelo","Candy","Caramella","Bonbon","حلوى"],"papaya":["Papaya","Papaya","Papaya","Papaye","بابايا"],"melon":["Melón","Melon","Melone","Melon","شمام"],"vanilla":["Vainilla","Vanilla","Vaniglia","Vanille","فانيليا"],"cream":["Crema","Cream","Crema","Crème","قشدة"],"mandarin":["Mandarina","Mandarin","Mandarino","Mandarine","يوسفي"],"tropical":["Fruta tropical","Tropical fruit","Frutta tropicale","Fruits tropicaux","فاكهة استوائية"],"spice":["Especias","Spice","Spezie","Épices","توابل"],"fuel":["Combustible","Fuel","Carburante","Carburant","وقود"],"berries":["Frutos del bosque","Berries","Frutti di bosco","Fruits des bois","توت بري"]};
-  const translations = {"es":["Explora las colecciones por línea parental y descubre las notas de cada cruce.","Colecciones","Sabores","Todas","Líneas índicas","Líneas sativas","Otros híbridos","Todos los perfiles","Frutal","Cítrico","Dulce","Terroso","Banana Punch y Hashburger, con plátano cremoso o notas terrosas.","La línea Trop Cherry recorre cereza, cítricos y fruta tropical.","Runtz reúne cruces de caramelo, fruta y especias.","Ver ficha","Cerrar","Anterior","Siguiente","No hay fichas con esta combinación.","Perfil aromático","Melocotón de Moroccan Peaches (Purple City Genetics) con la línea Trop Cherry de Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"en":["Explore collections by parent line and discover the notes of each cross.","Collections","Flavors","All","Indica lines","Sativa lines","Other hybrids","All profiles","Fruity","Citrus","Sweet","Earthy","Banana Punch and Hashburger, from creamy banana to earthy notes.","The Trop Cherry line ranges from cherry and citrus to tropical fruit.","Runtz brings together candy, fruit and spice profiles.","View details","Close","Previous","Next","No entries match this combination.","Aromatic profile","Moroccan Peaches (Purple City Genetics) meets the Trop Cherry line by Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"it":["Esplora le collezioni per linea parentale e scopri le note di ogni incrocio.","Collezioni","Sapori","Tutte","Linee indica","Linee sativa","Altri ibridi","Tutti i profili","Fruttato","Agrumato","Dolce","Terroso","Banana Punch e Hashburger: dalla banana cremosa alle note terrose.","La linea Trop Cherry spazia dalla ciliegia agli agrumi fino alla frutta tropicale.","Runtz riunisce profili di caramella, frutta e spezie.","Vedi scheda","Chiudi","Precedente","Successivo","Nessuna scheda per questa combinazione.","Profilo aromatico","Moroccan Peaches (Purple City Genetics) incontra la linea Trop Cherry di Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"fr":["Explorez les collections par lignée parentale et découvrez les notes de chaque croisement.","Collections","Saveurs","Toutes","Lignées indica","Lignées sativa","Autres hybrides","Tous les profils","Fruité","Agrumes","Sucré","Terreux","Banana Punch et Hashburger, de la banane crémeuse aux notes terreuses.","La lignée Trop Cherry passe de la cerise aux agrumes et aux fruits tropicaux.","Runtz rassemble des profils de bonbon, de fruits et d’épices.","Voir la fiche","Fermer","Précédent","Suivant","Aucune fiche pour cette combinaison.","Profil aromatique","Moroccan Peaches (Purple City Genetics) rencontre la lignée Trop Cherry de Relentless Genetics : Tropicana Cookies × Cherry Cookies F3."],"ar-MA":["استكشف المجموعات حسب السلالة الأم وتعرّف على نكهات كل تهجين.","المجموعات","النكهات","الكل","سلالات إنديكا","سلالات ساتيفا","هجن أخرى","كل النكهات","فاكهي","حمضي","حلو","ترابي","تجمع Banana Punch وHashburger بين الموز الكريمي والنغمات الترابية.","تمتد سلالة Trop Cherry من الكرز والحمضيات إلى الفاكهة الاستوائية.","تجمع Runtz بين نغمات الحلوى والفاكهة والتوابل.","عرض التفاصيل","إغلاق","السابق","التالي","لا توجد نتائج لهذه المجموعة.","الطابع العطري","تلتقي Moroccan Peaches من Purple City Genetics بسلالة Trop Cherry من Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."]};
+  const noteText = {"lime":["Lima","Lime","Lime","Citron vert","ليمون أخضر"],"bloodOrange":["Naranja sanguina","Blood orange","Arancia rossa","Orange sanguine","برتقال دموي"],"peach":["Melocotón","Peach","Pesca","Pêche","خوخ"],"cherry":["Cereza","Cherry","Ciliegia","Cerise","كرز"],"citrus":["Cítricos","Citrus","Agrumi","Agrumes","حمضيات"],"garlic":["Ajo","Garlic","Aglio","Ail","ثوم"],"earth":["Tierra","Earth","Terra","Terre","تراب"],"banana":["Plátano","Banana","Banana","Banane","موز"],"honey":["Miel","Honey","Miele","Miel","عسل"],"strawberry":["Fresa","Strawberry","Fragola","Fraise","فراولة"],"guava":["Guayaba","Guava","Guava","Goyave","جوافة"],"lemon":["Limón","Lemon","Limone","Citron","ليمون"],"candy":["Caramelo","Candy","Caramella","Bonbon","حلوى"],"papaya":["Papaya","Papaya","Papaya","Papaye","بابايا"],"melon":["Melón","Melon","Melone","Melon","شمام"],"vanilla":["Vainilla","Vanilla","Vaniglia","Vanille","فانيليا"],"cream":["Crema","Cream","Crema","Crème","قشدة"],"mandarin":["Mandarina","Mandarin","Mandarino","Mandarine","يوسفي"],"tropical":["Fruta tropical","Tropical fruit","Frutta tropicale","Fruits tropicaux","فاكهة استوائية"],"spice":["Especias","Spice","Spezie","Épices","توابل"],"fuel":["Combustible","Fuel","Carburante","Carburant","وقود"],"berries":["Frutos del bosque","Berries","Frutti di bosco","Fruits des bois","توت بري"]};
+  const translations = {"es":["Explora las colecciones por línea parental y descubre las notas de cada cruce.","Colecciones","Sabores","Todas","Líneas índicas","Líneas sativas","Otros híbridos","Todos los perfiles","Frutal","Cítrico","Dulce","Terroso","Del plátano dulce a la cereza ácida y la naranja sanguina, con fondos de tierra y gas.","La línea Trop Cherry recorre cereza, cítricos y fruta tropical.","Runtz reúne cruces de caramelo, fruta y especias.","Ver ficha","Cerrar","Anterior","Siguiente","No hay fichas con esta combinación.","Perfil aromático","Melocotón de Moroccan Peaches (Purple City Genetics) con la línea Trop Cherry de Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"en":["Explore collections by parent line and discover the notes of each cross.","Collections","Flavors","All","Indica lines","Sativa lines","Other hybrids","All profiles","Fruity","Citrus","Sweet","Earthy","Sweet banana, tart cherry and blood orange, with earthy and gassy undertones.","The Trop Cherry line ranges from cherry and citrus to tropical fruit.","Runtz brings together candy, fruit and spice profiles.","View details","Close","Previous","Next","No entries match this combination.","Aromatic profile","Moroccan Peaches (Purple City Genetics) meets the Trop Cherry line by Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"it":["Esplora le collezioni per linea parentale e scopri le note di ogni incrocio.","Collezioni","Sapori","Tutte","Linee indica","Linee sativa","Altri ibridi","Tutti i profili","Fruttato","Agrumato","Dolce","Terroso","Banana dolce, ciliegia acidula e arancia rossa, con note terrose e di gas.","La linea Trop Cherry spazia dalla ciliegia agli agrumi fino alla frutta tropicale.","Runtz riunisce profili di caramella, frutta e spezie.","Vedi scheda","Chiudi","Precedente","Successivo","Nessuna scheda per questa combinazione.","Profilo aromatico","Moroccan Peaches (Purple City Genetics) incontra la linea Trop Cherry di Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."],"fr":["Explorez les collections par lignée parentale et découvrez les notes de chaque croisement.","Collections","Saveurs","Toutes","Lignées indica","Lignées sativa","Autres hybrides","Tous les profils","Fruité","Agrumes","Sucré","Terreux","Banane douce, cerise acidulée et orange sanguine, sur un fond terreux et de carburant.","La lignée Trop Cherry passe de la cerise aux agrumes et aux fruits tropicaux.","Runtz rassemble des profils de bonbon, de fruits et d’épices.","Voir la fiche","Fermer","Précédent","Suivant","Aucune fiche pour cette combinaison.","Profil aromatique","Moroccan Peaches (Purple City Genetics) rencontre la lignée Trop Cherry de Relentless Genetics : Tropicana Cookies × Cherry Cookies F3."],"ar-MA":["استكشف المجموعات حسب السلالة الأم وتعرّف على نكهات كل تهجين.","المجموعات","النكهات","الكل","سلالات إنديكا","سلالات ساتيفا","هجن أخرى","كل النكهات","فاكهي","حمضي","حلو","ترابي","من الموز الحلو إلى الكرز الحامض والبرتقال الدموي، مع نغمات ترابية ووقودية.","تمتد سلالة Trop Cherry من الكرز والحمضيات إلى الفاكهة الاستوائية.","تجمع Runtz بين نغمات الحلوى والفاكهة والتوابل.","عرض التفاصيل","إغلاق","السابق","التالي","لا توجد نتائج لهذه المجموعة.","الطابع العطري","تلتقي Moroccan Peaches من Purple City Genetics بسلالة Trop Cherry من Relentless Genetics: Tropicana Cookies × Cherry Cookies F3."]};
 
   const keyNames = ['intro','collections','flavors','all','indica','sativa','hybrid','allFlavors','fruit','bright','sweet','bold','indicaCopy','sativaCopy','hybridCopy','details','close','prev','next','empty','aroma','moroccan'];
   const labels = Object.fromEntries(Object.entries(translations).map(([locale,values]) => [locale,Object.fromEntries(keyNames.map((key,i) => [key,values[i]]))]));
@@ -384,13 +510,19 @@
     return el;
   }
   function fillNotes(target, entry) {
-    target.replaceChildren(...editorial[entry.id].slice(0,3).map(key => node('span','seed-note-chip',note(key))));
+    target.replaceChildren(...editorial[entry.id][0].map(key => node('span','seed-note-chip',note(key))));
   }
   function profile(entry) {
-    if (lang() === 'es') return editorial[entry.id][4];
-    const [a,b,c] = editorial[entry.id].slice(0,3).map(key => note(key).toLocaleLowerCase(lang()));
+    if (lang() === 'es') return editorial[entry.id][2];
+    const [a,b,c] = editorial[entry.id][0].map(key => note(key).toLocaleLowerCase(lang()));
+    if (!c) return ({
+      en: () => `${note(editorial[entry.id][0][0])}, with a note of ${b}.`,
+      it: () => `Note di ${a} e ${b}.`,
+      fr: () => `Notes de ${a} et de ${b}.`,
+      'ar-MA': () => `نفحات من ${a} و${b}.`
+    })[lang()]();
     return ({
-      en: () => `${note(editorial[entry.id][0])} up front, with notes of ${b} and a hint of ${c} on the finish.`,
+      en: () => `${note(editorial[entry.id][0][0])} up front, with notes of ${b} and a hint of ${c} on the finish.`,
       it: () => `Note di ${a} in apertura, con ${b} e un finale di ${c}.`,
       fr: () => `Une ouverture sur ${a}, suivie de notes de ${b} et d’une pointe de ${c} en finale.`,
       'ar-MA': () => `يبرز طابع ${a} أولاً، مع نغمات ${b} ولمسة أخيرة من ${c}.`
@@ -646,7 +778,7 @@
     group('seed-flavors','flavors',['allFlavors',...flavorKeys],chosenFlavor,key => chosenFlavor = key);
     observers.forEach(ob => ob.disconnect()); observers = [];
     const families = chosenFamily === 'all' ? familyKeys : [chosenFamily];
-    const sets = families.map(family => [family, entries.filter(entry => familyOf(entry) === family && tokens.every(token => namesById.get(entry.id).includes(token)) && (chosenFlavor === 'allFlavors' || editorial[entry.id][3] === chosenFlavor))]).filter(([,records]) => records.length);
+    const sets = families.map(family => [family, entries.filter(entry => familyOf(entry) === family && tokens.every(token => namesById.get(entry.id).includes(token)) && (chosenFlavor === 'allFlavors' || editorial[entry.id][1].includes(chosenFlavor)))]).filter(([,records]) => records.length);
     grid.replaceChildren(...sets.map(([family,records]) => makeCarousel(family,records)));
     if (!refocus && !fromLookup && renderedLang === lang()) for (const rail of grid.querySelectorAll('.seed-rail')) rail.scrollLeft = positions[rail.id] ?? 0;
     renderedLang = lang();
