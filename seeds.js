@@ -593,8 +593,68 @@
     selectPack(selectedPack);
     if (focused) target.querySelector('[data-units="' + focused + '"]')?.focus({preventScroll:true});
   }
+  const crown = window.HN_CHAMPIONS;
+  const crownText = () => crown.copy[lang()];
+  const crownSeal = 'premium-corona.svg?v=734';
+  const crownArtwork = entry => entry.image + '?v=734';
+  const crownNotes = (target,entry) => {
+    target.replaceChildren(...entry.notes.map(key => node('span','seed-note-chip',crown.notes[key][locales.indexOf(lang())])));
+  };
+  function crownModal() {
+    const t = crownText();
+    dialog.dataset.family = 'corona';
+    dialog.style.setProperty('--crown-accent',current.accent);
+    $('seed-sheet-brand').textContent = 'HAS-SEEDS / ' + t[0];
+    $('seed-sheet-index').textContent = String(crown.entries.indexOf(current)+1).padStart(2,'0')+' / '+crown.entries.length;
+    const title = $('seed-dialog-title');
+    title.textContent = current.name;
+    title.dir = 'ltr';
+    const art = $('seed-dialog-image');
+    art.src = crownArtwork(current);
+    art.alt = current.name;
+    art.style.removeProperty('filter');
+    const seal = $('seed-sheet-premium');
+    seal.src = crownSeal; seal.alt = t[6]; seal.hidden = false;
+    $('seed-photo-count').textContent = '';
+    $('seed-photo-caption').textContent = t[19];
+    $('seed-photo-switch').hidden = true;
+    const story = $('crown-story'), source = $('crown-profile-source');
+    story.hidden = false;
+    $('crown-profile-title').textContent = t[3];
+    crownNotes($('crown-profile-notes'), current);
+    const history = $('crown-history-text');
+    history.textContent = current.story;
+    history.lang = 'es'; history.dir = 'ltr';
+    history.hidden = false;
+    source.hidden = !current.source || current.award?.[6] === current.source;
+    source.href = current.source || '#';
+    source.textContent = t[5];
+    const panel = $('crown-award');
+    panel.hidden = !current.award;
+    panel.replaceChildren();
+    if (current.award) {
+      const [place,event,location,year,category,entrant,href] = current.award;
+      const heading = node('h3','crown-award-kicker',t[4]); heading.id = 'crown-award-title';
+      const text = node('strong','crown-award-event',event);
+      const where = node('p','crown-award-location',location + ' · ' + year);
+      const rank = new Intl.NumberFormat(lang()).format(place);
+      const details = node('p','crown-award-result', (lang() === 'es' ? rank + '.º ' + t[9] : ['fr','it'].includes(lang()) ? rank+'ᵉ '+t[9] : lang() === 'en' ? rank + ({1:'st',2:'nd',3:'rd'}[place] || 'th') + ' ' + t[9] : t[9]+' '+rank) + ' · ' + t[10+crown.categories.indexOf(category)]);
+      const credit = node('p','crown-award-credit',entrant);
+      const link = node('a','crown-source',t[5]); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      panel.append(heading,text,where,details,credit,link);
+    }
+    $('seed-close').setAttribute('aria-label', label().close);
+  }
   function updateDialog() {
     if (!current) return;
+    if (current.crown) { crownModal(); return; }
+    $('seed-sheet-brand').textContent = 'HAS-SEEDS';
+    $('seed-photo-switch').hidden = false;
+    $('crown-story').hidden = true;
+    $('crown-award').hidden = true;
+    dialog.style.removeProperty('--crown-accent');
+    const seal = $('seed-sheet-premium');
+    seal.src = 'hn-premium.webp'; seal.alt = 'Premium';
     const t = label();
     const [parent, family, format, formats] = sheetLabels[lang()];
     dialog.dataset.family = familyOf(current);
@@ -623,6 +683,34 @@
     $('seed-price-unit').textContent = HN_CURRENCY.formatQuantity(seedUnitPrice(current),1,{unit:true}) + ' ' + per;
     renderPackOptions(formats);
     $('seed-close').setAttribute('aria-label', t.close);
+  }
+  function createCrownCard(entry) {
+    const t = crownText();
+    const card = node('article','seed-card crown-card'); card.dataset.id = entry.id;
+    card.style.setProperty('--crown-accent', entry.accent);
+    const art = node('div','seed-visual crown-visual');
+    const img = node('img','seed-pack'); img.src = crownArtwork(entry); img.alt = entry.name;
+    img.loading = 'lazy'; img.decoding = 'async'; img.width = 1672; img.height = 941;
+    const seal = node('img','seed-premium crown-seal'); seal.src = crownSeal; seal.alt = t[6]; seal.width = 240; seal.height = 240;
+    art.append(img,seal);
+    const info = node('div','seed-copy'), title = node('h4','',entry.name), chips = node('div','seed-notes');
+    title.dir = 'ltr'; crownNotes(chips,entry);
+    const bottom = node('div','seed-card-bottom');
+    const context = node('span','crown-card-caption',entry.award ? t[4] + ' · ' + entry.award[3] : t[8]);
+    const button = node('button','seed-details',t[2]);
+    const ns = 'http://www.w3.org/2000/svg';
+    const arrow = document.createElementNS(ns,'svg'), path = document.createElementNS(ns,'path');
+    arrow.setAttribute('viewBox','0 0 16 16'); arrow.setAttribute('aria-hidden','true');
+    path.setAttribute('d','M4 12l8-8M6 4h6v6'); arrow.append(path); button.append(arrow);
+    button.type = 'button'; button.setAttribute('aria-label',t[2] + ': ' + entry.name);
+    button.addEventListener('click', () => {
+      if (document.body.dataset.age !== 'accepted') return;
+      origin = button; current = entry; showingPlant = false; updateDialog(); dialog.showModal(); dialog.scrollTop = 0;
+    });
+    bottom.append(context,button);
+    info.append(node('span','seed-kicker',t[0]),title,chips,bottom);
+    card.append(art,info);
+    return card;
   }
   function createCard(entry) {
     const t = label();
@@ -675,12 +763,13 @@
     const row = node('section','seed-collection');
     row.dataset.family = family;
     const header = node('div','seed-collection-header');
-    const title = node('h3','',t[family]);
+    const isCrown = family === 'corona';
+    const title = node('h3','',isCrown ? crownText()[0] : t[family]);
     title.id = 'title-' + family;
     row.setAttribute('aria-labelledby',title.id);
     const info = node('div','seed-collection-copy');
     const ordinal = String(familyKeys.indexOf(family) + 1).padStart(2,'0');
-    info.append(node('span','seed-index',ordinal + ' / ' + String(records.length).padStart(2,'0')),title,node('p','',t[family + 'Copy']));
+    info.append(node('span','seed-index',isCrown ? 'HAS-SEEDS / 2026–2027' : ordinal + ' / ' + String(records.length).padStart(2,'0')),title,node('p','',isCrown ? crownText()[1] : t[family + 'Copy']));
     const arrows = node('div','seed-arrows');
     const rtl = document.documentElement.dir === 'rtl';
     const prev = node('button','',rtl ? '→' : '←'), next = node('button','',rtl ? '←' : '→');
@@ -690,7 +779,7 @@
     rail.setAttribute('role','group');
     rail.setAttribute('aria-labelledby', title.id);
     [prev,next].forEach((el,i) => {el.type='button'; el.setAttribute('aria-label',i ? t.next : t.prev); el.setAttribute('aria-controls',rail.id);});
-    records.forEach(entry => rail.append(createCard(entry)));
+    records.forEach(entry => rail.append(isCrown ? createCrownCard(entry) : createCard(entry)));
     const step = () => rail.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
     const move = direction => rail.scrollBy({left:step() * direction * (rtl ? -1 : 1),behavior:reducedMotion.matches ? 'instant' : 'smooth'});
     const sync = () => {
@@ -744,6 +833,16 @@
     }
   });
   clearLookup.addEventListener('click',resetLookup);
+  $('crown-jump').addEventListener('click', () => {
+    chosenFamily = 'all'; chosenFlavor = 'allFlavors'; lookup.value = '';
+    clearTimeout(searchTimer);
+    render(null,true);
+    const heading = $('title-corona');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start',behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  });
+
 
   let observers = [];
   function render(refocus, fromLookup = false) {
@@ -752,6 +851,7 @@
     const [searchLabel,placeholder,clearLabel,countLabel,noMatch] = searchCopy[lang()];
     $('seed-search-label').textContent = searchLabel;
     lookup.placeholder = placeholder;
+    $('crown-jump').firstChild.textContent = crownText()[0] + ' ';
     clearLookup.setAttribute('aria-label',clearLabel);
     clearLookup.hidden = !lookup.value;
     const query = searchKey(lookup.value);
@@ -779,6 +879,13 @@
     observers.forEach(ob => ob.disconnect()); observers = [];
     const families = chosenFamily === 'all' ? familyKeys : [chosenFamily];
     const sets = families.map(family => [family, entries.filter(entry => familyOf(entry) === family && tokens.every(token => namesById.get(entry.id).includes(token)) && (chosenFlavor === 'allFlavors' || editorial[entry.id][1].includes(chosenFlavor)))]).filter(([,records]) => records.length);
+    if (chosenFamily === 'all' && chosenFlavor === 'allFlavors') {
+      const records = crown.entries.filter(entry => {
+        const name = searchKey(entry.name + ' ' + (crown.aliases[entry.slug] || ''));
+        return tokens.every(token => name.includes(token));
+      });
+      if (records.length) sets.push(['corona',records]);
+    }
     grid.replaceChildren(...sets.map(([family,records]) => makeCarousel(family,records)));
     if (!refocus && !fromLookup && renderedLang === lang()) for (const rail of grid.querySelectorAll('.seed-rail')) rail.scrollLeft = positions[rail.id] ?? 0;
     renderedLang = lang();

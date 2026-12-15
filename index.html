@@ -24,10 +24,12 @@
   <meta name="twitter:image:alt" content="Hoja de cannabis centrada arriba, acuarela a la izquierda y logotipo tricolor de HAS-NAOUI con el emblema de banderas a la derecha.">
   <title>HAS-NAOUI — Studio 3.8</title>
   <link rel="stylesheet" href="styles.css?v=433">
+  <link rel="stylesheet" href="corona.css?v=734">
   <script src="i18n.js?v=433" defer></script>
   <script src="app.js?v=432" defer></script>
   <script src="currency.js?v=38" defer></script>
-  <script src="seeds.js?v=430" defer></script>
+  <script src="corona-data.js?v=734" defer></script>
+  <script src="seeds.js?v=734" defer></script>
   <script src="seed-promo.js?v=37" defer></script>
   <script src="showcase.js?v=32" defer></script>
   <script src="scene.js?v=10" defer></script>
@@ -236,6 +238,7 @@
             <input id="seed-search" type="search" placeholder="Buscar variedad" autocomplete="off" spellcheck="false" aria-controls="seed-grid">
             <button type="button" id="seed-search-clear" aria-label="Borrar búsqueda" hidden>×</button>
           </div>
+          <button type="button" class="crown-jump" id="crown-jump" aria-controls="seed-grid">Selección Corona <span aria-hidden="true">↓</span></button>
           <p id="seed-search-count" class="seed-search-count" role="status" aria-atomic="true"></p>
         </div>
         <div id="seed-grid" class="seed-catalog"></div>
@@ -248,7 +251,7 @@
     <article class="seed-sheet">
       <div class="seed-sheet-dismiss"><button type="button" class="seed-close" id="seed-close" aria-label="Cerrar" autofocus>×</button></div>
       <header class="seed-sheet-heading">
-        <p class="seed-sheet-kicker"><span>HAS-SEEDS</span><span id="seed-sheet-index"></span></p>
+        <p class="seed-sheet-kicker"><span id="seed-sheet-brand">HAS-SEEDS</span><span id="seed-sheet-index"></span></p>
         <h2 id="seed-dialog-title" tabindex="-1"></h2>
       </header>
       <div class="seed-sheet-body">
@@ -295,6 +298,15 @@
             <span id="seed-price-unit" class="seed-sheet-price-unit"></span>
           </div>
         </div>
+        <section id="crown-story" class="crown-story" aria-labelledby="crown-profile-title" hidden>
+        <div class="crown-story-body">
+          <h3 id="crown-profile-title"></h3>
+          <div class="seed-notes" id="crown-profile-notes"></div>
+          <p id="crown-history-text"></p>
+          <a id="crown-profile-source" class="crown-source" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+        <section id="crown-award" class="crown-award" aria-labelledby="crown-award-title" hidden></section>
+        </section>
       </div>
       <section class="seed-sheet-formats" aria-labelledby="seed-formats-title">
         <h3 id="seed-formats-title">Formatos disponibles</h3>
