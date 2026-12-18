@@ -601,7 +601,7 @@
     target.replaceChildren(...entry.notes.map(key => node('span','seed-note-chip',crown.notes[key][locales.indexOf(lang())])));
   };
   // Reference prices are defined in EUR for the five-seed pack.
-  const crownListPrice = entry => entry.award?.[0] === 1 ? 200 : entry.award ? 185.71 : 171.43;
+  const crownListPrice = entry => entry.award?.[0] === 1 ? 140 : entry.award ? 130 : 120;
   function crownPrice(entry) {
     const reference = crownListPrice(entry);
     const total = HN_CURRENCY.formatQuantity(discounted(reference) / entry.units, entry.units);
