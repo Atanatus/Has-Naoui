@@ -7,7 +7,11 @@
 .seed-collection[data-family=corona] .seed-collection-copy h3 {color:#fff3dc}
 .seed-collection[data-family=corona] .seed-rail .seed-card {border-color:#b99669;background:#fff9ed}
 .crown-visual,.seed-editorial[data-family=corona] .seed-photo-frame {
-  background:#242125 url("corona-potes.webp?v=734") center / 100% 100% no-repeat;
+  background-color:#242125;
+  background-image:var(--crown-vial,none),url("corona-potes.webp?v=734");
+  background-position:26.582278% 48.665620%,center;
+  background-size:5.502392% 32.306057%,100% 100%;
+  background-repeat:no-repeat;
   aspect-ratio:1672/941;
 }
 .crown-visual .seed-pack {width:100%;height:auto;aspect-ratio:1672/941;display:block}

@@ -597,6 +597,7 @@
   const crownText = () => crown.copy[lang()];
   const crownSeal = 'premium-corona.svg?v=734';
   const crownArtwork = entry => entry.image + '?v=734';
+  const crownVial = entry => 'url("corona-vial-' + entry.slug + '.webp?v=738")';
   const crownNotes = (target,entry) => {
     target.replaceChildren(...entry.notes.map(key => node('span','seed-note-chip',crown.notes[key][locales.indexOf(lang())])));
   };
@@ -619,6 +620,7 @@
     const t = crownText();
     dialog.dataset.family = 'corona';
     dialog.style.setProperty('--crown-accent',current.accent);
+    dialog.style.setProperty('--crown-vial',crownVial(current));
     $('seed-sheet-brand').textContent = 'HAS-SEEDS / ' + t[0];
     $('seed-sheet-index').textContent = String(crown.entries.indexOf(current)+1).padStart(2,'0')+' / '+crown.entries.length;
     const title = $('seed-dialog-title');
@@ -669,6 +671,7 @@
     $('crown-story').hidden = true;
     $('crown-award').hidden = true;
     dialog.style.removeProperty('--crown-accent');
+    dialog.style.removeProperty('--crown-vial');
     const seal = $('seed-sheet-premium');
     seal.src = 'hn-premium.webp'; seal.alt = 'Premium';
     const t = label();
@@ -705,6 +708,7 @@
     const card = node('article','seed-card crown-card'); card.dataset.id = entry.id;
     card.style.setProperty('--crown-accent', entry.accent);
     const art = node('div','seed-visual crown-visual');
+    art.style.setProperty('--crown-vial',crownVial(entry));
     const img = node('img','seed-pack'); img.src = crownArtwork(entry); img.alt = entry.name;
     img.loading = 'lazy'; img.decoding = 'async'; img.width = 1672; img.height = 941;
     const seal = node('img','seed-premium crown-seal'); seal.src = crownSeal; seal.alt = t[6]; seal.width = 240; seal.height = 240;
