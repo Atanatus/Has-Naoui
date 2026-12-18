@@ -54,5 +54,8 @@
 .crown-pack-meta {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .crown-sheet-price {width:fit-content;padding:9px 13px;margin:0 0 12px;border:1px solid #a17b51;border-radius:8px;background:#2d222b}
 .crown-sheet-price .crown-card-caption {color:#f3dcc3}
-.crown-sheet-price .crown-pack-price strong {color:#fff3d4}
+ .crown-sheet-price .crown-pack-price strong {color:#fff3d4}
+.crown-pack-meta .crown-reference,.seed-rail .crown-pack-meta .crown-reference {font-size:13px;font-weight:800;text-decoration-thickness:2px}
+.crown-sheet-price .crown-reference {color:#eee1cf}
+.crown-pack-meta .discount-tag,.seed-rail .crown-pack-meta .discount-tag {font-size:11px;background:#a8181c;color:#fff;border-color:#a8181c}
 .crown-card .seed-details svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}

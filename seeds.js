@@ -603,11 +603,16 @@
   // Reference prices are defined in EUR for the five-seed pack.
   const crownListPrice = entry => entry.award?.[0] === 1 ? 200 : entry.award ? 185.71 : 171.43;
   function crownPrice(entry) {
-    const total = HN_CURRENCY.formatQuantity(discounted(crownListPrice(entry)) / entry.units, entry.units);
+    const reference = crownListPrice(entry);
+    const total = HN_CURRENCY.formatQuantity(discounted(reference) / entry.units, entry.units);
     const price = node('div','seed-card-price crown-pack-price');
     const info = node('div','crown-pack-meta');
-    info.append(node('span','crown-card-caption',packNumber(entry.units) + ' ' + packUnit(entry.units)), node('span','discount-tag','−30%'));
-    price.append(info,node('strong','',total));
+    const referenceLabel = {es:'Precio de referencia',en:'Reference price',it:'Prezzo di riferimento',fr:'Prix de référence','ar-MA':'السعر المرجعي'}[lang()];
+    const old = node('del','crown-reference',HN_CURRENCY.format(reference));
+    old.setAttribute('aria-label',referenceLabel + ': ' + old.textContent);
+    old.title = referenceLabel;
+    info.append(old, node('span','discount-tag','−30%'));
+    price.append(info,node('strong','',total),node('span','crown-card-caption',packNumber(entry.units) + ' ' + packUnit(entry.units)));
     return price;
   }
   function crownModal() {
