@@ -597,7 +597,7 @@
   const crownText = () => crown.copy[lang()];
   const crownSeal = 'premium-corona.svg?v=734';
   const crownArtwork = entry => entry.image + '?v=734';
-  const crownVial = entry => 'url("corona-vial-' + entry.slug + '.webp?v=738")';
+  const crownVial = entry => 'url("corona-vial-' + entry.slug + '.webp?v=739")';
   const crownNotes = (target,entry) => {
     target.replaceChildren(...entry.notes.map(key => node('span','seed-note-chip',crown.notes[key][locales.indexOf(lang())])));
   };
@@ -616,6 +616,23 @@
     price.append(info,node('strong','',total),node('span','crown-card-caption',packNumber(entry.units) + ' ' + packUnit(entry.units)));
     return price;
   }
+  const flavorTitleColors = {
+    peach:'#ffac88', smoothie:'#ffc079', banana:'#ebce73', orange:'#f8a86d',
+    lemon:'#ece18a', grape:'#d7afe5', cherry:'#ef9ba8', strawberry:'#f5a3ad',
+    chocolate:'#dbaf8d', cookies:'#e9c28f', 'bubble gum':'#e7a5c2',
+    guava:'#eda891', papaya:'#f8b17f', melon:'#d1d598'
+  };
+  function renderFlavorTitle(title,name) {
+    const key = name.toLowerCase();
+    const re = key === 'orange nerds smoothie' ? /\b(smoothie)\b/i :
+      key === 'chocolate grape' ? /\b(grape)\b/i :
+      /\b(bubble gum|peach|banana|orange|lemon|grape|cherry|strawberry|chocolate|cookies|guava|papaya|melon)\b/i;
+    const match = re.exec(name);
+    if (!match) { title.textContent = name; return; }
+    const accent = node('span','seed-ficha-flavor',match[0]);
+    accent.style.setProperty('--seed-flavor-title',flavorTitleColors[match[0].toLowerCase()]);
+    title.replaceChildren(name.slice(0,match.index),accent,name.slice(match.index+match[0].length));
+  }
   function crownModal() {
     const t = crownText();
     dialog.dataset.family = 'corona';
@@ -624,7 +641,7 @@
     $('seed-sheet-brand').textContent = 'HAS-SEEDS / ' + t[0];
     $('seed-sheet-index').textContent = String(crown.entries.indexOf(current)+1).padStart(2,'0')+' / '+crown.entries.length;
     const title = $('seed-dialog-title');
-    title.textContent = current.name;
+    renderFlavorTitle(title,current.name);
     title.dir = 'ltr';
     const art = $('seed-dialog-image');
     art.src = crownArtwork(current);
@@ -678,7 +695,7 @@
     const [parent, family, format, formats] = sheetLabels[lang()];
     dialog.dataset.family = familyOf(current);
     const title = $('seed-dialog-title');
-    title.textContent = current.name;
+    renderFlavorTitle(title,current.name);
     title.dir = 'ltr';
     $('seed-sheet-index').textContent = String(entries.indexOf(current) + 1).padStart(2,'0') + ' / ' + entries.length;
     renderGallery();
