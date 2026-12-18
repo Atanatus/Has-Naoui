@@ -597,7 +597,7 @@
   const crownText = () => crown.copy[lang()];
   const crownSeal = 'premium-corona.svg?v=734';
   const crownArtwork = entry => entry.image + '?v=734';
-  const crownVial = entry => 'url("corona-vial-' + entry.slug + '.webp?v=740")';
+  const crownVial = entry => 'url("corona-vial-' + entry.slug + '.webp?v=741")';
   const crownNotes = (target,entry) => {
     target.replaceChildren(...entry.notes.map(key => node('span','seed-note-chip',crown.notes[key][locales.indexOf(lang())])));
   };
