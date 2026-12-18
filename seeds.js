@@ -600,6 +600,16 @@
   const crownNotes = (target,entry) => {
     target.replaceChildren(...entry.notes.map(key => node('span','seed-note-chip',crown.notes[key][locales.indexOf(lang())])));
   };
+  // Reference prices are defined in EUR for the five-seed pack.
+  const crownListPrice = entry => entry.award?.[0] === 1 ? 200 : entry.award ? 185.71 : 171.43;
+  function crownPrice(entry) {
+    const total = HN_CURRENCY.formatQuantity(discounted(crownListPrice(entry)) / entry.units, entry.units);
+    const price = node('div','seed-card-price crown-pack-price');
+    const info = node('div','crown-pack-meta');
+    info.append(node('span','crown-card-caption',packNumber(entry.units) + ' ' + packUnit(entry.units)), node('span','discount-tag','−30%'));
+    price.append(info,node('strong','',total));
+    return price;
+  }
   function crownModal() {
     const t = crownText();
     dialog.dataset.family = 'corona';
@@ -620,6 +630,7 @@
     $('seed-photo-switch').hidden = true;
     const story = $('crown-story'), source = $('crown-profile-source');
     story.hidden = false;
+    $('crown-sheet-price').replaceChildren(crownPrice(current));
     $('crown-profile-title').textContent = t[3];
     crownNotes($('crown-profile-notes'), current);
     const history = $('crown-history-text');
@@ -707,8 +718,8 @@
       if (document.body.dataset.age !== 'accepted') return;
       origin = button; current = entry; showingPlant = false; updateDialog(); dialog.showModal(); dialog.scrollTop = 0;
     });
-    bottom.append(context,button);
-    info.append(node('span','seed-kicker',t[0]),title,chips,bottom);
+    bottom.append(crownPrice(entry),button);
+    info.append(node('span','seed-kicker',t[0]),title,chips,context,bottom);
     card.append(art,info);
     return card;
   }

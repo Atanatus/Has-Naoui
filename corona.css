@@ -47,4 +47,12 @@
 .crown-jump:hover,.crown-jump:focus-visible {background:#4b3546;outline-offset:2px}
 #title-corona {scroll-margin-block-start:18px}
 
+#promo-corona-price {color:#ffe0a2}
+.seed-promo .promo-first {flex-direction:column;gap:4px}
+.seed-promo .promo-rates {column-gap:clamp(8px,2vw,24px)}
+@media(max-width:640px){.seed-promo{height:92px}}
+.crown-pack-meta {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.crown-sheet-price {width:fit-content;padding:9px 13px;margin:0 0 12px;border:1px solid #a17b51;border-radius:8px;background:#2d222b}
+.crown-sheet-price .crown-card-caption {color:#f3dcc3}
+.crown-sheet-price .crown-pack-price strong {color:#fff3d4}
 .crown-card .seed-details svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}

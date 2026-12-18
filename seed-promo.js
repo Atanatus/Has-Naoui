@@ -15,6 +15,8 @@
     $('promo-volume').textContent = t.volume;
     $('promo-volume-price').textContent = HN_CURRENCY.format(.90,{unit:true}) + t.per;
     $('promo-premium-price').textContent = (t.premium || 'Premium') + ': ' + HN_CURRENCY.format(1.15,{unit:true}) + t.per;
+    const crown = {'ar-MA':'بريميوم كورونا'}[document.documentElement.lang] || 'Premium Corona';
+    $('promo-corona-price').textContent = crown + ': ' + HN_CURRENCY.format(1.35,{unit:true}) + t.per;
     $('promo-discount').textContent = t.discount;
   }
   document.addEventListener('showcase:render',sync);
