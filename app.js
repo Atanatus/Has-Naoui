@@ -24,9 +24,10 @@
   function showConnection(focus = false) {
     if (document.body.dataset.age !== 'accepted') return;
     requestAnimationFrame(() => {
-      if (state.section !== 'home' || location.hash !== '#la-conexion') return;
-      if (focus) document.querySelector('#heritage-note-title').focus({preventScroll:true});
-      connection.scrollIntoView({block:'start',behavior:'instant'});
+      if (state.section !== 'home' || !['#la-conexion','#marruecos'].includes(location.hash)) return;
+      const target = location.hash === '#marruecos' ? document.querySelector('#marruecos') : connection;
+      if (focus) target.querySelector('h2').focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
     });
   }
   const routes = Object.freeze({home:'inicio', nutrition:'productos', archive:'semillas'});
@@ -74,7 +75,7 @@
     const hash = location.hash.slice(1);
     // The skip link is an accessibility anchor, not a new view.
     if (hash === 'content') return;
-    const isConnection = hash === 'la-conexion';
+    const isConnection = hash === 'la-conexion' || hash === 'marruecos';
     const section = isConnection ? 'home' : Object.keys(routes).find(key => routes[key] === hash) || 'home';
     for (const key of Object.keys(menus)) if (key !== section) showMenu(key,false);
     if (isConnection) showMenu('home',true);
@@ -104,16 +105,16 @@
     button.addEventListener('keydown',closeOnEscape);
     panel.addEventListener('keydown',closeOnEscape);
   });
-  document.querySelectorAll('.home-subnav-link, .hero-doc-link').forEach(link => {
+  document.querySelectorAll('.home-subnav-link, .hero-doc-link, .rif-jump').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (location.hash !== '#la-conexion') history.pushState(null,'','#la-conexion');
+      if (location.hash !== link.hash) history.pushState(null,'',link.hash);
       showConnection(true);
     });
   });
   document.addEventListener('age:accepted',() => {
-    if (location.hash === '#la-conexion') showConnection();
+    if (['#la-conexion','#marruecos'].includes(location.hash)) showConnection();
   });
   document.querySelector('.brand').addEventListener('click', event => {
     event.preventDefault();
