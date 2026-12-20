@@ -16,7 +16,7 @@
 .rif-doc .rif-launch img,.rif-doc .rif-still,.rif-doc video {display:block;width:100%;height:auto;}
 .rif-doc .rif-still {border-radius:11px;border:1px solid #fff3;}
 .rif-doc video,.rif-doc .rif-launch img {max-height:clamp(360px,53vw,610px);aspect-ratio:9/13;object-fit:contain;}
-.rif-launch span {position:absolute;inset:auto auto 12px 12px;inset-inline-start:12px;display:inline-flex;align-items:center;min-height:44px;max-width:calc(100% - 24px);padding:8px 13px;border:1px solid #fff9;border-radius:22px;background:#1a1424ee;font-weight:750;}
+.rif-launch span {position:absolute;inset:auto auto 12px 12px;inset-inline-start:12px;display:inline-flex;align-items:center;min-height:44px;max-width:calc(100% - 24px);padding:8px 13px;border:1px solid #fffa;border-radius:8px;background:#191420d9;font-size:.81rem;font-weight:700;}
 .rif-launch span::before {content:"▶";font-size:.77em;margin-inline-end:.65em;color:#ff8b91;}
 .rif-launch:hover span {background:#433055;}
 .rif-doc :is(button,summary,video):focus-visible,.rif-jump:focus-visible {outline:2px solid #f1d7ff;outline-offset:3px;}
